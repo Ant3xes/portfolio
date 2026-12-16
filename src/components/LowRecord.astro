@@ -20,8 +20,8 @@ const photos = [
   {c.points.map((p) => <li>{p}</li>)}
 </ul>
 
-<div class="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-  <div data-yt data-id={f.id} data-title={f.title} class="relative aspect-video bg-ink">
+<div class="mt-6 overflow-hidden rounded-2xl border border-line bg-column">
+  <div data-yt data-id={f.id} data-title={f.title} class="relative aspect-video bg-column">
     <button type="button" data-yt-play class="group absolute inset-0 block w-full" aria-label={`${c.play} : ${f.title}`}>
       <img src="/media/low-record/featured.webp" alt="" width="1280" height="720" loading="lazy" class="size-full object-cover" />
       <span class="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
@@ -40,9 +40,9 @@ const photos = [
 
 <h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.statsTitle}</h3>
 <dl class="mt-3 grid grid-cols-3 gap-3">
-  <div class="rounded-2xl border border-line bg-white p-4"><dd class="font-serif text-3xl">{nf.format(stats.subscribers)}</dd><dt class="mono mt-1 text-xs text-muted">{c.subscribers}</dt></div>
-  <div class="rounded-2xl border border-line bg-white p-4"><dd class="font-serif text-3xl">{nf.format(stats.views)}</dd><dt class="mono mt-1 text-xs text-muted">{c.views}</dt></div>
-  <div class="rounded-2xl border border-line bg-white p-4"><dd class="font-serif text-3xl">{nf.format(stats.videos)}</dd><dt class="mono mt-1 text-xs text-muted">{c.videos}</dt></div>
+  <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.subscribers)}</dd><dt class="mono mt-1 text-xs text-muted">{c.subscribers}</dt></div>
+  <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.views)}</dd><dt class="mono mt-1 text-xs text-muted">{c.views}</dt></div>
+  <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.videos)}</dd><dt class="mono mt-1 text-xs text-muted">{c.videos}</dt></div>
 </dl>
 <p class="mono mt-2 text-[11px] text-muted">{c.measured} {measured}</p>
 
@@ -56,7 +56,7 @@ const photos = [
 
 <p class="mt-6 flex flex-wrap gap-3">
   <a href={URLS.youtubeLR} target="_blank" rel="noopener" class="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent">{c.channel} ↗</a>
-  <a href={URLS.instagramLR} target="_blank" rel="noopener" class="inline-flex rounded-lg border border-ink/20 bg-white px-5 py-3 text-sm font-medium transition hover:border-ink">{c.instagram} ↗</a>
+  <a href={URLS.instagramLR} target="_blank" rel="noopener" class="inline-flex rounded-lg border border-ink/20 bg-column px-5 py-3 text-sm font-medium transition hover:border-ink">{c.instagram} ↗</a>
 </p>
 
 <script>

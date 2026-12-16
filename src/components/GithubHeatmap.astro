@@ -6,7 +6,7 @@ const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].github;
 const data = await getContributions();
 const CELL = 11, GAP = 3;
-const COLORS = ['#ebebe6', '#c6d0ff', '#8fa2ff', '#5570ff', '#2f4bff'];
+const COLORS = ['#16161c', '#0e4429', '#006d32', '#26a641', '#39d353'];
 // Colonnes = semaines (dimanche → samedi). On complète la première semaine pour garder l'alignement.
 const weeks: ({ date: string; count: number; level: number } | null)[][] = [];
 if (data) {
@@ -25,7 +25,7 @@ const fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
 {data ? (
   <div>
     <p class="mt-3 text-muted"><strong class="font-medium text-ink">{fmt.format(data.total)}</strong> {c.total}</p>
-    <div data-heat class="mt-5 overflow-x-auto rounded-2xl border border-line bg-white p-4">
+    <div data-heat class="mt-5 overflow-x-auto rounded-2xl border border-line bg-column p-4">
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${fmt.format(data.total)} ${c.total}`} class="block">
         {weeks.map((w, x) => w.map((d, y) => d && (
           <rect x={x * (CELL + GAP)} y={y * (CELL + GAP)} width={CELL} height={CELL} rx="2" fill={COLORS[d.level]}><title>{`${d.count} ${c.contribOn} ${d.date}`}</title></rect>
