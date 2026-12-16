@@ -1,27 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/photo-romain.jpeg';
-import { ui, slotOrder, EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
+import { ui, EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
+import { copy, URLS } from '../data/copy';
 import ParisClock from './ParisClock';
-import LangSwitch from './LangSwitch.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Projects from './Projects.astro';
+import Experience from './Experience.astro';
+import LowRecord from './LowRecord.astro';
+import Passions from './Passions.astro';
+import Stack from './Stack.astro';
+import GithubHeatmap from './GithubHeatmap.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const arrow = '↗';
 ---
 <div class="relative z-10 mx-auto max-w-3xl column">
-  <header class="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-paper/90 px-5 py-3 backdrop-blur">
-    <a href={lang === 'fr' ? '/' : '/en/'} class="section-title !text-xl">Romain</a>
-    <div class="flex items-center gap-5">
-      <nav class="hidden gap-5 text-sm text-muted sm:flex" aria-label="Sections">
-        <a class="hover:text-ink" href="#offres">{t.nav.offers}</a>
-        <a class="hover:text-ink" href="#projets">{t.nav.projects}</a>
-        <a class="hover:text-ink" href="#experience">{t.nav.experience}</a>
-        <a class="hover:text-ink" href="#contact">{t.nav.contact}</a>
-      </nav>
-      <LangSwitch lang={lang} label={t.langLabel} />
-    </div>
-  </header>
+  <Header lang={lang} />
 
   <main id="main">
     <!-- Intro -->
@@ -86,6 +83,41 @@ const arrow = '↗';
       </div>
     </section>
 
+    <!-- Projets -->
+    <section id="projets" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="projets-title">
+      <h2 id="projets-title" class="section-title">{t.slots.projects}</h2>
+      <Projects lang={lang} />
+    </section>
+
+    <!-- Expérience -->
+    <section id="experience" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="section-title">{t.slots.experience}</h2>
+      <Experience lang={lang} />
+    </section>
+
+    <!-- Low Record -->
+    <section id="lowrecord" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="lowrecord-title">
+      <h2 id="lowrecord-title" class="section-title">{t.slots.lowrecord}</h2>
+      <LowRecord lang={lang} />
+    </section>
+
+    <!-- Passions -->
+    <section id="passions" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="passions-title">
+      <h2 id="passions-title" class="section-title">{t.slots.passions}</h2>
+      <Passions lang={lang} />
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="stack-title">
+      <h2 id="stack-title" class="section-title">{t.slots.stack}</h2>
+      <Stack lang={lang} />
+    </section>
+
+    <!-- GitHub -->
+    <section id="github" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="github-title">
+      <h2 id="github-title" class="section-title">{copy[lang].github.title}</h2>
+      <GithubHeatmap lang={lang} />
+    </section>
     <!-- Contact -->
     <section id="contact" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="contact-title">
       <h2 id="contact-title" class="section-title">{t.contact.title}</h2>
@@ -93,23 +125,12 @@ const arrow = '↗';
       <div class="mt-5 flex flex-wrap items-center gap-3">
         <a href={`mailto:${EMAIL}`} class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent">{t.contact.button} <span aria-hidden="true">→</span></a>
         <a href={LINKEDIN} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-white px-5 py-3 text-sm font-medium transition hover:border-ink">{t.contact.linkedin} {arrow}</a>
+        <a href={URLS.cv} download class="inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-white px-5 py-3 text-sm font-medium transition hover:border-ink">{copy[lang].cv.button} <span aria-hidden="true">↓</span></a>
       </div>
       <p class="mono mt-4 text-xs text-muted">{t.contact.reply}</p>
     </section>
 
-    <!-- Emplacements vides, remplis par l'issue suivante -->
-    {slotOrder.map((key) => {
-      const id = key === 'projects' ? 'projets' : key;
-      return (
-        <section id={id} data-slot={key} class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby={`${id}-title`}>
-          <h2 id={`${id}-title`} class="section-title">{t.slots[key]}</h2>
-          <div data-slot-content={key} class="mt-4 rounded-2xl border border-dashed border-line p-6 text-sm text-muted">{t.soon}</div>
-        </section>
-      );
-    })}
   </main>
 
-  <footer class="border-t border-line px-5 py-6 text-center text-xs text-muted sm:px-8">
-    © {new Date().getFullYear()} {t.footer}
-  </footer>
+  <Footer lang={lang} />
 </div>

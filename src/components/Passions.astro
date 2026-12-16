@@ -1,0 +1,75 @@
+---
+import { consoles } from '../data/consoles';
+import { copy, URLS } from '../data/copy';
+import ConsoleIcon from './ConsoleIcon.astro';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang].passions;
+const travel = [
+  { src: 'italie-plage-ischia', w: 450, h: 600, rot: -9 },
+  { src: 'italie-forio', w: 450, h: 600, rot: -4 },
+  { src: 'van-albanie', w: 450, h: 600, rot: 1 },
+  { src: 'snowboard', w: 450, h: 600, rot: 5 },
+  { src: 'clarisse-et-moi', w: 450, h: 600, rot: 9 },
+];
+const small = [c.pokemon, c.films, c.gym];
+---
+<p class="mt-3 text-muted">{c.lead}</p>
+
+<div class="mt-6 rounded-2xl border border-line bg-white p-5">
+  <h3 class="font-serif text-xl">{c.games.title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{c.games.text}</p>
+  <h4 class="mono mt-5 text-xs uppercase tracking-wider text-muted">{c.games.timeline}</h4>
+  <ol class="mt-3 grid grid-cols-3 gap-x-2 gap-y-4 border-t border-dashed border-line pt-4 sm:grid-cols-5">
+    {consoles.map((k) => (
+      <li class="text-center">
+        <div class="grid h-9 place-items-center"><ConsoleIcon kind={k.kind} /></div>
+        <p class="mt-1.5 text-xs leading-tight">{k.name}</p>
+        <p class="mono text-[11px] text-muted">{k.year}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<div class="mt-4 grid gap-4 sm:grid-cols-2">
+  <div class="overflow-hidden rounded-2xl border border-line bg-white">
+    <img src="/media/photos/faucon-millenium-lego-thumb.webp" alt={c.starwars.alt} width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover" />
+    <div class="p-5"><h3 class="font-serif text-xl">{c.starwars.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{c.starwars.text}</p></div>
+  </div>
+  <div class="grid gap-4">
+    {small.map((s) => (
+      <div class="rounded-2xl border border-line bg-white p-5"><h3 class="font-serif text-xl">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p></div>
+    ))}
+  </div>
+</div>
+
+<div class="mt-4 rounded-2xl border border-line bg-white p-5">
+  <h3 class="font-serif text-xl">{c.dj.title}</h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{c.dj.text}</p>
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <img src="/media/photos/dj-necklow-neon-thumb.webp" alt={c.dj.alt1} width="600" height="400" loading="lazy" class="aspect-[3/2] w-full rounded-xl object-cover" />
+    <img src="/media/photos/necklow-portrait-thumb.webp" alt={c.dj.alt2} width="600" height="480" loading="lazy" class="aspect-[3/2] w-full rounded-xl object-cover" />
+  </div>
+  <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <a href={URLS.instagramNecklow} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 hover:decoration-ink">{c.dj.instagram} ↗</a>
+    <a href={URLS.soundcloudNecklow} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 hover:decoration-ink">{c.dj.soundcloud} ↗</a>
+  </p>
+</div>
+
+<h3 class="mono mt-10 text-xs uppercase tracking-wider text-muted">{c.travel.title}</h3>
+<ul class="fan mt-6 flex justify-center px-4 pb-6">
+  {travel.map((t, i) => (
+    <li class="fan-card" style={`--r:${t.rot}deg`}>
+      <figure class="w-[4.6rem] bg-white p-1 pb-1.5 shadow-md ring-1 ring-black/5 sm:w-32 sm:p-2 sm:pb-2">
+        <img src={`/media/photos/${t.src}-thumb.webp`} alt={c.travel.alts[i]} width={t.w} height={t.h} loading="lazy" class="aspect-[3/4] w-full object-cover" />
+        <figcaption class="mono mt-1.5 text-center text-[8px] leading-tight text-muted sm:text-[10px]">{c.travel.captions[i]}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+<style>
+  .fan-card { margin-inline: -0.3rem; transform: rotate(var(--r)) translateY(calc(var(--r) * var(--r) * 0.12px)); transition: transform .3s ease; }
+  .fan-card:hover, .fan-card:focus-within { transform: rotate(0deg) translateY(-8px) scale(1.06); z-index: 5; }
+  @media (min-width: 640px) { .fan-card { margin-inline: -0.2rem; } }
+  @media (prefers-reduced-motion: reduce) { .fan-card { transition: none; } }
+</style>

@@ -1,0 +1,40 @@
+---
+import { jobs, education } from '../data/experience';
+import { copy, URLS } from '../data/copy';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang];
+---
+<p class="mt-3 text-muted">{c.experience.lead}</p>
+<div class="mt-6 divide-y divide-line rounded-2xl border border-line bg-white">
+  {jobs.map((j, i) => (
+    <details class="group" open={i === 0}>
+      <summary class="flex cursor-pointer list-none items-start gap-3 p-4 marker:hidden sm:gap-5 sm:px-5 [&::-webkit-details-marker]:hidden">
+        <span class="mono w-24 shrink-0 pt-0.5 text-xs text-muted sm:w-28">{j.period}</span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-medium leading-snug">{j.company}</span>
+          <span class="block text-sm text-muted">{j.role[lang]}</span>
+        </span>
+        <span aria-hidden="true" class="mono mt-0.5 text-muted transition group-open:rotate-45">+</span>
+      </summary>
+      <div class="px-4 pb-5 sm:pl-[8.25rem] sm:pr-5">
+        <p class="text-sm leading-relaxed">{j.summary[lang]}</p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
+          {j.points[lang].map((pt) => <li>{pt}</li>)}
+        </ul>
+        {j.place && <p class="mono mt-3 text-[11px] text-muted">{j.place}</p>}
+        <ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Technos">
+          {j.stack.map((s) => <li class="mono rounded-full border border-line bg-paper px-2.5 py-0.5 text-[11px]">{s}</li>)}
+        </ul>
+      </div>
+    </details>
+  ))}
+</div>
+<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.experience.education}</h3>
+<ul class="mt-3 space-y-1.5 text-sm">
+  {education.map((e) => <li class="flex gap-4"><span class="mono w-24 shrink-0 text-xs text-muted sm:w-28">{e.period}</span><span>{e.school} — {e.title[lang]}</span></li>)}
+</ul>
+<p class="mt-6">
+  <a href={URLS.cv} download class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent">{c.cv.button} <span aria-hidden="true">↓</span></a>
+  <span class="mono ml-3 text-xs text-muted">{c.cv.hint}</span>
+</p>

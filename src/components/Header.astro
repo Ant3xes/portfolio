@@ -1,0 +1,20 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import LangSwitch from './LangSwitch.astro';
+const { lang, hrefs } = Astro.props as { lang: Lang; hrefs?: Record<Lang, string> };
+const t = ui[lang];
+const home = lang === 'fr' ? '/' : '/en/';
+---
+<header class="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-paper/90 px-5 py-3 backdrop-blur">
+  <a href={home} class="section-title !text-xl">Romain</a>
+  <div class="flex items-center gap-5">
+    <nav class="hidden gap-5 text-sm text-muted md:flex" aria-label="Sections">
+      <a class="hover:text-ink" href={`${home}#offres`}>{t.nav.offers}</a>
+      <a class="hover:text-ink" href={`${home}#projets`}>{t.nav.projects}</a>
+      <a class="hover:text-ink" href={`${home}#experience`}>{t.nav.experience}</a>
+      <a class="hover:text-ink" href={`${home}#lowrecord`}>Low Record</a>
+      <a class="hover:text-ink" href={`${home}#contact`}>{t.nav.contact}</a>
+    </nav>
+    <LangSwitch lang={lang} label={t.langLabel} hrefs={hrefs} />
+  </div>
+</header>
