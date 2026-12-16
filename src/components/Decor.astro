@@ -1,0 +1,61 @@
+---
+import { ART, ITEMS } from '../data/decor';
+const side = (s: 'l' | 'r') => ITEMS.filter((i) => i.side === s);
+---
+<div class="decor" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute" focusable="false">
+    <defs>
+      <pattern id="d-ht" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="4" height="4" fill="#fff" /><circle cx="2" cy="2" r="1.15" fill="#16161a" />
+      </pattern>
+      <pattern id="d-hd" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="3" height="3" fill="#fff" /><circle cx="1.5" cy="1.5" r="1.05" fill="#16161a" />
+      </pattern>
+      <pattern id="d-hl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="5" height="5" fill="#fff" /><circle cx="2.5" cy="2.5" r=".8" fill="#16161a" />
+      </pattern>
+    </defs>
+  </svg>
+  {(['l', 'r'] as const).map((s) => (
+    <div class={`gutter gutter-${s}`}>
+      {side(s).map((i) => (
+        <div class="piece" style={`--top:${i.top}%;--p:${i.p};--s:${i.size}px;--rot:${i.rot}deg;--dur:${i.dur}s`}>
+          <i class={`tape tape-${i.tape}`}></i>
+          <div class="art" set:html={ART[i.art]} />
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  .decor { display: none; }
+  @media (min-width: 1280px) {
+    .decor { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .decor .gutter { position: absolute; top: 0; bottom: 0; width: calc((100vw - 768px) / 2 - 24px); }
+    .decor .gutter-l { left: 0; }
+    .decor .gutter-r { right: 0; }
+    .decor .piece {
+      position: absolute; top: var(--top); width: var(--s); aspect-ratio: 1;
+      left: calc((100% - var(--s)) * var(--p));
+      transform: rotate(var(--rot));
+    }
+    .decor .art {
+      width: 100%; height: 100%;
+      filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+        drop-shadow(0 3px 4px rgba(22, 22, 26, 0.16));
+      animation: decor-float var(--dur) ease-in-out infinite;
+    }
+    .decor .art svg { display: block; width: 100%; height: 100%; }
+    .decor .tape {
+      position: absolute; z-index: 1; top: -7px; left: 50%; width: 46px; height: 15px; margin-left: -23px;
+      transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(22, 22, 26, 0.12); opacity: 0.92;
+      clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+    }
+    .decor .tape-yellow { background: #fbeaa0; }
+    .decor .tape-beige { background: #e9dcc3; }
+    .decor .tape-lavender { background: #d8d0f0; }
+  }
+  @keyframes decor-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  @media (prefers-reduced-motion: reduce) { .decor .art { animation: none !important; } }
+</style>

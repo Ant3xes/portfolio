@@ -2,10 +2,10 @@
 import '../styles/global.css';
 import { ui, type Lang } from '../i18n/ui';
 import Loader from '../components/Loader.astro';
-import Floaters from '../components/Floaters';
+import Decor from '../components/Decor.astro';
 
-const { lang, title, description, noindex = false, pathFr = '/', pathEn = '/en/', image = '/og.png' } = Astro.props as {
-  lang: Lang; title?: string; description?: string; noindex?: boolean; pathFr?: string; pathEn?: string; image?: string;
+const { lang, title, description, noindex = false, decor = false, pathFr = '/', pathEn = '/en/', image = '/og.png' } = Astro.props as {
+  lang: Lang; title?: string; description?: string; noindex?: boolean; decor?: boolean; pathFr?: string; pathEn?: string; image?: string;
 };
 const t = ui[lang];
 const pageTitle = title ?? t.title;
@@ -37,7 +37,7 @@ const canonical = new URL(lang === 'fr' ? pathFr : pathEn, site).href;
   <body>
     <Loader label={t.loading} />
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{t.skip}</a>
-    <Floaters client:idle />
+    {decor && <Decor />}
     <slot />
   </body>
 </html>

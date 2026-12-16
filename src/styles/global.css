@@ -19,6 +19,7 @@ html {
 }
 
 body {
+  position: relative;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background-color: var(--color-paper);
