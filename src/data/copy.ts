@@ -65,8 +65,8 @@ export const copy = {
       },
       starwars: {
         title: 'Star Wars',
-        text: 'Les films au cinéma, et un Faucon Millenium en Lego sur l’étagère.',
-        alt: 'Faucon Millenium en Lego posé sur un meuble',
+        text: 'Les films au cinéma, et un Faucon Millennium en Lego sur l’étagère.',
+        alt: 'Faucon Millennium en Lego posé sur un meuble',
       },
       pokemon: {
         title: 'Pokémon',

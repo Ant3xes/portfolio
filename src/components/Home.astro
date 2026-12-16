@@ -65,7 +65,7 @@ const arrow = '↗';
       <ul class="mt-6 grid gap-4 sm:grid-cols-3">
         {t.offers.items.map((o) => (
           <li class="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4">
-            <h3 class="font-medium leading-snug">{o.title}</h3>
+            <h3 class="min-h-11 font-medium leading-snug">{o.title}</h3>
             <p class="text-sm leading-relaxed text-muted">{o.text}</p>
             {'badge' in o && <span class="mono mt-auto w-fit rounded-full border border-dashed border-ink/30 px-2 py-0.5 text-xs text-muted">{o.badge}</span>}
           </li>
