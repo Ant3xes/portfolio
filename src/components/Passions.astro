@@ -16,7 +16,7 @@ const small = [c.pokemon, c.films, c.gym];
 ---
 <p class="mt-3 text-muted">{c.lead}</p>
 
-<div class="mt-6 rounded-2xl border border-line bg-white p-5">
+<div class="mt-6 rounded-2xl border border-line bg-column p-5">
   <h3 class="font-serif text-xl">{c.games.title}</h3>
   <p class="mt-2 text-sm leading-relaxed text-muted">{c.games.text}</p>
   <h4 class="mono mt-5 text-xs uppercase tracking-wider text-muted">{c.games.timeline}</h4>
@@ -32,18 +32,18 @@ const small = [c.pokemon, c.films, c.gym];
 </div>
 
 <div class="mt-4 grid gap-4 sm:grid-cols-2">
-  <div class="overflow-hidden rounded-2xl border border-line bg-white">
+  <div class="overflow-hidden rounded-2xl border border-line bg-column">
     <img src="/media/photos/faucon-millenium-lego-thumb.webp" alt={c.starwars.alt} width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover" />
     <div class="p-5"><h3 class="font-serif text-xl">{c.starwars.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{c.starwars.text}</p></div>
   </div>
   <div class="grid gap-4">
     {small.map((s) => (
-      <div class="rounded-2xl border border-line bg-white p-5"><h3 class="font-serif text-xl">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p></div>
+      <div class="rounded-2xl border border-line bg-column p-5"><h3 class="font-serif text-xl">{s.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{s.text}</p></div>
     ))}
   </div>
 </div>
 
-<div class="mt-4 rounded-2xl border border-line bg-white p-5">
+<div class="mt-4 rounded-2xl border border-line bg-column p-5">
   <h3 class="font-serif text-xl">{c.dj.title}</h3>
   <p class="mt-2 text-sm leading-relaxed text-muted">{c.dj.text}</p>
   <div class="mt-4 grid grid-cols-2 gap-3">
@@ -60,7 +60,7 @@ const small = [c.pokemon, c.films, c.gym];
 <ul class="fan mt-6 flex justify-center gap-1 px-2 pb-8 sm:gap-3 sm:px-4">
   {travel.map((t, i) => (
     <li class="fan-card" style={`--r:${t.rot}deg`}>
-      <figure class="w-[4rem] bg-white p-1 pb-1.5 shadow-md ring-1 ring-black/5 sm:w-32 sm:p-2 sm:pb-2">
+      <figure class="w-[4rem] bg-column p-1 pb-1.5 shadow-md ring-1 ring-white/10 sm:w-32 sm:p-2 sm:pb-2">
         <img src={`/media/photos/${t.src}-thumb.webp`} alt={c.travel.alts[i]} width={t.w} height={t.h} loading="lazy" class="aspect-[3/4] w-full object-cover" />
         <figcaption class="mono mt-1.5 text-center text-[8px] leading-tight text-muted sm:text-[10px]">{c.travel.captions[i]}</figcaption>
       </figure>

@@ -5,14 +5,16 @@
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
-  --color-paper: #fbfbf9;
-  --color-ink: #16161a;
-  --color-muted: #6b6b73;
-  --color-line: #e3e3de;
-  --color-accent: #2f4bff;
+  --color-paper: #0b0b0d;
+  --color-column: #111114;
+  --color-ink: #ececec;
+  --color-muted: #9a9aa3;
+  --color-line: #26262b;
+  --color-accent: #7b8cff;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   background: var(--color-paper);
 }
@@ -25,7 +27,7 @@ body {
   font-family: var(--font-sans);
   color: var(--color-ink);
   background-color: var(--color-paper);
-  background-image: radial-gradient(circle, #c9c9c2 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, #2a2a30 1px, transparent 1.2px);
   background-size: 22px 22px;
   min-height: 100dvh;
 }
@@ -48,7 +50,7 @@ body {
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
   background: var(--color-paper);
-  background-image: radial-gradient(circle, #c9c9c2 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, #2a2a30 1px, transparent 1.2px);
   background-size: 22px 22px;
   animation: loader-out .5s ease 1.5s forwards;
 }
@@ -69,5 +71,5 @@ body {
 }
 
 .pulse-dot { animation: pulse 2s ease-out infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(47 75 255 / .45); } 100% { box-shadow: 0 0 0 8px rgb(47 75 255 / 0); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(123 140 255 / .45); } 100% { box-shadow: 0 0 0 8px rgb(123 140 255 / 0); } }
 @media (prefers-reduced-motion: reduce) { .pulse-dot { animation: none; } }

@@ -44,7 +44,7 @@ const cover = p.images[0]?.src;
         <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">{p.delivered[lang].map((d) => <li>{d}</li>)}</ul>
       </section>
       <section class="mt-10"><h2 class="section-title">{c.stack}</h2>
-        <ul class="mt-3 flex flex-wrap gap-2">{p.stack.map((s) => <li class="mono rounded-full border border-line bg-white px-3 py-1 text-xs">{s}</li>)}</ul>
+        <ul class="mt-3 flex flex-wrap gap-2">{p.stack.map((s) => <li class="mono rounded-full border border-line bg-column px-3 py-1 text-xs">{s}</li>)}</ul>
       </section>
       {p.links.length > 0 && (
         <section class="mt-10"><h2 class="section-title">{c.links}</h2>
