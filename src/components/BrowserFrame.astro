@@ -1,0 +1,10 @@
+---
+const { label = '' } = Astro.props as { label?: string };
+---
+<div class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+  <div class="flex items-center gap-1.5 border-b border-line bg-paper px-3 py-2" aria-hidden="true">
+    <i class="size-2 rounded-full bg-[#ff6159]"></i><i class="size-2 rounded-full bg-[#febc2e]"></i><i class="size-2 rounded-full bg-[#2bc840]"></i>
+    {label && <span class="mono ml-2 truncate rounded bg-line/60 px-2 py-0.5 text-[10px] text-muted">{label}</span>}
+  </div>
+  <slot />
+</div>

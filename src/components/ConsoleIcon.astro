@@ -1,0 +1,22 @@
+---
+import type { ConsoleKind } from '../data/consoles';
+// Pictogrammes pixel art originaux (silhouettes génériques, aucun logo). '#' = coque, 'o' = écran/accent, 'x' = détail.
+const ART: Record<ConsoleKind, string[]> = {
+  'handheld-gb': ['..#####..', '.#ooooo#.', '.#ooooo#.', '.#ooooo#.', '.#######.', '.#x###x#.', '.#xx##x#.', '..#####..'],
+  'handheld-wide': ['..#########..', '.#.#oooo#.#.#', '#x#.oooo.#.x#', '#x#.oooo.#.x#', '.#.#####.#.#.', '..#########..'],
+  clamshell: ['.#########.', '.#ooooooo#.', '.#ooooooo#.', '.#########.', '###########', '#x#######x#', '#x#######x#', '###########'],
+  psp: ['.###########.', '#x#ooooooooo#x#', '#x#ooooooooo#x#', '#x#ooooooooo#x#', '.###########.'],
+  'home-black': ['.###########.', '#############', '#ooo#########', '#############', '.###########.'],
+  'home-white': ['.###########.', '#.....#####.#', '#.....#####.#', '#.....#####.#', '.###########.'],
+  wiiu: ['.#############.', '#xxxxxxxxxxxxx#', '#x#ooooooooo#x#', '#x#ooooooooo#x#', '#x#ooooooooo#x#', '.#############.'],
+  switch: ['.##########.', '#o#oooooooo#o#', '#o#oooooooo#o#', '#o#oooooooo#o#', '.##########.'],
+  series: ['.####.', '######', '######', '######', '######', '######', '.####.'],
+};
+const { kind, px = 3 } = Astro.props as { kind: ConsoleKind; px?: number };
+const art = ART[kind];
+const w = Math.max(...art.map((r) => r.length));
+const fill = (c: string) => (c === 'o' ? '#2f4bff' : c === 'x' ? '#9a9aa2' : '#16161a');
+---
+<svg width={w * px} height={art.length * px} viewBox={`0 0 ${w} ${art.length}`} shape-rendering="crispEdges" aria-hidden="true" class="mx-auto">
+  {art.flatMap((row, y) => [...row].map((c, x) => (c === '.' ? null : <rect x={x} y={y} width="1" height="1" fill={fill(c)} />)))}
+</svg>

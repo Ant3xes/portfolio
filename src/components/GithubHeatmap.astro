@@ -1,0 +1,46 @@
+---
+import { getContributions } from '../data/github';
+import { copy, URLS } from '../data/copy';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang].github;
+const data = await getContributions();
+const CELL = 11, GAP = 3;
+const COLORS = ['#ebebe6', '#c6d0ff', '#8fa2ff', '#5570ff', '#2f4bff'];
+// Colonnes = semaines (dimanche → samedi). On complète la première semaine pour garder l'alignement.
+const weeks: ({ date: string; count: number; level: number } | null)[][] = [];
+if (data) {
+  const days = data.days;
+  let col: (typeof days[number] | null)[] = Array((new Date(days[0].date + 'T00:00:00Z')).getUTCDay()).fill(null);
+  for (const d of days) {
+    col.push(d);
+    if (col.length === 7) { weeks.push(col); col = []; }
+  }
+  if (col.length) weeks.push(col);
+}
+const width = weeks.length * (CELL + GAP);
+const height = 7 * (CELL + GAP);
+const fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
+---
+{data ? (
+  <div>
+    <p class="mt-3 text-muted"><strong class="font-medium text-ink">{fmt.format(data.total)}</strong> {c.total}</p>
+    <div data-heat class="mt-5 overflow-x-auto rounded-2xl border border-line bg-white p-4">
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${fmt.format(data.total)} ${c.total}`} class="block">
+        {weeks.map((w, x) => w.map((d, y) => d && (
+          <rect x={x * (CELL + GAP)} y={y * (CELL + GAP)} width={CELL} height={CELL} rx="2" fill={COLORS[d.level]}><title>{`${d.count} ${c.contribOn} ${d.date}`}</title></rect>
+        )))}
+      </svg>
+    </div>
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+      <span class="mono">{c.measured} {data.fetchedAt}</span>
+      <span class="flex items-center gap-1.5"><span>{c.less}</span>{COLORS.map((col) => <i class="size-3 rounded-[3px]" style={`background:${col}`}></i>)}<span>{c.more}</span></span>
+    </div>
+    <p class="mt-4"><a href={URLS.github} target="_blank" rel="noopener" class="text-sm underline decoration-line underline-offset-4 hover:decoration-ink">{c.profile} ↗</a></p>
+  </div>
+) : (
+  <p class="mt-4 rounded-2xl border border-dashed border-line p-5 text-sm text-muted">{c.fallback} <a href={URLS.github} target="_blank" rel="noopener" class="underline underline-offset-4">{c.profile} ↗</a></p>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-heat]').forEach((el) => { el.scrollLeft = el.scrollWidth; });
+</script>

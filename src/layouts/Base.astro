@@ -4,14 +4,14 @@ import { ui, type Lang } from '../i18n/ui';
 import Loader from '../components/Loader.astro';
 import Floaters from '../components/Floaters';
 
-const { lang, title, description, noindex = false } = Astro.props as {
-  lang: Lang; title?: string; description?: string; noindex?: boolean;
+const { lang, title, description, noindex = false, pathFr = '/', pathEn = '/en/', image = '/og.png' } = Astro.props as {
+  lang: Lang; title?: string; description?: string; noindex?: boolean; pathFr?: string; pathEn?: string; image?: string;
 };
 const t = ui[lang];
 const pageTitle = title ?? t.title;
 const pageDesc = description ?? t.description;
 const site = Astro.site!;
-const canonical = new URL(lang === 'fr' ? '/' : '/en/', site).href;
+const canonical = new URL(lang === 'fr' ? pathFr : pathEn, site).href;
 ---
 <!doctype html>
 <html lang={t.htmlLang}>
@@ -23,15 +23,15 @@ const canonical = new URL(lang === 'fr' ? '/' : '/en/', site).href;
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {!noindex && <link rel="canonical" href={canonical} />}
-    {!noindex && <link rel="alternate" hreflang="fr" href={new URL('/', site).href} />}
-    {!noindex && <link rel="alternate" hreflang="en" href={new URL('/en/', site).href} />}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />}
+    {!noindex && <link rel="alternate" hreflang="fr" href={new URL(pathFr, site).href} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={new URL(pathEn, site).href} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(pathFr, site).href} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
-    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta property="og:image" content={new URL(image, site).href} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>

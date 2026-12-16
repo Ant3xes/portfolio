@@ -1,0 +1,74 @@
+---
+import stats from '../data/low-record-stats.json';
+import { copy, URLS } from '../data/copy';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const c = copy[lang].lowrecord;
+const nf = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
+const dateFmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const measured = dateFmt.format(new Date(stats.measuredAt + 'T00:00:00Z'));
+const f = stats.featured;
+const photos = [
+  { src: 'low-record-equipe', w: 450, h: 600, alt: c.photos.equipe },
+  { src: 'low-record-groupe-samplifire', w: 600, h: 450, alt: c.photos.groupe },
+  { src: 'low-record-pogo-samplifire', w: 600, h: 400, alt: c.photos.pogo },
+  { src: 'low-record-tournage-spoink', w: 450, h: 600, alt: c.photos.spoink },
+];
+---
+<p class="mt-3 leading-relaxed">{c.lead}</p>
+<ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
+  {c.points.map((p) => <li>{p}</li>)}
+</ul>
+
+<div class="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
+  <div data-yt data-id={f.id} data-title={f.title} class="relative aspect-video bg-ink">
+    <button type="button" data-yt-play class="group absolute inset-0 block w-full" aria-label={`${c.play} : ${f.title}`}>
+      <img src="/media/low-record/featured.webp" alt="" width="1280" height="720" loading="lazy" class="size-full object-cover" />
+      <span class="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
+        <span class="grid size-16 place-items-center rounded-full bg-paper text-ink shadow-lg" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="currentColor" /></svg>
+        </span>
+      </span>
+    </button>
+  </div>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 text-sm">
+    <span class="font-medium">{f.title}</span>
+    <span class="mono text-xs text-muted">{c.featured} · {nf.format(f.views)} {c.views1}</span>
+  </div>
+  <p class="mono border-t border-line px-4 py-2 text-[11px] text-muted">{c.consent}</p>
+</div>
+
+<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.statsTitle}</h3>
+<dl class="mt-3 grid grid-cols-3 gap-3">
+  <div class="rounded-2xl border border-line bg-white p-4"><dd class="font-serif text-3xl">{nf.format(stats.subscribers)}</dd><dt class="mono mt-1 text-xs text-muted">{c.subscribers}</dt></div>
+  <div class="rounded-2xl border border-line bg-white p-4"><dd class="font-serif text-3xl">{nf.format(stats.views)}</dd><dt class="mono mt-1 text-xs text-muted">{c.views}</dt></div>
+  <div class="rounded-2xl border border-line bg-white p-4"><dd class="font-serif text-3xl">{nf.format(stats.videos)}</dd><dt class="mono mt-1 text-xs text-muted">{c.videos}</dt></div>
+</dl>
+<p class="mono mt-2 text-[11px] text-muted">{c.measured} {measured}</p>
+
+<ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+  {photos.map((p) => (
+    <li>
+      <img src={`/media/photos/${p.src}-thumb.webp`} alt={p.alt} width={p.w} height={p.h} loading="lazy" class="aspect-[4/5] w-full rounded-xl border border-line object-cover" />
+    </li>
+  ))}
+</ul>
+
+<p class="mt-6 flex flex-wrap gap-3">
+  <a href={URLS.youtubeLR} target="_blank" rel="noopener" class="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent">{c.channel} ↗</a>
+  <a href={URLS.instagramLR} target="_blank" rel="noopener" class="inline-flex rounded-lg border border-ink/20 bg-white px-5 py-3 text-sm font-medium transition hover:border-ink">{c.instagram} ↗</a>
+</p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    box.querySelector('[data-yt-play]')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0`;
+      f.title = box.dataset.title ?? 'YouTube';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.className = 'absolute inset-0 size-full';
+      box.replaceChildren(f);
+    });
+  });
+</script>
