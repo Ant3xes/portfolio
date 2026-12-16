@@ -1,0 +1,10 @@
+---
+const { label } = Astro.props;
+---
+<div id="loader" role="status" aria-live="polite">
+  <div class="flex flex-col items-center gap-4">
+    <span class="word mono text-sm tracking-[0.3em] uppercase">Romain Pereira</span>
+    <div class="bar"><i></i></div>
+    <span class="sr-only">{label}</span>
+  </div>
+</div>
