@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo-romain.jpeg';
+import { ui, slotOrder, EMAIL, LINKEDIN, type Lang } from '../i18n/ui';
+import ParisClock from './ParisClock';
+import LangSwitch from './LangSwitch.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const arrow = '↗';
+---
+<div class="relative z-10 mx-auto max-w-3xl column">
+  <header class="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-paper/90 px-5 py-3 backdrop-blur">
+    <a href={lang === 'fr' ? '/' : '/en/'} class="section-title !text-xl">Romain</a>
+    <div class="flex items-center gap-5">
+      <nav class="hidden gap-5 text-sm text-muted sm:flex" aria-label="Sections">
+        <a class="hover:text-ink" href="#offres">{t.nav.offers}</a>
+        <a class="hover:text-ink" href="#projets">{t.nav.projects}</a>
+        <a class="hover:text-ink" href="#experience">{t.nav.experience}</a>
+        <a class="hover:text-ink" href="#contact">{t.nav.contact}</a>
+      </nav>
+      <LangSwitch lang={lang} label={t.langLabel} />
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="px-5 pt-8 pb-8 sm:px-8" aria-labelledby="intro-title">
+      <div class="reveal flex items-start gap-5" style="--d:0">
+        <Image
+          src={photo}
+          alt={t.photoAlt}
+          width={192}
+          height={192}
+          densities={[1, 2]}
+          format="webp"
+          loading="eager"
+          class="size-24 shrink-0 rounded-2xl border border-line bg-white object-cover object-[50%_18%] shadow-sm sm:size-28"
+        />
+        <div class="min-w-0">
+          <h1 id="intro-title" class="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Romain Pereira</h1>
+          <p class="mono mt-2 text-sm text-muted">{t.tagline}</p>
+        </div>
+      </div>
+
+      <p class="reveal mt-6 text-lg leading-relaxed" style="--d:100">{t.intro}</p>
+
+      <p class="reveal mt-5" style="--d:200">
+        <a href="#contact" class="group inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-white py-1.5 pl-3 pr-4 text-sm shadow-sm transition hover:border-ink/40">
+          <span class="pulse-dot size-2 rounded-full bg-green-500" aria-hidden="true"></span>
+          {t.available}
+        </a>
+      </p>
+
+      <dl class="reveal mt-7 grid gap-x-8 gap-y-3 rounded-2xl border border-line bg-white/70 p-5 text-sm sm:grid-cols-2" style="--d:300">
+        <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.jobLabel}</dt><dd>{t.info.job}</dd></div>
+        <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.placeLabel}</dt><dd>{t.info.place}</dd></div>
+        <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.clock}</dt><dd><ParisClock client:only="react" /></dd></div>
+        <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.mail}</dt><dd><a class="underline decoration-line underline-offset-4 hover:decoration-ink" href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+        <div class="sm:col-span-2"><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.links}</dt>
+          <dd class="flex gap-4"><a class="underline decoration-line underline-offset-4 hover:decoration-ink" href={LINKEDIN} rel="noopener" target="_blank">LinkedIn {arrow}</a><a class="underline decoration-line underline-offset-4 hover:decoration-ink" href="https://github.com/Ant3xes" rel="noopener" target="_blank">GitHub {arrow}</a></dd></div>
+      </dl>
+    </section>
+
+    <!-- Offres -->
+    <section id="offres" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="offres-title">
+      <h2 id="offres-title" class="section-title">{t.offers.title}</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {t.offers.items.map((o) => (
+          <li class="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4">
+            <h3 class="font-medium leading-snug">{o.title}</h3>
+            <p class="text-sm leading-relaxed text-muted">{o.text}</p>
+            {'badge' in o && <span class="mono mt-auto w-fit rounded-full border border-dashed border-ink/30 px-2 py-0.5 text-[11px] text-muted">{o.badge}</span>}
+          </li>
+        ))}
+      </ul>
+      <h3 class="mono mt-10 text-xs uppercase tracking-wider text-muted">{t.offers.workTitle}</h3>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        {t.offers.work.map((w) => (
+          <div class="rounded-2xl border border-line bg-white/70 p-5">
+            <h4 class="font-serif text-xl">{w.title}</h4>
+            <p class="mono mt-1 text-xs text-accent">{w.who}</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title">{t.contact.title}</h2>
+      <p class="mt-3 text-muted">{t.contact.lead}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${EMAIL}`} class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent">{t.contact.button} <span aria-hidden="true">→</span></a>
+        <a href={LINKEDIN} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-white px-5 py-3 text-sm font-medium transition hover:border-ink">{t.contact.linkedin} {arrow}</a>
+      </div>
+      <p class="mono mt-4 text-xs text-muted">{t.contact.reply}</p>
+    </section>
+
+    <!-- Emplacements vides, remplis par l'issue suivante -->
+    {slotOrder.map((key) => {
+      const id = key === 'projects' ? 'projets' : key;
+      return (
+        <section id={id} data-slot={key} class="scroll-mt-14 border-t border-line px-5 py-10 sm:px-8" aria-labelledby={`${id}-title`}>
+          <h2 id={`${id}-title`} class="section-title">{t.slots[key]}</h2>
+          <div data-slot-content={key} class="mt-4 rounded-2xl border border-dashed border-line p-6 text-sm text-muted">{t.soon}</div>
+        </section>
+      );
+    })}
+  </main>
+
+  <footer class="border-t border-line px-5 py-6 text-center text-xs text-muted sm:px-8">
+    © {new Date().getFullYear()} {t.footer}
+  </footer>
+</div>

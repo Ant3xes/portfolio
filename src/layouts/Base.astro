@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import { ui, type Lang } from '../i18n/ui';
+import Loader from '../components/Loader.astro';
+import Floaters from '../components/Floaters';
+
+const { lang, title, description, noindex = false } = Astro.props as {
+  lang: Lang; title?: string; description?: string; noindex?: boolean;
+};
+const t = ui[lang];
+const pageTitle = title ?? t.title;
+const pageDesc = description ?? t.description;
+const site = Astro.site!;
+const canonical = new URL(lang === 'fr' ? '/' : '/en/', site).href;
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="fr" href={new URL('/', site).href} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={new URL('/en/', site).href} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <Loader label={t.loading} />
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{t.skip}</a>
+    <Floaters client:idle />
+    <slot />
+  </body>
+</html>
