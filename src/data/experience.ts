@@ -5,6 +5,7 @@ type L<T> = Record<Lang, T>;
 export interface Job {
   period: string;
   company: string;
+  logo?: string;
   role: L<string>;
   place?: string;
   summary: L<string>;
@@ -37,6 +38,7 @@ export const jobs: Job[] = [
   {
     period: '2024 – 2026',
     company: 'Dassault Systèmes',
+    logo: 'dassault.png',
     role: { fr: 'Ingénieur logiciel', en: 'Software engineer' },
     place: 'Vélizy-Villacoublay',
     summary: {
@@ -64,6 +66,7 @@ export const jobs: Job[] = [
   {
     period: '2022 – 2023',
     company: 'Viveris',
+    logo: 'viveris.png',
     role: { fr: 'Développeur front-end (alternance)', en: 'Front-end developer (work-study)' },
     place: 'Boulogne-Billancourt',
     summary: {
@@ -87,6 +90,7 @@ export const jobs: Job[] = [
   {
     period: '2021 – 2022',
     company: 'BNP Paribas Leasing Solutions',
+    logo: 'bnp-leasing.png',
     role: { fr: 'Analyste développeur (alternance)', en: 'Developer analyst (work-study)' },
     place: 'Nanterre',
     summary: {
@@ -110,6 +114,7 @@ export const jobs: Job[] = [
   {
     period: '2019 – 2021',
     company: 'BNP Paribas Personal Finance',
+    logo: 'bnp-personal.png',
     role: { fr: 'Administrateur API (alternance)', en: 'API administrator (work-study)' },
     place: 'Levallois-Perret',
     summary: {
@@ -133,6 +138,7 @@ export const jobs: Job[] = [
   {
     period: '2017 – 2019',
     company: 'Veolia',
+    logo: 'veolia.svg',
     role: { fr: 'Développeur automatisation de tests (alternance)', en: 'Test automation developer (work-study)' },
     place: 'Nanterre',
     summary: {
