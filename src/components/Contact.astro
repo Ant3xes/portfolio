@@ -1,0 +1,35 @@
+---
+import { CV_PATHS, EMAIL, LINKEDIN, ui, type Lang } from '../i18n/ui';
+import { URLS } from '../data/copy';
+import ProfileIcon from './ProfileIcon.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const links = [
+  { title: 'GitHub', href: URLS.github, icon: 'github', external: true },
+  { title: 'LinkedIn', href: LINKEDIN, icon: 'linkedin', external: true },
+  { title: t.contact.mail, href: `mailto:${EMAIL}`, icon: 'mail', external: false },
+  { title: t.dock.cv, href: CV_PATHS[lang], icon: 'file', external: false },
+] as const;
+---
+<section id="contact" class="home-section" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section-title section-band">{t.contact.title}</h2>
+  <ul class="contact-grid grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4">
+    {links.map(({ title, href, icon, external }) => (
+      <li class="min-w-0">
+        <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
+          class="contact-cell flex h-full items-center gap-2 bg-paper px-3 py-3 text-sm font-medium hover:bg-column hover:text-accent focus-visible:bg-column focus-visible:text-accent sm:gap-3 sm:px-4">
+          <span class="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-column"><ProfileIcon name={icon} /></span>
+          <span>{title}</span>
+          <ProfileIcon name="arrow" class="ml-auto size-4 shrink-0 text-muted" />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-4 text-sm text-muted">{t.contact.lead} <span class="whitespace-nowrap">{t.contact.reply}.</span></p>
+</section>
+
+<style>
+  .contact-grid { margin-inline: calc(-1 * var(--gutter)); }
+  .contact-cell:focus-visible { outline-offset: -3px; }
+</style>

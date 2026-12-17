@@ -1,6 +1,5 @@
 ---
-import { languages, ui, type Lang } from '../i18n/ui';
-import { URLS } from '../data/copy';
+import { CV_PATHS, languages, ui, type Lang } from '../i18n/ui';
 
 const { lang, hrefs } = Astro.props as { lang: Lang; hrefs?: Record<Lang, string> };
 const t = ui[lang];
@@ -12,7 +11,7 @@ const links = [
   { href: anchor('projets'), label: t.nav.projects, icon: 'folder-open' },
   { href: anchor('experience'), label: t.nav.experience, icon: 'briefcase-business' },
   { href: anchor('lowrecord'), label: t.slots.lowrecord, icon: 'headphones' },
-  { href: URLS.cv, label: t.dock.cv, icon: 'file-text' }, // PDF jusqu'à la page CV (#16).
+  { href: CV_PATHS[lang], label: t.dock.cv, icon: 'file-text' },
   { href: anchor('contact'), label: t.nav.contact, icon: 'mail' },
 ] as const;
 
@@ -30,7 +29,7 @@ const icons = {
 ---
 <nav class="dock" aria-label={t.dock.label}>
   {links.map(({ href, label, icon }) => (
-    <a class="dock-action" href={href} aria-label={label}>
+    <a class="dock-action" href={href} aria-label={label} aria-current={href === CV_PATHS[lang] && hrefs?.[lang] === href ? 'page' : undefined}>
       <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} /></span>
       <span class="dock-tip" aria-hidden="true"><span>{label}</span></span>
     </a>
