@@ -13,7 +13,7 @@ export const ui = {
     skip: 'Aller au contenu',
     loading: 'Chargement',
     nav: { offers: 'Offre', projects: 'Projets', experience: 'Expérience', contact: 'Contact' },
-    langLabel: 'Langue',
+    dock: { label: 'Navigation principale', home: 'Accueil', cv: 'CV (PDF)', light: 'Passer au thème clair', dark: 'Passer au thème sombre' },
     tagline: 'Développeur depuis 2017',
     intro: 'Je conçois des applications, des sites et des outils sur mesure pour des PME, des agences et des équipes produit.',
     available: 'Disponible pour des missions freelance',
@@ -67,7 +67,7 @@ export const ui = {
     skip: 'Skip to content',
     loading: 'Loading',
     nav: { offers: 'Services', projects: 'Projects', experience: 'Experience', contact: 'Contact' },
-    langLabel: 'Language',
+    dock: { label: 'Primary navigation', home: 'Home', cv: 'Résumé (PDF)', light: 'Switch to light theme', dark: 'Switch to dark theme' },
     tagline: 'Developer since 2017',
     intro: 'I build custom applications, websites and tools for small businesses, agencies and product teams.',
     available: 'Available for freelance missions',
@@ -114,5 +114,3 @@ export const ui = {
     notFound: { title: 'Page not found', text: 'This page does not exist.', back: 'Back to home' },
   },
 } as const;
-
-export const slotOrder = ['projects', 'experience', 'lowrecord', 'passions', 'stack', 'github'] as const;

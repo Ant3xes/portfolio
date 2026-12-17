@@ -1,20 +1,211 @@
 ---
-import { ui, type Lang } from '../i18n/ui';
-import LangSwitch from './LangSwitch.astro';
+import { languages, ui, type Lang } from '../i18n/ui';
+import { URLS } from '../data/copy';
+
 const { lang, hrefs } = Astro.props as { lang: Lang; hrefs?: Record<Lang, string> };
 const t = ui[lang];
 const home = lang === 'fr' ? '/' : '/en/';
+const anchor = (id: string) => `${hrefs ? home : ''}#${id}`;
+const alternate = lang === 'fr' ? 'en' : 'fr';
+const links = [
+  { href: home, label: t.dock.home, icon: 'house' },
+  { href: anchor('projets'), label: t.nav.projects, icon: 'folder-open' },
+  { href: anchor('experience'), label: t.nav.experience, icon: 'briefcase-business' },
+  { href: anchor('lowrecord'), label: t.slots.lowrecord, icon: 'headphones' },
+  { href: URLS.cv, label: t.dock.cv, icon: 'file-text' }, // PDF jusqu'à la page CV (#16).
+  { href: anchor('contact'), label: t.nav.contact, icon: 'mail' },
+] as const;
+
+// Tracés Lucide (https://lucide.dev/icons/) — voir /licenses/lucide.txt.
+const icons = {
+  house: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+  'briefcase-business': '<path d="M12 12h.01M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  'file-text': '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/>',
+  mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+};
 ---
-<header class="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-paper/90 px-5 py-3 backdrop-blur">
-  <a href={home} class="section-title !text-xl">Romain</a>
-  <div class="flex items-center gap-5">
-    <nav class="hidden gap-5 text-sm text-muted md:flex" aria-label="Sections">
-      <a class="hover:text-ink" href={`${home}#offres`}>{t.nav.offers}</a>
-      <a class="hover:text-ink" href={`${home}#projets`}>{t.nav.projects}</a>
-      <a class="hover:text-ink" href={`${home}#experience`}>{t.nav.experience}</a>
-      <a class="hover:text-ink" href={`${home}#lowrecord`}>Low Record</a>
-      <a class="hover:text-ink" href={`${home}#contact`}>{t.nav.contact}</a>
-    </nav>
-    <LangSwitch lang={lang} label={t.langLabel} hrefs={hrefs} />
-  </div>
-</header>
+<nav class="dock" aria-label={t.dock.label}>
+  {links.map(({ href, label, icon }) => (
+    <a class="dock-action" href={href} aria-label={label}>
+      <span class="dock-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} /></span>
+      <span class="dock-tip" aria-hidden="true"><span>{label}</span></span>
+    </a>
+  ))}
+  <button type="button" class="dock-action" data-theme-toggle data-light={t.dock.light} data-dark={t.dock.dark} aria-label={t.dock.light} hidden>
+    <span class="dock-icon">
+      <svg class="dock-sun" viewBox="0 0 24 24" aria-hidden="true" set:html={icons.sun} />
+      <svg class="dock-moon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons.moon} />
+    </span>
+    <span class="dock-tip" aria-hidden="true"><span>{t.dock.light}</span></span>
+  </button>
+  <a class="dock-action" href={hrefs?.[alternate] ?? (alternate === 'fr' ? '/' : '/en/')} hreflang={alternate} lang={alternate} aria-label={languages[alternate]}>
+    <span class="dock-icon mono" aria-hidden="true">{alternate.toUpperCase()}</span>
+    <span class="dock-tip" aria-hidden="true"><span>{languages[alternate]}</span></span>
+  </a>
+</nav>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('.dock');
+  const button = dock?.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const tip = button?.querySelector('.dock-tip > span');
+  const root = document.documentElement;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let changing = false;
+
+  function updateLabel() {
+    if (!button || !tip) return;
+    const label = root.dataset.theme === 'light' ? button.dataset.dark! : button.dataset.light!;
+    button.setAttribute('aria-label', label);
+    tip.textContent = label;
+  }
+
+  if (button) {
+    updateLabel();
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (changing) return;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      const apply = () => {
+        root.dataset.theme = next;
+        if (meta) meta.content = getComputedStyle(root).getPropertyValue('--color-paper').trim();
+        try { localStorage.setItem('theme', next); } catch { /* Stockage indisponible. */ }
+        updateLabel();
+      };
+      if (reducedMotion.matches || !document.startViewTransition) {
+        apply();
+        return;
+      }
+
+      const { x, y, width, height } = button.getBoundingClientRect();
+      root.style.setProperty('--theme-x', `${x + width / 2}px`);
+      root.style.setProperty('--theme-y', `${y + height / 2}px`);
+      root.classList.add('theme-transition');
+      changing = true;
+      try {
+        const transition = document.startViewTransition(apply);
+        // Une transition ignorée par le navigateur ne doit pas produire de rejet non géré.
+        void transition.ready.catch(() => {});
+        await transition.finished;
+      } catch {
+        apply();
+      } finally {
+        changing = false;
+        root.classList.remove('theme-transition');
+        root.style.removeProperty('--theme-x');
+        root.style.removeProperty('--theme-y');
+      }
+    });
+  }
+
+  // Échap masque l'infobulle sans faire perdre le focus au contrôle.
+  const actions = dock?.querySelectorAll<HTMLElement>('.dock-action');
+  actions?.forEach(action => {
+    const reset = () => action.removeAttribute('data-hide-tip');
+    action.addEventListener('pointerenter', reset);
+    action.addEventListener('focus', reset);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      actions?.forEach(action => {
+        if (action.matches(':hover, :focus-visible')) action.setAttribute('data-hide-tip', '');
+      });
+    }
+  });
+</script>
+
+<style>
+  .dock {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    translate: -50% 0;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .375rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2rem;
+    background: color-mix(in srgb, var(--color-column) 95%, transparent);
+    box-shadow: 0 8px 26px rgb(0 0 0 / .2);
+    backdrop-filter: blur(12px);
+  }
+  .dock-action {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+    outline-offset: 3px;
+  }
+  .dock-action[hidden] { display: none; }
+  .dock-icon {
+    display: grid;
+    place-items: center;
+    width: min(100%, 2.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-ink) 8%, var(--color-column));
+    font-size: .75rem;
+    font-weight: 600;
+    pointer-events: none;
+    transition: scale .2s ease-out, translate .2s ease-out;
+  }
+  .dock-icon svg {
+    width: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .dock-moon, :global(html[data-theme='light']) .dock-sun { display: none; }
+  :global(html[data-theme='light']) .dock-moon { display: block; }
+  .dock-tip {
+    position: absolute;
+    visibility: hidden;
+    bottom: 100%;
+    left: 50%;
+    translate: -50% 0;
+    padding-bottom: .85rem;
+    width: max-content;
+  }
+  .dock-tip > span {
+    display: block;
+    padding: .25rem .55rem;
+    border: 1px solid var(--color-line);
+    border-radius: .45rem;
+    background: var(--color-paper);
+    font-size: .75rem;
+    box-shadow: 0 3px 8px rgb(0 0 0 / .15);
+  }
+  .dock-action:focus-visible { outline: 2px solid var(--color-accent); }
+  .dock-action:focus-visible:not([data-hide-tip]) .dock-tip { visibility: visible; }
+  @media (hover: hover) {
+    .dock-action:hover:not([data-hide-tip]) .dock-tip { visibility: visible; }
+    .dock-action:hover .dock-icon { color: var(--color-accent); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .dock-action:hover .dock-icon { scale: 1.28; translate: 0 -.28rem; }
+    .dock-action:has(+ .dock-action:hover) .dock-icon,
+    .dock-action:hover + .dock-action .dock-icon { scale: 1.08; translate: 0 -.08rem; }
+  }
+  @media (max-width: 639px) {
+    .dock { width: 85%; gap: .1875rem; padding: .25rem; }
+    .dock-tip { left: auto; right: 0; translate: none; }
+    .dock-action:nth-child(-n+4) .dock-tip { left: 0; right: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock-icon { transition: none; }
+  }
+</style>
