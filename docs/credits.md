@@ -26,6 +26,21 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Veolia : [logo Veolia, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Veolia_logo.svg), cadré sur l’emblème.
 - Freelance : monogramme RP du portfolio.
 
+## Low Record
+
+- Logo : fichiers fournis par Romain (`2025_logo_LR_blanc.svg`, passé en `currentColor` pour suivre le thème).
+- Miniatures des vidéos : vignettes YouTube officielles (`i.ytimg.com`) des vidéos D6AO5IActOU, pBLlyBSjW5U et j_GloCJOwtA, converties en WebP 640 × 360. Titres relevés via oEmbed.
+- Miniatures des interviews : visuels de Low Record (SHRQ, Redstain), convertis en WebP.
+- Logos YouTube, Instagram et Spotify : [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0).
+
+## Passions
+
+- Sprites de consoles (`console-*.png`) : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT), 16 px.
+- Sprites Pokémon (Pikachu, Dracaufeu, Rayquaza, Giratina, Zekrom) : [PokeAPI/sprites](https://github.com/PokeAPI/sprites) (jeux Rouge Feu/Vert Feuille, Émeraude, Platine, Noir/Blanc).
+- Halo : [Master Chief Icon](http://pixeljoint.com/pixelart/1254.htm) par sedgemonkey (Pixel Joint). Battlefield : [American M1 Helmet](https://pixeljoint.com/pixelart/106473.htm) par TheWellplayed (Pixel Joint). Final Fantasy : [Chocobo](https://pixieengine.com/sprites/9780-chocobo) par Goomba (Pixie Engine). Fonds retirés, rien d’autre modifié.
+- Les sprites de jeux restent la propriété de leurs éditeurs ; ils sont repris à titre purement décoratif. Les consoles sans sprite réel trouvé (GBA SP, DSi, DSi XL, Xbox One, Switch, Series X) ont été retirées de la frise.
+- Lecteurs Spotify : embed officiel (`open.spotify.com/embed/album/…`), chargé au clic. Albums : 3DQueEd1Ft9PHWgovDzPKh (ten days), 79dL7FLiJFOO0EoehUHQBv (Currents), 3MATDdrpHmQCmuOcozZjDa (TESTING), 1tWgv9v78StWukBRBVNyxA (A Momentary Lapse Of Reason, remastérisé 2011).
+
 ## Stack
 
 - Logos des technologies : [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons) (CC0), dont Claude pour Claude Code ; Java et Playwright : [Devicon](https://github.com/devicons/devicon/tree/master/icons) (MIT).
