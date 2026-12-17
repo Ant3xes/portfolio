@@ -15,7 +15,7 @@ const ART: Record<ConsoleKind, string[]> = {
 const { kind, px = 3 } = Astro.props as { kind: ConsoleKind; px?: number };
 const art = ART[kind];
 const w = Math.max(...art.map((r) => r.length));
-const fill = (c: string) => (c === 'o' ? '#7b8cff' : c === 'x' ? '#9a9aa3' : '#ececec');
+const fill = (c: string) => (c === 'o' ? 'var(--color-accent)' : c === 'x' ? 'var(--color-muted)' : 'var(--color-ink)');
 ---
 <svg width={w * px} height={art.length * px} viewBox={`0 0 ${w} ${art.length}`} shape-rendering="crispEdges" aria-hidden="true" class="mx-auto">
   {art.flatMap((row, y) => [...row].map((c, x) => (c === '.' ? null : <rect x={x} y={y} width="1" height="1" fill={fill(c)} />)))}

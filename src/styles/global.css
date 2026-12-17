@@ -14,6 +14,9 @@
 }
 
 html {
+  --grid-dot: #2a2a30;
+  --guide-line: #37373e;
+  --guide-node: #71717b;
   color-scheme: dark;
   scroll-behavior: smooth;
   background: var(--color-paper);
@@ -22,20 +25,74 @@ html {
   html { scroll-behavior: auto; }
 }
 
+html[data-theme='light'] {
+  --color-paper: #fcfcfb;
+  --color-column: #f4f4f2;
+  --color-ink: #18181b;
+  --color-muted: #55555e;
+  --color-line: #d7d7dc;
+  --color-accent: #3c49be;
+  --grid-dot: #dedee2;
+  --guide-line: #d0d0d5;
+  --guide-node: #85858e;
+  color-scheme: light;
+}
+
 body {
   position: relative;
+  container-type: inline-size;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background-color: var(--color-paper);
-  background-image: radial-gradient(circle, #2a2a30 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px);
   background-size: 22px 22px;
   min-height: 100dvh;
 }
 
 .column {
+  width: calc(100% - 1rem);
   background: var(--color-paper);
-  border-inline: 1px solid var(--color-line);
+  border-inline: 1px dashed var(--guide-line);
 }
+
+.column:has(> .dock) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
+.home-section {
+  --gutter: 1.25rem;
+  padding: 0 var(--gutter) 2.5rem;
+  scroll-margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .home-section { --gutter: 2rem; }
+}
+
+.section-band {
+  position: relative;
+  margin-inline: calc(-1 * var(--gutter));
+  padding: .65rem var(--gutter);
+  border-block: 1px solid var(--guide-line);
+}
+
+/* Raccords aux filets du titre et aux bords en pointillés de la colonne. */
+.section-band::before, .section-band::after {
+  --node: linear-gradient(var(--guide-node), var(--guide-node));
+  --rule: linear-gradient(var(--guide-line), var(--guide-line));
+  content: '';
+  position: absolute;
+  inset-block: -1px;
+  width: calc(max(.5rem, (100cqw - var(--container-3xl)) / 2) + 2px);
+  background:
+    var(--node) var(--end) top / 3px 3px no-repeat,
+    var(--node) var(--end) bottom / 3px 3px no-repeat,
+    var(--rule) top / 100% 1px no-repeat,
+    var(--rule) bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(135deg, transparent 0 6px, var(--guide-line) 6px 7px);
+  pointer-events: none;
+}
+
+.section-band::before { right: calc(100% - 1px); --end: right; }
+.section-band::after { left: calc(100% - 1px); --end: left; }
 
 .section-title {
   font-family: Georgia, 'Times New Roman', serif;
@@ -45,12 +102,30 @@ body {
 
 .mono { font-family: var(--font-mono); }
 
+::selection { color: var(--color-paper); background: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+html.theme-transition::view-transition-group(root),
+html.theme-transition::view-transition-old(root) { animation: none; }
+
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) { mix-blend-mode: normal; }
+
+html.theme-transition::view-transition-new(root) {
+  animation: theme-wipe 1.2s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes theme-wipe {
+  from { clip-path: circle(0 at var(--theme-x) var(--theme-y)); }
+  to { clip-path: circle(150vmax at var(--theme-x) var(--theme-y)); }
+}
+
 /* Écran de chargement : CSS seul, disparaît même sans JS */
 #loader {
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center;
   background: var(--color-paper);
-  background-image: radial-gradient(circle, #2a2a30 1px, transparent 1.2px);
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px);
   background-size: 22px 22px;
   animation: loader-out .5s ease 1.5s forwards;
 }
@@ -71,5 +146,5 @@ body {
 }
 
 .pulse-dot { animation: pulse 2s ease-out infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(123 140 255 / .45); } 100% { box-shadow: 0 0 0 8px rgb(123 140 255 / 0); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 45%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
 @media (prefers-reduced-motion: reduce) { .pulse-dot { animation: none; } }

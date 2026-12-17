@@ -6,7 +6,7 @@ const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].github;
 const data = await getContributions();
 const CELL = 11, GAP = 3;
-const COLORS = ['#16161c', '#0e4429', '#006d32', '#26a641', '#39d353'];
+const COLORS = [0, 1, 2, 3, 4].map(level => `var(--heat-${level})`);
 // Colonnes = semaines (dimanche → samedi). On complète la première semaine pour garder l'alignement.
 const weeks: ({ date: string; count: number; level: number } | null)[][] = [];
 if (data) {
@@ -23,7 +23,7 @@ const height = 7 * (CELL + GAP);
 const fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
 ---
 {data ? (
-  <div>
+  <div class="heatmap">
     <p class="mt-3 text-muted"><strong class="font-medium text-ink">{fmt.format(data.total)}</strong> {c.total}</p>
     <div data-heat class="mt-5 overflow-x-auto rounded-2xl border border-line bg-column p-4">
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${fmt.format(data.total)} ${c.total}`} class="block">
@@ -44,3 +44,19 @@ const fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
 <script>
   document.querySelectorAll<HTMLElement>('[data-heat]').forEach((el) => { el.scrollLeft = el.scrollWidth; });
 </script>
+<style>
+  .heatmap {
+    --heat-0: #16161c;
+    --heat-1: #0e4429;
+    --heat-2: #006d32;
+    --heat-3: #26a641;
+    --heat-4: #39d353;
+  }
+  :global(html[data-theme='light']) .heatmap {
+    --heat-0: #dfdfde;
+    --heat-1: #a5e1b4;
+    --heat-2: #5ab775;
+    --heat-3: #238548;
+    --heat-4: #0d4c2b;
+  }
+</style>

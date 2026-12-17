@@ -60,7 +60,7 @@ const small = [c.pokemon, c.films, c.gym];
 <ul class="fan mt-6 flex justify-center gap-1 px-2 pb-8 sm:gap-3 sm:px-4">
   {travel.map((t, i) => (
     <li class="fan-card" style={`--r:${t.rot}deg`}>
-      <figure class="w-[4rem] bg-column p-1 pb-1.5 shadow-md ring-1 ring-white/10 sm:w-32 sm:p-2 sm:pb-2">
+      <figure class="w-[4rem] bg-column p-1 pb-1.5 shadow-md ring-1 ring-ink/10 sm:w-32 sm:p-2 sm:pb-2">
         <img src={`/media/photos/${t.src}-thumb.webp`} alt={c.travel.alts[i]} width={t.w} height={t.h} loading="lazy" class="aspect-[3/4] w-full object-cover" />
         <figcaption class="mono mt-1.5 text-center text-[8px] leading-tight text-muted sm:text-[10px]">{c.travel.captions[i]}</figcaption>
       </figure>

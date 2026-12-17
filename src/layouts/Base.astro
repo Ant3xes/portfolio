@@ -14,11 +14,19 @@ const site = Astro.site!;
 const canonical = new URL(lang === 'fr' ? pathFr : pathEn, site).href;
 ---
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang={t.htmlLang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0b0d" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#fcfcfb';
+        }
+      } catch { /* Stockage indisponible : garder le thème sombre. */ }
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
     {noindex && <meta name="robots" content="noindex" />}
