@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import BrowserFrame from './BrowserFrame.astro';
+import ProjectVideo from './ProjectVideo.astro';
 import { kindLabel, projectPath, type Project } from '../data/projects';
 import { copy } from '../data/copy';
 import { ui, EMAIL, type Lang } from '../i18n/ui';
@@ -11,7 +12,9 @@ const t = ui[lang];
 const c = copy[lang].projects;
 const home = lang === 'fr' ? '/' : '/en/';
 const hrefs = { fr: projectPath(p, 'fr'), en: projectPath(p, 'en') };
-const cover = p.images[0]?.src;
+const cover = `/media/projets/${p.slug[lang]}/poster.jpg`;
+const shots = p.images.filter((i) => !i.mobile);
+const phones = p.images.filter((i) => i.mobile);
 ---
 <Base lang={lang} title={`${p.title} — Romain Pereira`} description={p.tagline[lang]} pathFr={hrefs.fr} pathEn={hrefs.en} image={cover}>
   <div class="relative z-10 mx-auto max-w-3xl column">
@@ -26,18 +29,21 @@ const cover = p.images[0]?.src;
       <p class="mt-3 text-lg leading-relaxed">{p.tagline[lang]}</p>
       <p class="mono mt-3 text-xs text-muted">{c.status} : {p.status[lang]}</p>
 
-      {p.images.length > 0 && (
-        <section class="mt-8" aria-label={c.gallery}>
-          <BrowserFrame label={p.title}>
-            <img src={p.images[0].src} alt={p.images[0].alt[lang]} width="1440" height="900" class="w-full" />
-          </BrowserFrame>
-          <div class="mt-4 grid grid-cols-[2fr_1fr_1fr] items-start gap-3">
-            {p.images.slice(1).map((img) => (
-              <img src={img.src} alt={img.alt[lang]} width={img.mobile ? 390 : 1440} height={img.mobile ? 844 : 900} loading="lazy" class="w-full rounded-xl border border-line" />
+      <section class="mt-8" aria-label={c.gallery}>
+        <BrowserFrame label={p.frameUrl[lang]}>
+          <ProjectVideo slug={p.slug[lang]} alt={p.video.alt[lang]} lang={lang} />
+        </BrowserFrame>
+        {p.images.length > 0 && (
+          <div class="mt-4 grid grid-cols-2 items-start gap-3">
+            {shots.map((img) => (
+              <img src={img.src} alt={img.alt[lang]} width="1440" height="900" loading="lazy" class="w-full rounded-xl border border-line" />
+            ))}
+            {phones.map((img) => (
+              <img src={img.src} alt={img.alt[lang]} width="390" height="844" loading="lazy" class="mx-auto w-3/4 rounded-xl border border-line" />
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       <section class="mt-10"><h2 class="section-title">{c.problem}</h2><p class="mt-3 leading-relaxed text-muted">{p.problem[lang]}</p></section>
       <section class="mt-10"><h2 class="section-title">{c.delivered}</h2>

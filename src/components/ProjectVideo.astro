@@ -1,0 +1,73 @@
+---
+import type { Lang } from '../i18n/ui';
+const { slug, alt, lang } = Astro.props as { slug: string; alt: string; lang: Lang };
+const base = `/media/projets/${slug}`;
+const labels = lang === 'fr' ? { pause: 'Mettre la vidéo en pause', play: 'Lire la vidéo' } : { pause: 'Pause the video', play: 'Play the video' };
+---
+<div class="project-video relative aspect-video bg-paper" data-pause-label={labels.pause} data-play-label={labels.play}>
+  <video
+    class="block size-full object-cover"
+    width="1280"
+    height="720"
+    muted
+    loop
+    playsinline
+    autoplay
+    preload="none"
+    poster={`${base}/poster.jpg`}
+    aria-label={alt}
+  >
+    <source src={`${base}/demo.webm`} type="video/webm" />
+    <source src={`${base}/demo.mp4`} type="video/mp4" />
+  </video>
+  <button
+    type="button"
+    class="project-video-toggle absolute right-2 bottom-2 flex size-8 items-center justify-center rounded-full border border-line bg-paper/90 text-ink backdrop-blur transition hover:border-ink/40"
+    aria-label={labels.pause}
+  >
+    <svg class="pv-pause" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="3" height="9" rx="0.8" /><rect x="7" y="1.5" width="3" height="9" rx="0.8" /></svg>
+    <svg class="pv-play hidden" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.7-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" /></svg>
+  </button>
+</div>
+
+<script>
+  // Lecture seulement quand la vidéo est visible ; arrêtée d’office en mouvement réduit.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('.project-video').forEach((box) => {
+    const video = box.querySelector('video');
+    const button = box.querySelector<HTMLButtonElement>('.project-video-toggle');
+    if (!video || !button) return;
+    let visible = false;
+    let userPaused = reduce.matches;
+    const sync = () => {
+      const paused = video.paused;
+      button.setAttribute('aria-label', (paused ? box.dataset.playLabel : box.dataset.pauseLabel) ?? '');
+      button.querySelector('.pv-pause')?.classList.toggle('hidden', paused);
+      button.querySelector('.pv-play')?.classList.toggle('hidden', !paused);
+    };
+    const apply = () => {
+      if (visible && !userPaused) video.play().catch(() => {});
+      else video.pause();
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    button.addEventListener('click', () => {
+      userPaused = !video.paused;
+      if (userPaused) video.pause();
+      else video.play().catch(() => {});
+    });
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        apply();
+      },
+      { threshold: 0.35 },
+    ).observe(box);
+    reduce.addEventListener('change', () => {
+      if (reduce.matches) userPaused = true;
+      apply();
+    });
+    if (userPaused) video.pause();
+    sync();
+  });
+</script>

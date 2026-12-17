@@ -12,9 +12,9 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 
 | Média | Source de la capture |
 | --- | --- |
-| `la-cotriade` | Site de préproduction de La Cotriade, visuels du restaurant intégrés au site. Parcours accueil → Carte et menus ; prix masqués pour la capture. |
+| `la-cotriade` | Site de préproduction de La Cotriade, visuels du restaurant intégrés au site. Parcours accueil (photo sans visage) → Cartes et menus → Plateaux à emporter ; prix masqués, bouton flottant « Essayer des styles » et bandeau cookies masqués pour la capture. |
 | `pdf-to-csv` | [Application locale](https://github.com/Ant3xes/pdf-to-csv), avec trois factures créées pour la démo (« Atelier Lune » et « Papeterie Comete »). |
-| `budget-web-app` | [Application locale](https://github.com/Ant3xes/budget_web_app) et son jeu de démonstration `supabase/demo/seed-demo.sql`, dans un Supabase local jetable. |
+| `budget-web-app` | [Application locale](https://github.com/Ant3xes/budget_web_app) et son jeu de démonstration `supabase/demo/seed-demo.sql`, dans un Supabase local jetable ; bandeau cookies fermé (« Compris ») avant de filmer. |
 | `hermes-hq` | Mode démo local sur les fixtures fictives du projet, sans connexion à une instance Hermes. |
 
 ## Logos des expériences
