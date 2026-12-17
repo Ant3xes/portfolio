@@ -1,43 +1,82 @@
 ---
+import '@fontsource/instrument-serif/latin-400.css';
 import { stackGroups } from '../data/stack';
 import { copy } from '../data/copy';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].stack;
+const filters = [{ id: 'all', label: c.all }, ...stackGroups.map(({ id, label }) => ({ id, label: label[lang] }))];
 ---
 <p class="mt-3 text-muted">{c.lead}</p>
 <div data-stack class="mt-5">
-  <div role="group" aria-label={c.filterLabel} hidden data-tabs class="flex flex-wrap gap-2">
-    <button type="button" data-filter="all" aria-pressed="true" class="stack-tab mono rounded-full border border-ink/20 px-3 py-1 text-xs">{c.all}</button>
-    {stackGroups.map((g) => <button type="button" data-filter={g.id} aria-pressed="false" class="stack-tab mono rounded-full border border-ink/20 px-3 py-1 text-xs">{g.label[lang]}</button>)}
+  <div role="group" aria-label={c.filterLabel} hidden data-tabs class="relative flex-wrap gap-1 rounded-lg border border-line bg-column p-1.5">
+    <span aria-hidden="true" data-pill class="pointer-events-none absolute top-0 left-0 origin-top-left rounded-md bg-ink"></span>
+    {filters.map(({ id, label }) => (
+      <button type="button" data-filter={id} aria-pressed={id === 'all'} class="stack-tab mono relative rounded-md px-2.5 py-2 text-xs text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{label}</button>
+    ))}
   </div>
   <div class="mt-5 space-y-5">
     {stackGroups.map((g) => (
       <div data-group={g.id}>
         <h3 class="mono text-xs uppercase tracking-wider text-muted">{g.label[lang]}</h3>
         <ul class="mt-2 flex flex-wrap gap-2">
-          {g.items.map((s) => <li class="rounded-lg border border-line bg-column px-3 py-1.5 text-sm transition hover:-translate-y-0.5 hover:border-ink/40">{s}</li>)}
+          {g.items.map(([name, icon]) => (
+            <li class="mono inline-flex items-center gap-2 rounded-md border border-line bg-column px-2.5 py-1.5 text-xs">
+              <span aria-hidden="true" class="size-4 shrink-0 bg-current" style={`mask: url('/media/stack/${icon}.svg') center / contain no-repeat`}></span>
+              {name}
+            </li>
+          ))}
         </ul>
       </div>
     ))}
   </div>
 </div>
 <style>
-  .stack-tab[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
-  .stack-tab[aria-pressed='false']:hover { border-color: var(--color-ink); }
+  :global(#stack-title) { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  [data-tabs]:not([hidden]) { display: flex; }
+  .stack-tab[aria-pressed='true'] { color: var(--color-paper); }
 </style>
 <script>
-  document.querySelectorAll<HTMLElement>('[data-stack]').forEach((root) => {
-    const tabs = root.querySelector<HTMLElement>('[data-tabs]');
-    if (!tabs) return;
+  import { animate } from 'motion/mini';
+
+  const root = document.querySelector<HTMLElement>('[data-stack]');
+  const tabs = root?.querySelector<HTMLElement>('[data-tabs]');
+  const pill = tabs?.querySelector<HTMLElement>('[data-pill]');
+  const buttons = [...(tabs?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? [])];
+  let active = buttons[0];
+
+  if (root && tabs && pill && active) {
+    const groups = root.querySelectorAll<HTMLElement>('[data-group]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let animation: ReturnType<typeof animate> | undefined;
+
+    function placePill(button: HTMLButtonElement, previous?: DOMRect) {
+      if (!pill || !tabs) return;
+      animation?.stop();
+      const { offsetLeft: x, offsetTop: y, offsetWidth: width, offsetHeight: height } = button;
+      pill.style.width = `${width}px`;
+      pill.style.height = `${height}px`;
+      const end = `translate(${x}px, ${y}px)`;
+      pill.style.transform = end;
+      if (previous && !reduced.matches) {
+        const box = tabs.getBoundingClientRect();
+        const start = `translate(${previous.left - box.left - tabs.clientLeft}px, ${previous.top - box.top - tabs.clientTop}px) scaleX(${previous.width / width})`;
+        animation = animate(pill, { transform: [start, end] }, { duration: 0.24, ease: [0.22, 1, 0.36, 1] });
+      }
+    }
+
     tabs.hidden = false;
-    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('button')];
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        const f = b.dataset.filter;
-        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-        root.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => { g.hidden = f !== 'all' && g.dataset.group !== f; });
-      }),
-    );
-  });
+    placePill(active);
+    new ResizeObserver(() => placePill(active)).observe(tabs);
+    void document.fonts.ready.then(() => placePill(active));
+    reduced.addEventListener('change', () => placePill(active));
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      if (button === active) return;
+      const previous = pill.getBoundingClientRect();
+      active = button;
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === active)));
+      groups.forEach((group) => { group.hidden = active.dataset.filter !== 'all' && group.dataset.group !== active.dataset.filter; });
+      placePill(active, previous);
+    }));
+  }
 </script>

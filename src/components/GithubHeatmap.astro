@@ -1,40 +1,50 @@
 ---
-import { getContributions } from '../data/github';
+import { getContributions, type Day } from '../data/github';
 import { copy, URLS } from '../data/copy';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].github;
 const data = await getContributions();
-const CELL = 11, GAP = 3;
-const COLORS = [0, 1, 2, 3, 4].map(level => `var(--heat-${level})`);
-// Colonnes = semaines (dimanche → samedi). On complète la première semaine pour garder l'alignement.
-const weeks: ({ date: string; count: number; level: number } | null)[][] = [];
-if (data) {
-  const days = data.days;
-  let col: (typeof days[number] | null)[] = Array((new Date(days[0].date + 'T00:00:00Z')).getUTCDay()).fill(null);
-  for (const d of days) {
-    col.push(d);
-    if (col.length === 7) { weeks.push(col); col = []; }
-  }
-  if (col.length) weeks.push(col);
-}
-const width = weeks.length * (CELL + GAP);
-const height = 7 * (CELL + GAP);
-const fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
+const days = data?.days ?? [];
+const CELL = 10, STEP = 12, HEADER = 19;
+const colors = [0, 1, 2, 3, 4].map(level => `var(--heat-${level})`);
+const firstDay = days[0] ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
+const width = Math.ceil((firstDay + days.length) / 7) * STEP - (STEP - CELL);
+const height = HEADER + 6 * STEP + CELL;
+const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
+const fmt = new Intl.NumberFormat(locale);
+const formatDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+const formatMonth = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+const x = (index: number) => Math.floor((firstDay + index) / 7) * STEP;
+const label = (day: Day) => `${fmt.format(day.count)} ${day.count === 1 ? c.oneContribOn : c.contribOn} ${formatDate.format(new Date(`${day.date}T00:00:00Z`))}`;
+const months = days.flatMap((day, i) => {
+  const month = day.date.slice(0, 7);
+  return month !== days[i - 1]?.date.slice(0, 7)
+    ? [{ x: x(i), text: formatMonth.format(new Date(`${day.date}T00:00:00Z`)) }]
+    : [];
+}).filter((month, i, entries) => i === 0 || month.x - entries[i - 1].x >= 4 * STEP);
 ---
-{data ? (
+{data && days.length ? (
   <div class="heatmap">
     <p class="mt-3 text-muted"><strong class="font-medium text-ink">{fmt.format(data.total)}</strong> {c.total}</p>
-    <div data-heat class="mt-5 overflow-x-auto rounded-2xl border border-line bg-column p-4">
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${fmt.format(data.total)} ${c.total}`} class="block">
-        {weeks.map((w, x) => w.map((d, y) => d && (
-          <rect x={x * (CELL + GAP)} y={y * (CELL + GAP)} width={CELL} height={CELL} rx="2" fill={COLORS[d.level]}><title>{`${d.count} ${c.contribOn} ${d.date}`}</title></rect>
-        )))}
-      </svg>
+    <span id="heat-keyboard" class="sr-only">{c.keyboard}</span>
+    <div data-calendar class="relative mt-8">
+      <div data-heat class="overflow-x-auto rounded-xl border border-line bg-paper p-3">
+        <svg width={width} height={height} role="group" aria-label={c.title} aria-describedby="heat-keyboard" class="block max-w-none">
+          {months.map((month) => (
+            <text aria-hidden="true" x={Math.min(month.x, width - 32)} y="11" class="mono fill-muted text-[10px]">{month.text}</text>
+          ))}
+          {days.map((day, index) => (
+            <rect data-day role="img" aria-label={label(day)} tabindex={index === days.length - 1 ? 0 : -1}
+              x={x(index)} y={HEADER + ((index + firstDay) % 7) * STEP} width={CELL} height={CELL} rx="2" fill={colors[day.level]} />
+          ))}
+        </svg>
+      </div>
+      <span data-heat-tip hidden aria-hidden="true" class="heat-tip mono absolute top-0 z-10 rounded-md border border-line bg-paper px-2.5 py-1.5 text-xs text-ink shadow-lg"></span>
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
       <span class="mono">{c.measured} {data.fetchedAt}</span>
-      <span class="flex items-center gap-1.5"><span>{c.less}</span>{COLORS.map((col) => <i class="size-3 rounded-[3px]" style={`background:${col}`}></i>)}<span>{c.more}</span></span>
+      <span class="flex items-center gap-1.5"><span>{c.less}</span>{colors.map((col) => <i class="size-3 rounded-[3px]" style={`background:${col}`}></i>)}<span>{c.more}</span></span>
     </div>
     <p class="mt-4"><a href={URLS.github} target="_blank" rel="noopener" class="text-sm underline decoration-line underline-offset-4 hover:decoration-ink">{c.profile} ↗</a></p>
   </div>
@@ -42,21 +52,81 @@ const fmt = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
   <p class="mt-4 rounded-2xl border border-dashed border-line p-5 text-sm text-muted">{c.fallback} <a href={URLS.github} target="_blank" rel="noopener" class="underline underline-offset-4">{c.profile} ↗</a></p>
 )}
 <script>
-  document.querySelectorAll<HTMLElement>('[data-heat]').forEach((el) => { el.scrollLeft = el.scrollWidth; });
+  const calendar = document.querySelector<HTMLElement>('[data-calendar]');
+  const scroller = calendar?.querySelector<HTMLElement>('[data-heat]');
+  const tip = calendar?.querySelector<HTMLElement>('[data-heat-tip]');
+  const cells = [...(scroller?.querySelectorAll<SVGRectElement>('[data-day]') ?? [])];
+  const dayCell = (target: EventTarget | null) => target instanceof SVGRectElement && target.hasAttribute('data-day') ? target : null;
+
+  if (calendar && scroller && tip && cells.length) {
+    let current = cells[cells.length - 1];
+    let shown: SVGRectElement | null = null;
+    scroller.scrollLeft = scroller.scrollWidth;
+
+    function updateTip(cell: SVGRectElement | null) {
+      if (!calendar || !tip) return;
+      shown = cell;
+      tip.hidden = !cell;
+      if (!cell) return;
+      const area = calendar.getBoundingClientRect();
+      const box = cell.getBoundingClientRect();
+      if (box.right <= area.left || box.left >= area.right) {
+        tip.hidden = true;
+        return;
+      }
+      tip.textContent = cell.getAttribute('aria-label');
+      const centered = box.left + box.width / 2 - area.left - tip.offsetWidth / 2;
+      tip.style.left = `${Math.max(0, Math.min(centered, area.width - tip.offsetWidth))}px`;
+    }
+
+    // A keyboard scroll can move cells under a stationary pointer. Only real movement takes over.
+    calendar.addEventListener('pointermove', (event) => {
+      const cell = dayCell(event.target);
+      if (cell && cell !== shown) updateTip(cell);
+    });
+    calendar.addEventListener('pointerleave', () => updateTip(dayCell(document.activeElement)));
+    scroller.addEventListener('scroll', () => { if (shown) updateTip(dayCell(document.activeElement)); }, { passive: true });
+    calendar.addEventListener('focusin', (event) => {
+      const cell = dayCell(event.target);
+      if (!cell) return;
+      current.setAttribute('tabindex', '-1');
+      current = cell;
+      current.setAttribute('tabindex', '0');
+      updateTip(cell);
+    });
+    calendar.addEventListener('focusout', () => updateTip(null));
+    calendar.addEventListener('click', (event) => { dayCell(event.target)?.focus(); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && shown) updateTip(null);
+      const cell = dayCell(event.target);
+      if (!cell || !scroller.contains(cell)) return;
+      const index = cells.indexOf(cell);
+      const next = { ArrowLeft: index - 7, ArrowRight: index + 7, ArrowUp: index - 1, ArrowDown: index + 1, Home: 0, End: cells.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      cells[next]?.focus();
+    });
+  }
 </script>
 <style>
   .heatmap {
-    --heat-0: #16161c;
-    --heat-1: #0e4429;
-    --heat-2: #006d32;
-    --heat-3: #26a641;
-    --heat-4: #39d353;
+    --heat-0: #27272a;
+    --heat-1: #52525c;
+    --heat-2: #71717b;
+    --heat-3: #d4d4d8;
+    --heat-4: #f4f4f5;
   }
   :global(html[data-theme='light']) .heatmap {
-    --heat-0: #dfdfde;
-    --heat-1: #a5e1b4;
-    --heat-2: #5ab775;
-    --heat-3: #238548;
-    --heat-4: #0d4c2b;
+    --heat-0: #f4f4f5;
+    --heat-1: #d4d4d8;
+    --heat-2: #71717b;
+    --heat-3: #3f3f46;
+    --heat-4: #09090b;
+  }
+  .heat-tip { max-width: 100%; transform: translateY(-100%); }
+  [data-day]:hover, [data-day]:focus-visible {
+    outline: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
   }
 </style>
