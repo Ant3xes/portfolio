@@ -1,0 +1,111 @@
+---
+import type { Lang } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+const fonts = [
+  ['instrument-serif', 'Instrument Serif'],
+  ['geist-pixel', 'Geist Pixel'],
+  ['gloria-hallelujah', 'Gloria Hallelujah'],
+  ['archivo-black', 'Archivo Black'],
+  ['caveat', 'Caveat'],
+  ['bricolage-grotesque', 'Bricolage Grotesque'],
+  ['syne', 'Syne'],
+  ['unbounded', 'Unbounded'],
+  ['fraunces', 'Fraunces'],
+  ['bungee', 'Bungee'],
+];
+---
+<aside id="font-preview" hidden data-error={fr ? 'Police indisponible. Réessayez.' : 'Font unavailable. Try again.'}>
+  <label for="font-preview-choice">{fr ? 'Police des titres' : 'Heading font'}</label>
+  <select id="font-preview-choice">
+    <option value="">{fr ? 'Par défaut' : 'Default'}</option>
+    {fonts.map(([id, name]) => <option value={id}>{name}</option>)}
+  </select>
+  <p role="status"></p>
+</aside>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('#font-preview')!;
+  const select = panel.querySelector('select')!;
+  const status = panel.querySelector('p')!;
+  const storageKey = 'portfolio-heading-font';
+  const root = document.documentElement;
+  let active = '';
+  let request = 0;
+
+  async function apply(choice: string, persist = false) {
+    const id = ++request;
+    status.textContent = '';
+    const option = Array.from(select.options).find((option) => option.value === choice);
+    if (!option) return;
+
+    if (!choice) {
+      root.removeAttribute('data-preview-font');
+      root.style.removeProperty('--preview-heading-font');
+    } else if (choice !== active) {
+      const family = `Portfolio Preview ${choice}`;
+      try {
+        const font = await new FontFace(family, `url(/fonts/preview/${choice}/latin.woff2) format('woff2')`).load();
+        if (id !== request) return;
+        document.fonts.add(font);
+        root.style.setProperty('--preview-heading-font', `"${family}", var(--font-sans)`);
+        root.dataset.previewFont = choice;
+      } catch {
+        if (id !== request) return;
+        select.value = active;
+        status.textContent = panel.dataset.error ?? '';
+        return;
+      }
+    }
+
+    active = choice;
+    select.value = choice;
+    if (persist) {
+      try {
+        if (choice) localStorage.setItem(storageKey, choice);
+        else localStorage.removeItem(storageKey);
+      } catch { /* L'aperçu reste actif sur la page courante. */ }
+    }
+  }
+
+  panel.hidden = new URLSearchParams(location.search).get('fonts') !== '1';
+  select.addEventListener('change', () => void apply(select.value, true));
+  try { void apply(localStorage.getItem(storageKey) ?? ''); } catch { /* Garder le défaut. */ }
+</script>
+
+<style>
+  :global(html[data-preview-font] :is(h1, h2, h3, h4, h5, h6)) {
+    font-family: var(--preview-heading-font);
+    overflow-wrap: anywhere;
+  }
+
+  aside {
+    position: fixed;
+    inset: auto max(.75rem, env(safe-area-inset-right)) calc(5.5rem + env(safe-area-inset-bottom)) auto;
+    z-index: 55;
+    display: grid;
+    gap: .3rem;
+    width: 11.5rem;
+    max-width: calc(100% - 1.5rem);
+    padding: .55rem .65rem;
+    border: 1px solid var(--guide-node);
+    border-radius: .5rem;
+    background: var(--color-column);
+    color: var(--color-ink);
+    font: 500 .75rem/1.3 var(--font-sans);
+  }
+
+  aside[hidden] { display: none; }
+  select {
+    appearance: auto;
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: .5rem;
+    border: 1px solid var(--guide-node);
+    border-radius: .25rem;
+    background: var(--color-paper);
+    color: inherit;
+  }
+  p:empty { display: none; }
+</style>

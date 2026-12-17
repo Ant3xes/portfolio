@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { ui, type Lang } from '../i18n/ui';
 import Loader from '../components/Loader.astro';
+import FontPreview from '../components/FontPreview.astro';
 import Decor from '../components/Decor.astro';
 
 const { lang, title, description, noindex = false, decor = false, pathFr = '/', pathEn = '/en/', image = '/og.png' } = Astro.props as {
@@ -12,6 +13,7 @@ const pageTitle = title ?? t.title;
 const pageDesc = description ?? t.description;
 const site = Astro.site!;
 const canonical = new URL(lang === 'fr' ? pathFr : pathEn, site).href;
+const home = ['/', '/en', '/en/'].includes(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang={t.htmlLang} data-theme="dark">
@@ -44,9 +46,10 @@ const canonical = new URL(lang === 'fr' ? pathFr : pathEn, site).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <Loader label={t.loading} />
+    <Loader lang={lang} home={home} />
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{t.skip}</a>
     {decor && <Decor />}
     <slot />
+    <FontPreview lang={lang} />
   </body>
 </html>

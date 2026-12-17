@@ -23,7 +23,7 @@ const arrow = '↗';
   <main id="main">
     <!-- Intro -->
     <section class="px-5 pt-8 pb-8 sm:px-8" aria-labelledby="intro-title">
-      <div class="reveal flex items-start gap-5" style="--d:0">
+      <div class="flex items-start gap-5">
         <Image
           src={photo}
           alt={t.photoAlt}
@@ -40,16 +40,16 @@ const arrow = '↗';
         </div>
       </div>
 
-      <p class="reveal mt-6 text-lg leading-relaxed" style="--d:100">{t.intro}</p>
+      <p class="mt-6 text-lg leading-relaxed">{t.intro}</p>
 
-      <p class="reveal mt-5" style="--d:200">
+      <p class="mt-5">
         <a href="#contact" class="group inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-column py-1.5 pl-3 pr-4 text-sm shadow-sm transition hover:border-ink/40">
           <span class="pulse-dot size-2 rounded-full bg-accent" aria-hidden="true"></span>
           {t.available}
         </a>
       </p>
 
-      <dl class="reveal mt-7 grid gap-x-8 gap-y-3 rounded-2xl border border-line bg-column/70 p-5 text-sm sm:grid-cols-2" style="--d:300">
+      <dl class="mt-7 grid gap-x-8 gap-y-3 rounded-2xl border border-line bg-column/70 p-5 text-sm sm:grid-cols-2">
         <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.jobLabel}</dt><dd>{t.info.job}</dd></div>
         <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.placeLabel}</dt><dd>{t.info.place}</dd></div>
         <div><dt class="mono text-xs uppercase tracking-wider text-muted">{t.info.clock}</dt><dd><ParisClock client:only="react" /></dd></div>

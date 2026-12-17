@@ -1,10 +1,170 @@
 ---
-const { label } = Astro.props;
+import type { Lang } from '../i18n/ui';
+
+const { lang, home } = Astro.props as { lang: Lang; home: boolean };
+const en = lang === 'en';
 ---
-<div id="loader" role="status" aria-live="polite">
-  <div class="flex flex-col items-center gap-4">
-    <span class="word mono text-sm tracking-[0.3em] uppercase">Romain Pereira</span>
-    <div class="bar"><i></i></div>
-    <span class="sr-only">{label}</span>
+<!-- Motif inspiré de https://www.harshitr.me/ ; plan dessiné en CSS pour ce portfolio. -->
+<div id="loader" aria-hidden="true" inert>
+  <div class="sheet">
+    <div class="blueprint">
+      <div class="identity">
+        {home && <div class="wire avatar"><span>Avatar</span></div>}
+        <div class="heading">
+          <div class="wire title"><span>{en ? 'Title' : 'Titre'}</span></div>
+          <div class="wire subtitle"></div>
+        </div>
+      </div>
+      <div class="wire intro"><span>Intro</span></div>
+      <div class="wire overview"><span>{en ? 'Overview' : 'Aperçu'}</span></div>
+      <div class="band"><div class="wire"><span>Section</span></div></div>
+      <div class="cards">
+        {[0, 1, 2].map((index) => <div class="wire" style={`--delay:${.7 + index * .09}s`}></div>)}
+      </div>
+    </div>
+    <div class="plan-dock">
+      {Array.from({ length: 8 }, () => <i></i>)}
+      <span>Navigation</span>
+    </div>
+    <div class="legend"><span>{en ? 'Sheet 01 / Portfolio' : 'Plan 01 / Portfolio'}</span><span>FR / EN</span></div>
   </div>
+  <div class="scan"></div>
 </div>
+<script is:inline>
+  (() => {
+    try {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('portfolio-intro')) return;
+      const loader = document.getElementById('loader');
+      sessionStorage.setItem('portfolio-intro', '1');
+
+      const listeners = new AbortController();
+      const dismiss = () => {
+        listeners.abort();
+        loader.remove();
+      };
+      const options = { signal: listeners.signal };
+      loader.addEventListener('animationend', (event) => {
+        if (event.target === loader) dismiss();
+      }, options);
+      window.addEventListener('pointerdown', dismiss, options);
+      window.addEventListener('keydown', dismiss, options);
+      window.addEventListener('pagehide', dismiss, options);
+      loader.dataset.play = '';
+    } catch { /* Si le stockage est indisponible, ne pas rejouer le plan à chaque page. */ }
+  })();
+</script>
+
+<style>
+  #loader { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #loader[data-play] {
+      --wipe-duration: .85s;
+      --wipe-delay: 1.65s;
+      --wipe-ease: cubic-bezier(.58,.14,.26,.98);
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow: hidden;
+      pointer-events: none;
+      animation: plan-end var(--wipe-duration) linear var(--wipe-delay) both;
+    }
+  }
+
+  .sheet {
+    position: absolute;
+    inset: 0;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(to right, var(--guide-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--guide-line) 1px, transparent 1px),
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: center top;
+    animation: plan-wipe var(--wipe-duration) var(--wipe-ease) var(--wipe-delay) both;
+  }
+
+  .blueprint {
+    width: min(calc(100% - 1rem), var(--container-3xl));
+    height: 100%;
+    margin-inline: auto;
+    padding: 2rem clamp(1.25rem, 3vw, 2rem);
+    border-inline: 1px dashed var(--guide-node);
+  }
+
+  .identity { display: flex; align-items: flex-start; gap: 1.25rem; }
+  .heading { flex: 1; min-width: 0; }
+  .wire {
+    position: relative;
+    border: 1px solid var(--guide-node);
+    background: repeating-linear-gradient(135deg, transparent 0 5px, var(--guide-line) 5px 6px);
+    animation: draw .52s cubic-bezier(.16,1,.3,1) var(--delay, 0s) both;
+  }
+
+  .avatar {
+    width: 6rem;
+    aspect-ratio: 1;
+    flex: none;
+    background:
+      linear-gradient(to bottom right, transparent calc(50% - .5px), var(--guide-node), transparent calc(50% + .5px)),
+      linear-gradient(to top right, transparent calc(50% - .5px), var(--guide-node), transparent calc(50% + .5px));
+  }
+
+  .title { width: min(100%, 340px); height: 2.8rem; --delay: .1s; }
+  .subtitle { width: min(80%, 200px); height: 1rem; margin-top: .6rem; --delay: .2s; }
+  .intro { height: 3.5rem; margin-top: 1.5rem; --delay: .31s; }
+  .overview { height: 7rem; margin-top: 1.5rem; --delay: .43s; }
+  .band {
+    margin: 2rem calc(-1 * clamp(1.25rem, 3vw, 2rem)) 1.5rem;
+    padding: .65rem clamp(1.25rem, 3vw, 2rem);
+    border-block: 1px solid var(--guide-node);
+    animation: draw .52s ease-out .55s both;
+  }
+  .band .wire { height: 1.8rem; width: min(42%, 9rem); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .cards .wire { height: 5rem; }
+
+  .wire span, .plan-dock span, .legend {
+    font: 10px/1.2 ui-monospace, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .wire span, .plan-dock span {
+    position: absolute;
+    inset: 3px auto auto 3px;
+    padding: 2px 4px;
+    color: var(--color-paper);
+    background: var(--color-ink);
+  }
+
+  .plan-dock {
+    position: absolute;
+    bottom: calc(2rem + env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    gap: clamp(4px, 1vw, 8px);
+    padding: 1.4rem 6px 6px;
+    background: var(--color-paper);
+    border: 1px dashed var(--guide-node);
+    animation: draw .52s ease-out .93s both;
+  }
+  .plan-dock i { width: clamp(24px, 6vw, 32px); aspect-ratio: 1; border: 1px dashed var(--guide-node); border-radius: 50%; }
+  .legend { position: absolute; inset: auto 1rem .65rem; display: flex; justify-content: space-between; color: var(--color-muted); }
+
+  .scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--color-ink) 1px, color-mix(in srgb, var(--color-accent) 48%, transparent) 2px, transparent 1.75rem);
+    animation: plan-scan var(--wipe-duration) var(--wipe-ease) var(--wipe-delay) both;
+  }
+
+  @media (min-width: 640px) { .avatar { width: 7rem; } .title { height: 3.5rem; } }
+  @keyframes draw { from { clip-path: inset(0 100% 0 0); opacity: .4; } to { clip-path: inset(0); } }
+  @keyframes plan-wipe { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0); } }
+  @keyframes plan-scan { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes plan-end { to { visibility: hidden; } }
+</style>
