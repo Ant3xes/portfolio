@@ -37,6 +37,12 @@ const t = ui[lang];
 
     <Contact lang={lang} />
 
+    <!-- Projets -->
+    <section id="projets" class="home-section" aria-labelledby="projets-title">
+      <h2 id="projets-title" class="section-title section-band">{t.slots.projects}</h2>
+      <Projects lang={lang} />
+    </section>
+
     <!-- Expérience -->
     <section id="experience" class="home-section" aria-labelledby="experience-title">
       <h2 id="experience-title" class="section-title section-band">{t.slots.experience}</h2>
@@ -47,12 +53,6 @@ const t = ui[lang];
     <section id="stack" class="home-section" aria-labelledby="stack-title">
       <h2 id="stack-title" class="section-title section-band">{t.slots.stack}</h2>
       <Stack lang={lang} />
-    </section>
-
-    <!-- Projets -->
-    <section id="projets" class="home-section" aria-labelledby="projets-title">
-      <h2 id="projets-title" class="section-title section-band">{t.slots.projects}</h2>
-      <Projects lang={lang} />
     </section>
 
     <!-- GitHub -->

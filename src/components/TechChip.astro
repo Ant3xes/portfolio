@@ -1,0 +1,20 @@
+---
+import { tech } from '../data/stack';
+import { logoColor } from '../data/chip-color';
+const { name } = Astro.props as { name: string };
+const { icon, color } = tech(name);
+const style = `--chip:${color};--chip-logo-dark:${logoColor(color, 'dark')};--chip-logo-light:${logoColor(color, 'light')}`;
+---
+<li class="tech-chip mono inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs" style={style}>
+  {icon && <span aria-hidden="true" class="tech-logo size-4 shrink-0" style={`mask: url('/media/stack/${icon}.svg') center / contain no-repeat`}></span>}
+  {name}
+</li>
+<style is:global>
+  .tech-chip {
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--chip) 12%, var(--color-column));
+    border-color: color-mix(in srgb, var(--chip) 55%, var(--color-line));
+  }
+  .tech-logo { background-color: var(--chip-logo-dark); }
+  html[data-theme='light'] .tech-logo { background-color: var(--chip-logo-light); }
+</style>

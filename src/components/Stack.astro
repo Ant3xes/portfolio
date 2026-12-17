@@ -1,5 +1,6 @@
 ---
 import { stackGroups } from '../data/stack';
+import TechChip from './TechChip.astro';
 import { copy } from '../data/copy';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
@@ -19,12 +20,7 @@ const filters = [{ id: 'all', label: c.all }, ...stackGroups.map(({ id, label })
       <div data-group={g.id}>
         <h3 class="mono text-xs uppercase tracking-wider text-muted">{g.label[lang]}</h3>
         <ul class="mt-2 flex flex-wrap gap-2">
-          {g.items.map(([name, icon]) => (
-            <li class="mono inline-flex items-center gap-2 rounded-md border border-line bg-column px-2.5 py-1.5 text-xs">
-              <span aria-hidden="true" class="size-4 shrink-0 bg-current" style={`mask: url('/media/stack/${icon}.svg') center / contain no-repeat`}></span>
-              {name}
-            </li>
-          ))}
+          {g.items.map((name) => <TechChip name={name} />)}
         </ul>
       </div>
     ))}
