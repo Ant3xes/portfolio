@@ -13,7 +13,7 @@ export const URLS = {
 export const copy = {
   fr: {
     projects: {
-      lead: 'Trois réalisations, expliquées simplement : le problème, ce qui a été livré, les outils.',
+      lead: 'Quatre réalisations, expliquées simplement : le problème, ce qui a été livré, les outils.',
       open: 'Voir le projet',
       back: 'Tous les projets',
       problem: 'Le problème',
@@ -137,7 +137,7 @@ export const copy = {
   },
   en: {
     projects: {
-      lead: 'Three pieces of work, explained simply: the problem, what was delivered, the tools.',
+      lead: 'Four pieces of work, explained simply: the problem, what was delivered, the tools.',
       open: 'See the project',
       back: 'All projects',
       problem: 'The problem',
