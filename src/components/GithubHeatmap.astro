@@ -22,7 +22,7 @@ const months = days.flatMap((day, i) => {
   return month !== days[i - 1]?.date.slice(0, 7)
     ? [{ x: x(i), text: formatMonth.format(new Date(`${day.date}T00:00:00Z`)) }]
     : [];
-}).filter((month, i, entries) => i === 0 || month.x - entries[i - 1].x >= 4 * STEP);
+}).filter((month, i, entries) => i !== 0 || !entries[1] || entries[1].x - month.x >= 4 * STEP);
 ---
 {data && days.length ? (
   <div class="heatmap">
