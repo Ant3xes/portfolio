@@ -1,0 +1,22 @@
+# Dix polices à essayer sur le portfolio
+
+Ouvrir [`/?fonts=1`](https://romain-pereira.pages.dev/?fonts=1) ou [`/en/?fonts=1`](https://romain-pereira.pages.dev/en/?fonts=1). Le panneau « Police des titres » change les titres du site, pas le texte courant. Le choix reste actif en naviguant, même sans le paramètre. Pour revenir au rendu initial et effacer le choix, sélectionner **Par défaut**.
+
+| Police | Licence | Source / version Fontsource | Pourquoi l’essayer |
+| --- | --- | --- | --- |
+| Instrument Serif | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/instrument-serif) · 5.3.1 · 400 | Empattements fins, silhouette étroite. Le choix le plus proche de la référence harshitr, pour un contraste éditorial avec Inter. |
+| Geist Pixel | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/geist-pixel) · 5.3.1 · 400 | Pixel net qui prolonge le quadrillage du loader. À comparer à petite taille sur les titres de section. |
+| Gloria Hallelujah | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/gloria-hallelujah) · 5.3.1 · 400 | Marqueur à la main, plus irrégulier qu’une script classique ; répond bien aux éléments de collage. |
+| Archivo Black | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/archivo-black) · 5.3.1 · 400 | Version d’affichage de la piste Archivo : très noire, directe, avec un contraste net par rapport au corps. |
+| Caveat | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/caveat) · 5.3.1 · 600 | Écriture cursive rapide, plus légère et resserrée que Gloria. Donne au nom l’allure d’une signature. |
+| Bricolage Grotesque | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/bricolage-grotesque) · 5.3.2 · 600 | Grotesque expressive sans sacrifier la lecture des titres longs. Un bon compromis pour le portfolio professionnel. |
+| Syne | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/syne) · 5.3.1 · 700 | Contours géométriques et lettres larges ; évoque une identité culturelle plutôt qu’une interface produit. Vérifier les retours à la ligne sur mobile. |
+| Unbounded | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/unbounded) · 5.3.1 · 500 | Très large, ronde et techno, mais moins littérale qu’une fonte pixel. À juger en priorité sur le nom et les intitulés courts. |
+| Fraunces | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/fraunces) · 5.3.2 · 600 | Empattements généreux au dessin rétro. Plus chaleureuse et plus épaisse qu’Instrument Serif. |
+| Bungee | SIL OFL 1.1 | [Fontsource](https://fontsource.org/fonts/bungee) · 5.3.1 · 400 | Lettrage d’enseigne en capitales, la piste la plus radicale. À écarter si les titres longs deviennent trop denses. |
+
+**Premier trio à comparer :** Instrument Serif (éditorial), Bricolage Grotesque (lisibilité) et Geist Pixel (identité technique). JetBrains Mono reste en place pour les annotations du site ; il ne fait pas partie des dix essais.
+
+Les WOFF2 latins FR/EN sont auto-hébergés dans `public/fonts/preview/` avec leur notice `OFL.txt` d’origine. Un fichier est demandé à la sélection ou au rétablissement du choix mémorisé ; aucun WOFF2 d’essai n’est demandé au chargement sans choix enregistré, même si le panneau est ouvert. En cas d’échec de chargement, les titres gardent la dernière police disponible.
+
+Le motif d’ouverture est inspiré de [harshitr.me](https://www.harshitr.me/) ; le plan filaire est dessiné en CSS pour le portfolio, sans réutiliser ses ressources.
