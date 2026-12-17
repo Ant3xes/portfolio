@@ -1,6 +1,7 @@
 ---
 import { projects, kindLabel, projectPath } from '../data/projects';
 import { copy } from '../data/copy';
+import TechChip from './TechChip.astro';
 import BrowserFrame from './BrowserFrame.astro';
 import ProjectVideo from './ProjectVideo.astro';
 import type { Lang } from '../i18n/ui';
@@ -24,8 +25,8 @@ const c = copy[lang].projects;
           <h3 class="mt-2 font-serif text-2xl leading-tight">{p.title}</h3>
           <p class="mt-1 text-sm leading-snug text-muted">{p.tagline[lang]}</p>
           <p class="mt-3 text-sm leading-relaxed">{p.summary[lang]}</p>
-          <ul class="mt-3 flex flex-wrap gap-1.5" aria-label={c.stack}>
-            {p.stack.slice(0, 6).map((s) => <li class="mono rounded-full border border-line bg-paper px-2 py-0.5 text-[11px]">{s}</li>)}
+          <ul class="mt-3 flex flex-wrap gap-2" aria-label={c.stack}>
+            {p.stack.slice(0, 6).map((s) => <TechChip name={s} />)}
           </ul>
           <div class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5 text-sm font-medium">
             <a href={projectPath(p, lang)} class="hover:text-accent">{c.open} →</a>

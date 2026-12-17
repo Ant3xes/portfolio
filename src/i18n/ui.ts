@@ -42,10 +42,8 @@ export const ui = {
     },
     contact: {
       title: 'Contact',
-      lead: 'Un projet, une mission ? Écrivez-moi.',
       button: 'Écrire un e-mail',
       mail: 'Mail',
-      reply: 'Réponse sous 24 h',
     },
     slots: {
       projects: 'Projets',
@@ -95,10 +93,8 @@ export const ui = {
     },
     contact: {
       title: 'Contact',
-      lead: 'A project, a mission? Write to me.',
       button: 'Send an email',
       mail: 'Email',
-      reply: 'Reply within 24 h',
     },
     slots: {
       projects: 'Projects',

@@ -26,7 +26,7 @@ export const copy = {
       contactLead: 'Un besoin du même genre ? Écrivez-moi.',
     },
     experience: {
-      lead: 'Ouvrez un poste pour voir ce que j’y ai fait et avec quelles technos.',
+      lead: 'Ce que j’ai fait à chaque poste, et avec quelles technos.',
       education: 'Formation',
     },
     lowrecord: {
@@ -150,7 +150,7 @@ export const copy = {
       contactLead: 'Need something similar? Write to me.',
     },
     experience: {
-      lead: 'Open a role to see what I did there and with which technologies.',
+      lead: 'What I did in each role, and with which technologies.',
       education: 'Education',
     },
     lowrecord: {
