@@ -23,6 +23,6 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Logos des technologies : [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons) (CC0), dont Claude pour Claude Code ; Java et Playwright : [Devicon](https://github.com/devicons/devicon/tree/master/icons) (MIT).
 - Hermes Agent et Codex : [Lobe Icons](https://github.com/lobehub/lobe-icons).
 - API REST (pas de marque propre) : [pictogramme Braces, Lucide](https://lucide.dev/icons/braces) (ISC).
-- Titre Stack : [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), distribué par Fontsource (SIL OFL 1.1).
+- Titre Stack : [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), fichier auto-hébergé de la [préversion des polices](./polices.md) (SIL OFL 1.1).
 
 Les marques restent la propriété de leurs titulaires ; leur utilisation identifie les entreprises et outils cités et n’implique aucun partenariat.

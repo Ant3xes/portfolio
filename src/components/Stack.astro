@@ -1,5 +1,4 @@
 ---
-import '@fontsource/instrument-serif/latin-400.css';
 import { stackGroups } from '../data/stack';
 import { copy } from '../data/copy';
 import type { Lang } from '../i18n/ui';
@@ -32,7 +31,12 @@ const filters = [{ id: 'all', label: c.all }, ...stackGroups.map(({ id, label })
   </div>
 </div>
 <style>
-  :global(#stack-title) { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  @font-face {
+    font-family: 'Instrument Serif';
+    src: url('/fonts/preview/instrument-serif/latin.woff2') format('woff2');
+    font-display: swap;
+  }
+  :global(#stack-title) { font-family: var(--preview-heading-font, 'Instrument Serif', Georgia, serif); font-weight: 400; }
   [data-tabs]:not([hidden]) { display: flex; }
   .stack-tab[aria-pressed='true'] { color: var(--color-paper); }
 </style>
