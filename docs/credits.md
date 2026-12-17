@@ -41,6 +41,13 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Les sprites de jeux restent la propriété de leurs éditeurs ; ils sont repris à titre purement décoratif. Les consoles sans sprite réel trouvé (GBA SP, DSi, DSi XL, Xbox One, Switch, Series X) ont été retirées de la frise.
 - Lecteurs Spotify : embed officiel (`open.spotify.com/embed/album/…`), chargé au clic. Albums : 3DQueEd1Ft9PHWgovDzPKh (ten days), 79dL7FLiJFOO0EoehUHQBv (Currents), 3MATDdrpHmQCmuOcozZjDa (TESTING), 1tWgv9v78StWukBRBVNyxA (A Momentary Lapse Of Reason, remastérisé 2011).
 
+## Décor en collage
+
+- Dessins (platine, Game Boy, Pokéball, Étoile noire, casque Vader, etc.) : originaux, dessinés pour le portfolio.
+- Sprites (consoles, Pokémon, Halo, Battlefield, Final Fantasy) : ceux de la section Passions, mêmes sources (voir ci-dessus).
+- Polaroïds (Faucon Millenium en Lego, DJ Necklow, Low Record) : photos de Romain, miniatures 280 px dans `public/media/collage/`.
+- Logo Low Record : fichier fourni par Romain.
+
 ## Stack
 
 - Logos des technologies : [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons) (CC0), dont Claude pour Claude Code ; Java et Playwright : [Devicon](https://github.com/devicons/devicon/tree/master/icons) (MIT).

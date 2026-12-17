@@ -1,5 +1,5 @@
 ---
-import { ART, ITEMS } from '../data/decor';
+import { ITEMS } from '../data/decor';
 const side = (s: 'l' | 'r') => ITEMS.filter((i) => i.side === s);
 ---
 <div class="decor" aria-hidden="true">
@@ -19,9 +19,16 @@ const side = (s: 'l' | 'r') => ITEMS.filter((i) => i.side === s);
   {(['l', 'r'] as const).map((s) => (
     <div class={`gutter gutter-${s}`}>
       {side(s).map((i) => (
-        <div class="piece" style={`--top:${i.top}%;--p:${i.p};--s:${i.size}px;--rot:${i.rot}deg;--dur:${i.dur}s`}>
-          <i class={`tape tape-${i.tape}`}></i>
-          <div class="art" set:html={ART[i.art]} />
+        <div
+          class={`piece${i.wide ? ' piece-wide' : ''}`}
+          style={`--top:${i.top}%;--p:${i.p};--s:${i.size}px;--r:${i.w / i.h};--rot:${i.rot}deg;--dur:${i.dur}s;--tx:${i.tx}%;--ty:${i.ty}%;--ta:${i.ta}deg;--tw:${i.tw}px`}
+        >
+          <div class="bob">
+            <i class={`tape tape-${i.tape}`}></i>
+            {i.kind === 'art' && <div class="art" set:html={i.art} />}
+            {i.kind === 'sprite' && <div class="art"><img class="sprite" src={i.src} width={i.w} height={i.h} alt="" loading="lazy" decoding="async" /></div>}
+            {i.kind === 'photo' && <div class="art"><img class="photo" src={i.src} width={i.w} height={i.h} alt="" loading="lazy" decoding="async" /></div>}
+          </div>
         </div>
       ))}
     </div>
@@ -36,26 +43,45 @@ const side = (s: 'l' | 'r') => ITEMS.filter((i) => i.side === s);
     .decor .gutter-l { left: 0; }
     .decor .gutter-r { right: 0; }
     .decor .piece {
-      position: absolute; top: var(--top); width: var(--s); aspect-ratio: 1;
+      position: absolute; top: var(--top); width: var(--s); aspect-ratio: var(--r, 1);
       left: calc((100% - var(--s)) * var(--p));
       transform: rotate(var(--rot));
     }
+    .decor .piece-wide { display: none; }
+    /* Le scotch vit dans le même conteneur que l'objet : il suit sa flottaison et sa rotation. */
+    .decor .bob { position: relative; width: 100%; height: 100%; animation: decor-float var(--dur) ease-in-out infinite; }
     .decor .art {
       width: 100%; height: 100%;
       filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
         drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
-      animation: decor-float var(--dur) ease-in-out infinite;
     }
-    .decor .art svg { display: block; width: 100%; height: 100%; }
+    html[data-theme='light'] .decor .art {
+      filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+        drop-shadow(0 0 1px rgba(0, 0, 0, 0.7)) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.28));
+    }
+    .decor .art svg, .decor .art img { display: block; width: 100%; height: 100%; }
+    .decor .sprite { image-rendering: pixelated; }
+    .decor .photo { box-sizing: border-box; background: #fff; padding: 5px 5px 20px; object-fit: cover; border-radius: 2px; }
+    /* Scotch centré sur le point (--tx, --ty) du bord réel de l'objet ; l'angle suit la pente du bord + une légère variation. */
     .decor .tape {
-      position: absolute; z-index: 1; top: -7px; left: 50%; width: 46px; height: 15px; margin-left: -23px;
-      transform: rotate(-4deg); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); opacity: 0.92;
+      position: absolute; z-index: 1; left: var(--tx); top: var(--ty); width: var(--tw); height: 15px;
+      transform: translate(-50%, -50%) rotate(var(--ta)); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); opacity: 0.92;
       clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
     }
     .decor .tape-yellow { background: #fbeaa0; }
     .decor .tape-beige { background: #e9dcc3; }
     .decor .tape-lavender { background: #d8d0f0; }
+    html[data-theme='light'] .decor .tape { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); opacity: 0.96; }
+    html[data-theme='light'] .decor .tape-yellow { background: #f6dc7a; }
+    html[data-theme='light'] .decor .tape-beige { background: #dccaa6; }
+    html[data-theme='light'] .decor .tape-lavender { background: #c6bbea; }
+  }
+  /* Grands écrans : gouttières plus larges, objets plus grands et objets supplémentaires. */
+  @media (min-width: 1700px) {
+    .decor .piece-wide { display: block; }
+    .decor .piece { width: calc(var(--s) * 1.25); }
+    .decor .tape { width: calc(var(--tw) * 1.25); }
   }
   @keyframes decor-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-  @media (prefers-reduced-motion: reduce) { .decor .art { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .decor .bob { animation: none !important; } }
 </style>
