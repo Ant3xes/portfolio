@@ -1,4 +1,12 @@
-# Crédits des vidéos de projet
+# Crédits des médias
+
+## Intro et contact
+
+- **Clic du portrait** (`portrait-click.mp3`) : `Audio/click_001.ogg` de Kenney, [Interface Sounds](https://opengameart.org/content/interface-sounds), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Converti en MP3 mono, niveau réduit.
+- **Statique du portrait** (`portrait-static.mp3`) : extrait de `ScatterNoise1.mp3` de xhunterko, [Static](https://opengameart.org/content/static), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Extrait de 220 ms avec fondus, courte amorce silencieuse et niveau réduit.
+- **Pictogrammes** : [Lucide](https://lucide.dev/icons/) (voir [`public/licenses/lucide.txt`](../public/licenses/lucide.txt)) et [Bootstrap Icons](https://icons.getbootstrap.com/) pour les logos GitHub et LinkedIn (voir [`public/licenses/bootstrap-icons.txt`](../public/licenses/bootstrap-icons.txt)).
+
+## Vidéos de projet
 
 Les vidéos et leurs posters sont des captures des interfaces des projets, sans image ni piste audio ajoutée. Les posters reprennent une image du parcours correspondant.
 

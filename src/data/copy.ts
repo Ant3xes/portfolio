@@ -118,7 +118,7 @@ export const copy = {
       oneContribOn: 'contribution le',
       keyboard: 'Utilisez les flèches pour parcourir les jours.',
     },
-    cv: { button: 'Télécharger le CV', hint: 'PDF, 1 page' },
+    cv: { title: 'Curriculum vitæ', button: 'Télécharger le CV', hint: 'PDF en français · 1 page', open: 'Ouvrir le PDF', preview: 'Aperçu du CV de Romain Pereira' },
   },
   en: {
     projects: {
@@ -227,6 +227,6 @@ export const copy = {
       oneContribOn: 'contribution on',
       keyboard: 'Use the arrow keys to browse days.',
     },
-    cv: { button: 'Download CV', hint: 'PDF, 1 page' },
+    cv: { title: 'Curriculum vitae', button: 'Download CV', hint: 'PDF in French · 1 page', open: 'Open the PDF', preview: 'Preview of Romain Pereira’s CV' },
   },
 } as const satisfies Record<Lang, unknown>;
