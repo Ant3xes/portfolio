@@ -5,7 +5,7 @@ const { lang, home } = Astro.props as { lang: Lang; home: boolean };
 const en = lang === 'en';
 ---
 <!-- Motif inspiré de https://www.harshitr.me/ ; plan dessiné en CSS pour ce portfolio. -->
-<div id="loader" aria-hidden="true" inert>
+<div id="loader" aria-hidden="true" hidden inert>
   <div class="sheet">
     <div class="blueprint">
       <div class="identity">
@@ -49,7 +49,7 @@ const en = lang === 'en';
       window.addEventListener('pointerdown', dismiss, options);
       window.addEventListener('keydown', dismiss, options);
       window.addEventListener('pagehide', dismiss, options);
-      loader.dataset.play = '';
+      loader.hidden = false;
     } catch { /* Si le stockage est indisponible, ne pas rejouer le plan à chaque page. */ }
   })();
 </script>
@@ -58,7 +58,7 @@ const en = lang === 'en';
   #loader { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    #loader[data-play] {
+    #loader:not([hidden]) {
       --wipe-duration: .85s;
       --wipe-delay: 1.65s;
       --wipe-ease: cubic-bezier(.58,.14,.26,.98);

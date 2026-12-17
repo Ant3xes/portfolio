@@ -17,6 +17,6 @@ Ouvrir [`/?fonts=1`](https://romain-pereira.pages.dev/?fonts=1) ou [`/en/?fonts=
 
 **Premier trio à comparer :** Instrument Serif (éditorial), Bricolage Grotesque (lisibilité) et Geist Pixel (identité technique). JetBrains Mono reste en place pour les annotations du site ; il ne fait pas partie des dix essais.
 
-Les WOFF2 latins FR/EN sont auto-hébergés dans `public/fonts/preview/` avec leur notice `OFL.txt` d’origine. Un fichier est demandé à la sélection ou au rétablissement du choix mémorisé ; aucun WOFF2 d’essai n’est demandé au chargement sans choix enregistré, même si le panneau est ouvert. En cas d’échec de chargement, les titres gardent la dernière police disponible.
+Les WOFF2 latins FR/EN sont auto-hébergés dans `public/fonts/preview/` avec leur notice `OFL.txt` d’origine. Le sélecteur ne lance aucun téléchargement avant un choix ou le rétablissement d’un choix mémorisé. Le titre de la section Stack utilise déjà Instrument Serif ([#17](https://github.com/Ant3xes/portfolio/issues/17)) : l’accueil charge donc ce fichier indépendamment du sélecteur, sans charger les neuf autres. En cas d’échec de chargement, les titres gardent la dernière police disponible.
 
 Le motif d’ouverture est inspiré de [harshitr.me](https://www.harshitr.me/) ; le plan filaire est dessiné en CSS pour le portfolio, sans réutiliser ses ressources.
