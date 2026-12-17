@@ -1,5 +1,9 @@
 ---
 import stats from '../data/low-record-stats.json';
+import videos from '../data/low-record-videos.json';
+import logo from '../assets/low-record-logo.svg?raw';
+import youtube from '../assets/icon-youtube.svg?raw';
+import instagram from '../assets/icon-instagram.svg?raw';
 import { copy, URLS } from '../data/copy';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
@@ -7,57 +11,97 @@ const c = copy[lang].lowrecord;
 const nf = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
 const dateFmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 const measured = dateFmt.format(new Date(stats.measuredAt + 'T00:00:00Z'));
-const f = stats.featured;
+const itw = [
+  { src: 'itw-shrq', href: 'https://www.instagram.com/p/DVY5RtqjQ_N/' },
+  { src: 'itw-redstain', href: 'https://www.instagram.com/p/DUgLpsyiHcR/' },
+];
+const icon = (svg: string) => svg.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" ');
 const photos = [
-  { src: 'low-record-equipe', w: 450, h: 600, alt: c.photos.equipe },
-  { src: 'low-record-groupe-samplifire', w: 600, h: 450, alt: c.photos.groupe },
-  { src: 'low-record-pogo-samplifire', w: 600, h: 400, alt: c.photos.pogo },
-  { src: 'low-record-tournage-spoink', w: 450, h: 600, alt: c.photos.spoink },
+  { src: 'low-record-equipe', w: 450, h: 600, alt: c.photos.equipe, rot: -2.5 },
+  { src: 'low-record-groupe-samplifire', w: 600, h: 450, alt: c.photos.groupe, rot: 1.5 },
+  { src: 'low-record-pogo-samplifire', w: 600, h: 400, alt: c.photos.pogo, rot: -1.5 },
+  { src: 'low-record-tournage-spoink', w: 450, h: 600, alt: c.photos.spoink, rot: 2.5 },
 ];
 ---
-<p class="mt-3 leading-relaxed">{c.lead}</p>
+<div class="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+  <div class="logo-lr w-44 shrink-0 text-ink sm:w-56" role="img" aria-label={c.logoAlt} set:html={icon(logo)} />
+  <p class="leading-relaxed">{c.lead}</p>
+</div>
 <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
   {c.points.map((p) => <li>{p}</li>)}
 </ul>
 
-<div class="mt-6 overflow-hidden rounded-2xl border border-line bg-column">
-  <div data-yt data-id={f.id} data-title={f.title} class="relative aspect-video bg-column">
-    <button type="button" data-yt-play class="group absolute inset-0 block w-full" aria-label={`${c.play} : ${f.title}`}>
-      <img src="/media/low-record/featured.webp" alt="" width="1280" height="720" loading="lazy" class="size-full object-cover" />
-      <span class="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
-        <span class="grid size-16 place-items-center rounded-full bg-paper text-ink shadow-lg" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="currentColor" /></svg>
-        </span>
-      </span>
-    </button>
+<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.videosTitle}</h3>
+<ul class="mt-3 grid gap-4 md:grid-cols-3">
+  {videos.map((v, i) => (
+    <li class="overflow-hidden rounded-2xl border border-line bg-column">
+      <div data-yt data-id={v.id} data-title={v.title} class="relative aspect-video bg-column">
+        <button type="button" data-yt-play class="group absolute inset-0 block w-full" aria-label={`${c.play} : ${v.title}`}>
+          <img src={`/media/low-record/${v.id}.webp`} alt="" width="640" height="360" loading="lazy" class="size-full object-cover" />
+          <span class="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
+            <span class="grid size-12 place-items-center rounded-full bg-paper text-ink shadow-lg transition group-hover:scale-110" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="currentColor" /></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="p-3 text-sm leading-snug">
+        <span class="font-medium">{v.title}</span>
+        {i === 0 && <span class="mono mt-1 block text-[11px] text-muted">{c.featured} · {nf.format(stats.featured.views)} {c.views1}</span>}
+      </div>
+    </li>
+  ))}
+</ul>
+<p class="mono mt-2 text-[11px] text-muted">{c.consent}</p>
+
+<div class="mt-8 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-start">
+  <div>
+    <h3 class="mono text-xs uppercase tracking-wider text-muted">{c.itwTitle}</h3>
+    <ul class="mt-3 grid max-w-sm grid-cols-2 gap-3">
+      {itw.map((t, i) => (
+        <li>
+          <a href={t.href} target="_blank" rel="noopener" class="itw group relative block overflow-hidden rounded-2xl border border-line bg-column" aria-label={`${c.itw[i]} : ${c.itwOpen}`}>
+            <img src={`/media/low-record/${t.src}.webp`} alt={c.itwAlt[i]} width="405" height="720" loading="lazy" class="aspect-[9/16] w-full object-cover transition duration-300 group-hover:scale-105" />
+            <span class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/80 to-transparent p-3 pt-8 text-xs font-medium text-white">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-white text-black [&_svg]:size-3.5 [&_svg]:fill-current" set:html={icon(instagram)} />
+              <span>{c.itw[i]}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
-  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-4 text-sm">
-    <span class="font-medium">{f.title}</span>
-    <span class="mono text-xs text-muted">{c.featured} · {nf.format(f.views)} {c.views1}</span>
+  <div>
+    <h3 class="mono text-xs uppercase tracking-wider text-muted">{c.statsTitle}</h3>
+    <dl class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-1">
+      <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.subscribers)}</dd><dt class="mono mt-1 text-xs text-muted">{c.subscribers}</dt></div>
+      <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.views)}</dd><dt class="mono mt-1 text-xs text-muted">{c.views}</dt></div>
+      <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.videos)}</dd><dt class="mono mt-1 text-xs text-muted">{c.videos}</dt></div>
+    </dl>
+    <p class="mono mt-2 text-[11px] text-muted">{c.measured} {measured}</p>
   </div>
-  <p class="mono border-t border-line px-4 py-2 text-[11px] text-muted">{c.consent}</p>
 </div>
 
-<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.statsTitle}</h3>
-<dl class="mt-3 grid grid-cols-3 gap-3">
-  <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.subscribers)}</dd><dt class="mono mt-1 text-xs text-muted">{c.subscribers}</dt></div>
-  <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.views)}</dd><dt class="mono mt-1 text-xs text-muted">{c.views}</dt></div>
-  <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.videos)}</dd><dt class="mono mt-1 text-xs text-muted">{c.videos}</dt></div>
-</dl>
-<p class="mono mt-2 text-[11px] text-muted">{c.measured} {measured}</p>
-
-<ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.momentsTitle}</h3>
+<ul class="moments mt-5 grid grid-cols-2 gap-4 px-1 sm:grid-cols-4">
   {photos.map((p) => (
-    <li>
-      <img src={`/media/photos/${p.src}-thumb.webp`} alt={p.alt} width={p.w} height={p.h} loading="lazy" class="aspect-[4/5] w-full rounded-xl border border-line object-cover" />
+    <li style={`--r:${p.rot}deg`}>
+      <img src={`/media/photos/${p.src}-thumb.webp`} alt={p.alt} width={p.w} height={p.h} loading="lazy" class="aspect-[4/5] w-full border-4 border-[color-mix(in_srgb,var(--color-ink)_90%,var(--color-paper))] object-cover shadow-md" />
     </li>
   ))}
 </ul>
 
-<p class="mt-6 flex flex-wrap gap-3">
-  <a href={URLS.youtubeLR} target="_blank" rel="noopener" class="inline-flex rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent">{c.channel} ↗</a>
-  <a href={URLS.instagramLR} target="_blank" rel="noopener" class="inline-flex rounded-lg border border-ink/20 bg-column px-5 py-3 text-sm font-medium transition hover:border-ink">{c.instagram} ↗</a>
+<p class="mt-8 flex flex-wrap gap-3">
+  <a href={URLS.youtubeLR} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-accent [&_svg]:size-5 [&_svg]:fill-current"><span class="contents" set:html={icon(youtube)} />{c.channel} ↗</a>
+  <a href={URLS.instagramLR} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-column px-5 py-3 text-sm font-medium transition hover:border-ink [&_svg]:size-5 [&_svg]:fill-current"><span class="contents" set:html={icon(instagram)} />{c.instagram} ↗</a>
 </p>
+
+<style>
+  .logo-lr :global(svg) { width: 100%; height: auto; display: block; }
+  .moments li { transform: rotate(var(--r)); transition: transform .3s ease; }
+  .moments li:hover { transform: rotate(0deg) translateY(-6px) scale(1.04); }
+  @media (prefers-reduced-motion: reduce) { .moments li, .itw img { transition: none; } }
+</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
