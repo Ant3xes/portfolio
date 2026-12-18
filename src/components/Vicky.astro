@@ -1,0 +1,47 @@
+<div class="vicky" aria-hidden="true">
+  <svg viewBox="0 0 24 20" width="48" height="40" shape-rendering="crispEdges" focusable="false">
+    <ellipse cx="12" cy="19" rx="10" ry="1" fill="#241812" opacity=".28" />
+    <!-- Robe fauve, oreilles droites et masque sombre, d’après les deux photos de Vicky. -->
+    <g class="stride" stroke="#30241f" stroke-width="2">
+      <path d="M7 15v2H5v1h3m8-3v2h2v1h-3" />
+      <path d="M7 15v2H5v1h3m8-3v2h2v1h-3" stroke="#b68153" stroke-width="1" />
+    </g>
+    <g class="stride stride-alt" stroke="#30241f" stroke-width="2">
+      <path d="M7 15v2h2v1h2m5-3v2h-2v1h-2" />
+      <path d="M7 15v2h2v1h2m5-3v2h-2v1h-2" stroke="#b68153" stroke-width="1" />
+    </g>
+    <path fill="#30241f" d="M1 9h2v1h2V9h3V8h4V6h1V2h1V1h2v1h1v3h1V2h1V1h2v1h1v6h1v2h1v3h-1v2h-2v1h-4v1H6v-1H4v-2H3v-2H1Z" />
+    <path fill="#c49360" d="M2 10h1v1h3v-1h3V9h4V7h1V3h1V2h1v4h3V3h1V2h1v7h1v2h1v2h-2v2h-5v1H7v-1H5v-2H4v-2H2Z" />
+    <path fill="#e3bc87" d="M7 11h3v-1h3V8h2V7h5v2h-2v1h-3v3h-2v1H7Z" />
+    <path fill="#a96e64" d="M15 3h1v3h-1zm5 0h1v3h-1z" />
+    <path fill="#eed1a3" d="M15 13h2v2h2v1h-4Z" />
+    <path fill="#553a30" d="M17 11h2v-1h3v1h1v2h-1v1h-4v-1h-1Z" />
+    <path fill="#241917" d="M16 9h2v2h-2zm5 2h2v1h-1v1h-1z" />
+    <path fill="#fff0cc" d="M17 9h1v1h-1z" />
+  </svg>
+</div>
+
+<style>
+  .vicky {
+    position: fixed;
+    z-index: 20;
+    left: 8px;
+    /* La piste passe au-dessus du dock, mais en dessous de ses infobulles. */
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem);
+    pointer-events: none;
+    animation: stroll 36s ease-in-out infinite;
+  }
+  svg { display: block; animation: turn 36s step-end infinite; }
+  .stride { animation: step .56s step-end infinite; }
+  .stride-alt { animation-delay: -.28s; }
+  @keyframes stroll {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(calc(100cqw - 64px)); }
+  }
+  @keyframes turn {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(-1); }
+  }
+  @keyframes step { 50%, 100% { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .vicky { display: none; } }
+</style>
