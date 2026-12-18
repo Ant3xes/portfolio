@@ -23,25 +23,24 @@ const photos = [
   { src: 'low-record-tournage-spoink', w: 450, h: 600, alt: c.photos.spoink, rot: 2.5 },
 ];
 ---
-<div class="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-  <div class="logo-lr w-44 shrink-0 text-ink sm:w-56" role="img" aria-label={c.logoAlt} set:html={icon(logo)} />
-  <p class="leading-relaxed">{c.lead}</p>
-</div>
+<h2 id="lowrecord-title" class="section-title section-band flex items-center gap-3">
+  <span class="w-16 shrink-0 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full" aria-hidden="true" set:html={icon(logo)} />
+  {c.title}
+</h2>
+<p class="mt-4 leading-relaxed">{c.lead}</p>
 <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
   {c.points.map((p) => <li>{p}</li>)}
 </ul>
 
 <h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.videosTitle}</h3>
-<ul class="mt-3 grid gap-4 md:grid-cols-3">
+<ul class="mt-3 grid gap-4 sm:grid-cols-2">
   {videos.map((v, i) => (
     <li class="overflow-hidden rounded-2xl border border-line bg-column">
       <div data-yt data-id={v.id} data-title={v.title} class="relative aspect-video bg-column">
-        <button type="button" data-yt-play class="group absolute inset-0 block w-full" aria-label={`${c.play} : ${v.title}`}>
+        <button type="button" data-yt-play class="group absolute inset-0 block w-full focus-visible:-outline-offset-2" aria-label={`${c.play} : ${v.title}`}>
           <img src={`/media/low-record/${v.id}.webp`} alt="" width="640" height="360" loading="lazy" class="size-full object-cover" />
-          <span class="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
-            <span class="grid size-12 place-items-center rounded-full bg-paper text-ink shadow-lg transition group-hover:scale-110" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="currentColor" /></svg>
-            </span>
+          <span class="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-black/75 text-white group-hover:bg-black group-focus-visible:bg-black" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="currentColor" /></svg>
           </span>
         </button>
       </div>
@@ -52,7 +51,6 @@ const photos = [
     </li>
   ))}
 </ul>
-<p class="mono mt-2 text-[11px] text-muted">{c.consent}</p>
 
 <div class="mt-8 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-start">
   <div>
@@ -97,7 +95,6 @@ const photos = [
 </p>
 
 <style>
-  .logo-lr :global(svg) { width: 100%; height: auto; display: block; }
   .moments li { transform: rotate(var(--r)); transition: transform .3s ease; }
   .moments li:hover { transform: rotate(0deg) translateY(-6px) scale(1.04); }
   @media (prefers-reduced-motion: reduce) { .moments li, .itw img { transition: none; } }
@@ -113,6 +110,7 @@ const photos = [
       f.allowFullscreen = true;
       f.className = 'absolute inset-0 size-full';
       box.replaceChildren(f);
+      f.focus();
     });
   });
 </script>

@@ -35,22 +35,21 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 ## Low Record
 
 - Logo : fichiers fournis par Romain (`2025_logo_LR_blanc.svg`, passé en `currentColor` pour suivre le thème).
-- Miniatures des vidéos : vignettes YouTube officielles (`i.ytimg.com`) des vidéos D6AO5IActOU, pBLlyBSjW5U et j_GloCJOwtA, converties en WebP 640 × 360. Titres relevés via oEmbed.
+- Miniatures des vidéos : vignettes YouTube officielles (`i.ytimg.com`) des vidéos D6AO5IActOU et pBLlyBSjW5U, converties en WebP 640 × 360. Titres relevés via oEmbed.
 - Miniatures des interviews : visuels de Low Record (SHRQ, Redstain), convertis en WebP.
 - Logos YouTube, Instagram et Spotify : [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0).
 
 ## Passions
 
-- Sprites de consoles (`console-*.png`) : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT), 16 px.
-- Sprites Pokémon (Pikachu, Dracaufeu, Rayquaza, Giratina, Zekrom) : [PokeAPI/sprites](https://github.com/PokeAPI/sprites) (jeux Rouge Feu/Vert Feuille, Émeraude, Platine, Noir/Blanc).
-- Halo : [Master Chief Icon](http://pixeljoint.com/pixelart/1254.htm) par sedgemonkey (Pixel Joint). Battlefield : [American M1 Helmet](https://pixeljoint.com/pixelart/106473.htm) par TheWellplayed (Pixel Joint). Final Fantasy : [Chocobo](https://pixieengine.com/sprites/9780-chocobo) par Goomba (Pixie Engine). Fonds retirés, rien d’autre modifié.
-- Les sprites de jeux restent la propriété de leurs éditeurs ; ils sont repris à titre purement décoratif. Les consoles sans sprite réel trouvé (GBA SP, DSi, DSi XL, Xbox One, Switch, Series X) ont été retirées de la frise.
-- Lecteurs Spotify : embed officiel (`open.spotify.com/embed/album/…`), chargé au clic. Albums : 3DQueEd1Ft9PHWgovDzPKh (ten days), 79dL7FLiJFOO0EoehUHQBv (Currents), 3MATDdrpHmQCmuOcozZjDa (TESTING), 1tWgv9v78StWukBRBVNyxA (A Momentary Lapse Of Reason, remastérisé 2011).
+- Sprites de consoles (`console-*.png`) : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT), sauf Xbox One, Switch et Xbox Series X (dessins originaux pour le portfolio). Taille maximale : 16 px.
+- Sprites des cartouches Pokémon : faces avant des éditions nord-américaines, issues de LaunchBox Games Database et réduites en PNG transparents de 64 × 64 px : [Jaune](https://gamesdb.launchbox-app.com/games/details/2237-pokmon-yellow-version), [Rouge Feu](https://gamesdb.launchbox-app.com/games/details/3321-pokemon-firered-version), [Émeraude](https://gamesdb.launchbox-app.com/games/details/2243-pokemon-emerald-version), [Platine](https://gamesdb.launchbox-app.com/games/details/2245-pokmon-platinum-version), [Noir](https://gamesdb.launchbox-app.com/games/details/2248-pokemon-black-version). Les visuels restent la propriété de leurs ayants droit.
+- Pochettes : miniatures Spotify oEmbed des albums [Ten Days](https://open.spotify.com/album/3DQueEd1Ft9PHWgovDzPKh), [Currents](https://open.spotify.com/album/79dL7FLiJFOO0EoehUHQBv), [Testing](https://open.spotify.com/album/3MATDdrpHmQCmuOcozZjDa) et [A Momentary Lapse of Reason](https://open.spotify.com/album/1tWgv9v78StWukBRBVNyxA) (remastérisé en 2011), converties en WebP de 300 × 300 px. Lecteurs Spotify officiels, chargés au clic.
 
 ## Décor en collage
 
 - Dessins (platine, Game Boy, Pokéball, Étoile noire, casque Vader, etc.) : originaux, dessinés pour le portfolio.
-- Sprites (consoles, Pokémon, Halo, Battlefield, Final Fantasy) : ceux de la section Passions, mêmes sources (voir ci-dessus).
+- Sprites de consoles : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT) ; sprites de Pokémon : [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
+- Halo : [Master Chief Icon](http://pixeljoint.com/pixelart/1254.htm) par sedgemonkey (Pixel Joint). Battlefield : [American M1 Helmet](https://pixeljoint.com/pixelart/106473.htm) par TheWellplayed (Pixel Joint). Final Fantasy : [Chocobo](https://pixieengine.com/sprites/9780-chocobo) par Goomba (Pixie Engine). Fonds retirés, rien d’autre modifié.
 - Polaroïds (Faucon Millenium en Lego, DJ Necklow, Low Record) : photos de Romain, miniatures 280 px dans `public/media/collage/`.
 - Logo Low Record : fichier fourni par Romain.
 

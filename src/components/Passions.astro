@@ -13,17 +13,12 @@ const travel = [
   { src: 'clarisse-et-moi', w: 450, h: 600, rot: 8 },
 ];
 const small = [c.films, c.gym];
-const pk = ['pikachu', 'charizard', 'rayquaza', 'giratina', 'zekrom'];
-const others = [
-  { file: 'battlefield', h: 44 },
-  { file: 'halo', h: 68 },
-  { file: 'chocobo', h: 64 },
-];
+const cartridges = ['yellow', 'firered', 'emerald', 'platinum', 'black'];
 const albums = [
-  { id: '3DQueEd1Ft9PHWgovDzPKh' },
-  { id: '79dL7FLiJFOO0EoehUHQBv' },
-  { id: '3MATDdrpHmQCmuOcozZjDa' },
-  { id: '1tWgv9v78StWukBRBVNyxA' },
+  { id: '3DQueEd1Ft9PHWgovDzPKh', cover: 'ten-days' },
+  { id: '79dL7FLiJFOO0EoehUHQBv', cover: 'currents' },
+  { id: '3MATDdrpHmQCmuOcozZjDa', cover: 'testing' },
+  { id: '1tWgv9v78StWukBRBVNyxA', cover: 'a-momentary-lapse-of-reason' },
 ];
 const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" ');
 ---
@@ -35,22 +30,15 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
   <h4 class="mono mt-5 text-xs uppercase tracking-wider text-muted">{c.games.pokemon}</h4>
   <p class="mt-1 text-sm text-muted">{c.games.pokemonText}</p>
   <ul class="mt-3 grid grid-cols-5 gap-2 border-t border-dashed border-line pt-4">
-    {pk.map((n, i) => (
+    {cartridges.map((n, i) => (
       <li class="text-center">
-        <div class="grid h-16 place-items-end justify-center"><img src={`/media/passions/${n}.png`} alt="" loading="lazy" class="pix max-h-16 w-auto max-w-full" /></div>
+        <img src={`/media/passions/cartridge-${n}.png`} alt="" width="64" height="64" loading="lazy" class="pix mx-auto h-auto w-full max-w-16" />
         <p class="mono mt-1.5 text-[10px] leading-tight sm:text-xs">{c.games.pokemonGames[i]}</p>
       </li>
     ))}
   </ul>
   <p class="mono mt-2 text-[11px] text-muted">{c.games.pokemonMore}</p>
-  <ul class="mt-5 grid grid-cols-3 gap-2 border-t border-dashed border-line pt-4">
-    {others.map((o, i) => (
-      <li class="text-center">
-        <div class="grid h-[4.5rem] place-items-end justify-center"><img src={`/media/passions/${o.file}.png`} alt="" loading="lazy" class="pix w-auto" style={`height:${o.h}px`} /></div>
-        <p class="mt-1.5 text-xs">{c.games.franchises[i]}</p>
-      </li>
-    ))}
-  </ul>
+
   <h4 class="mono mt-5 text-xs uppercase tracking-wider text-muted">{c.games.timeline}</h4>
   <ol class="mt-3 grid grid-cols-3 gap-x-2 gap-y-4 border-t border-dashed border-line pt-4 sm:grid-cols-5">
     {consoles.map((k) => (
@@ -92,13 +80,22 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
 <div class="mt-4 rounded-2xl border border-line bg-column p-5">
   <h3 class="font-serif text-xl">{c.music.title}</h3>
   <p class="mt-2 text-sm leading-relaxed text-muted">{c.music.text}</p>
-  <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+  <ul class="mt-6 grid items-start gap-x-4 gap-y-7 sm:grid-cols-2">
     {albums.map((a, i) => (
-      <li data-spotify data-id={a.id} data-title={c.music.albums[i]} class="relative h-[152px] overflow-hidden rounded-xl border border-line bg-paper">
-        <button type="button" data-spotify-play class="group flex size-full items-center gap-3 px-4 text-left transition hover:bg-column" aria-label={`${c.music.play} : ${c.music.albums[i]}`}>
-          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-[#1db954] text-black transition group-hover:scale-110 [&_svg]:size-6 [&_svg]:fill-current" set:html={spotifyIcon} />
-          <span class="min-w-0"><span class="block text-sm font-medium leading-snug">{c.music.albums[i]}</span><span class="mono mt-1 block text-[11px] text-muted">{c.music.play} ▶</span></span>
+      <li data-spotify data-id={a.id} data-title={c.music.albums[i]} class="min-w-0">
+        <button type="button" data-spotify-play class="album mx-auto block w-full max-w-64 cursor-pointer rounded-sm text-left" aria-label={`${c.music.play} : ${c.music.albums[i]}`} aria-expanded="false" aria-controls={`album-${a.cover}`}>
+          <span class="relative block" aria-hidden="true">
+            <span class="vinyl absolute inset-y-0 left-0 flex w-[75%] items-center"><span class="vinyl-disc block aspect-square w-full rounded-full" /></span>
+            <img src={`/media/passions/album-${a.cover}.webp`} alt="" width="300" height="300" loading="lazy" class="relative aspect-square w-[76%] rounded-sm object-cover shadow-md" />
+          </span>
+          <span class="mt-3 block text-sm font-medium leading-snug">{c.music.albums[i]}</span>
+          <span class="mt-1 inline-flex items-center gap-1.5 text-xs text-muted">
+            <span class="contents [&_svg]:size-3.5 [&_svg]:fill-current" set:html={spotifyIcon} />{c.music.play}
+          </span>
         </button>
+        <div id={`album-${a.cover}`} class="mt-3" data-spotify-player hidden>
+          <a href={`https://open.spotify.com/album/${a.id}`} target="_blank" rel="noopener" class="text-xs underline underline-offset-4">{c.music.openSpotify}</a>
+        </div>
       </li>
     ))}
   </ul>
@@ -118,6 +115,24 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
 <style>
   /* Fin contour clair/sombre (selon le thème) pour que les sprites noirs restent lisibles. */
   .pix { image-rendering: pixelated; filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--color-ink) 80%, transparent)); }
+  .vinyl { transform: translateX(6%); }
+  .vinyl-disc {
+    background: radial-gradient(circle, #141414 0 2%, transparent 2.5% 100%),
+      radial-gradient(circle, #ece6d8 0 18%, transparent 19% 100%),
+      conic-gradient(from 25deg, transparent, #fff2 12%, transparent 24% 54%, #fff2 64%, transparent 77%),
+      repeating-radial-gradient(circle, #141414 0 2px, #262626 3px 4px);
+    box-shadow: 0 2px 6px #0005;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vinyl { transition: transform .35s ease-out; }
+    .album:focus-visible .vinyl { transform: translateX(33%); }
+    .album:focus-visible .vinyl-disc { animation: vinyl-spin 2.5s linear infinite; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .album:hover .vinyl { transform: translateX(33%); }
+    .album:hover .vinyl-disc { animation: vinyl-spin 2.5s linear infinite; }
+  }
+  @keyframes vinyl-spin { to { transform: rotate(1turn); } }
   /* Éventail : rotation depuis un pivot sous la carte, espacement régulier, aucun chevauchement. */
   .fan-card { transform-origin: 50% 130%; transform: rotate(var(--r)); transition: transform .3s ease; }
   .fan-card:hover, .fan-card:focus-within { transform: rotate(0deg) translateY(-8px) scale(1.06); z-index: 5; }
@@ -126,14 +141,24 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-spotify]').forEach((box) => {
-    box.querySelector('[data-spotify-play]')?.addEventListener('click', () => {
+    const button = box.querySelector('button');
+    const player = box.querySelector<HTMLElement>('[data-spotify-player]');
+    if (!button || !player) return;
+    button.addEventListener('click', () => {
+      const open = player.hidden;
+      player.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (!open) {
+        player.querySelector('iframe')?.remove();
+        return;
+      }
       const f = document.createElement('iframe');
       f.src = `https://open.spotify.com/embed/album/${box.dataset.id}?theme=0`;
       f.title = box.dataset.title ?? 'Spotify';
       f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
       f.height = '152';
-      f.className = 'size-full border-0';
-      box.replaceChildren(f);
+      f.className = 'block w-full rounded-xl border-0';
+      player.prepend(f);
     });
   });
 </script>

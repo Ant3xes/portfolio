@@ -47,8 +47,6 @@ export const copy = {
       views1: 'vues',
       channel: 'Chaîne YouTube',
       instagram: 'Instagram',
-      consent: 'Les vidéos se chargent depuis YouTube quand vous cliquez.',
-      logoAlt: 'Logo Low Record',
       videosTitle: 'À l’écran',
       itwTitle: 'Interviews',
       itwOpen: 'Voir sur Instagram',
@@ -73,7 +71,6 @@ export const copy = {
         pokemonText: 'Quelques jeux que j’ai faits :',
         pokemonGames: ['Jaune', 'Rouge Feu', 'Émeraude', 'Platine', 'Noir'],
         pokemonMore: 'et aussi Rubis Oméga, Épée, Violet.',
-        franchises: ['Battlefield', 'Halo', 'Final Fantasy'],
         credit: 'Sprites © leurs éditeurs, repris à titre décoratif ; sources dans docs/credits.md.',
       },
       starwars: {
@@ -93,6 +90,7 @@ export const copy = {
         title: 'Musique',
         text: 'Les albums que j’écoute en ce moment. Le lecteur Spotify se charge quand vous cliquez.',
         play: 'Écouter',
+        openSpotify: 'Ouvrir dans Spotify',
         albums: ['Fred again.. — Ten Days', 'Tame Impala — Currents', 'A$AP Rocky — Testing', 'Pink Floyd — A Momentary Lapse of Reason'],
       },
       dj: {
@@ -171,8 +169,6 @@ export const copy = {
       views1: 'views',
       channel: 'YouTube channel',
       instagram: 'Instagram',
-      consent: 'The videos load from YouTube when you click.',
-      logoAlt: 'Low Record logo',
       videosTitle: 'On screen',
       itwTitle: 'Interviews',
       itwOpen: 'View on Instagram',
@@ -197,7 +193,6 @@ export const copy = {
         pokemonText: 'A few of the games I have played:',
         pokemonGames: ['Yellow', 'FireRed', 'Emerald', 'Platinum', 'Black'],
         pokemonMore: 'and also Omega Ruby, Sword, Violet.',
-        franchises: ['Battlefield', 'Halo', 'Final Fantasy'],
         credit: 'Sprites © their publishers, used as decoration; sources in docs/credits.md.',
       },
       starwars: {
@@ -217,6 +212,7 @@ export const copy = {
         title: 'Music',
         text: 'The albums I am listening to right now. The Spotify player loads when you click.',
         play: 'Listen',
+        openSpotify: 'Open in Spotify',
         albums: ['Fred again.. — Ten Days', 'Tame Impala — Currents', 'A$AP Rocky — Testing', 'Pink Floyd — A Momentary Lapse of Reason'],
       },
       dj: {
