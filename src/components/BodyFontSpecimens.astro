@@ -1,0 +1,112 @@
+---
+import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/work-sans';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/literata';
+import interLicense from '@fontsource-variable/inter/LICENSE?raw';
+import sourceSansLicense from '@fontsource-variable/source-sans-3/LICENSE?raw';
+import plexLicense from '@fontsource-variable/ibm-plex-sans/LICENSE?raw';
+import atkinsonLicense from '@fontsource-variable/atkinson-hyperlegible-next/LICENSE?raw';
+import workSansLicense from '@fontsource-variable/work-sans/LICENSE?raw';
+import manropeLicense from '@fontsource-variable/manrope/LICENSE?raw';
+import literataLicense from '@fontsource-variable/literata/LICENSE?raw';
+import Base from '../layouts/Base.astro';
+import { jobs } from '../data/experience';
+import { ui, type Lang } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const fr = lang === 'fr';
+const title = fr ? 'Comparer les polices du texte' : 'Compare body fonts';
+const description = fr
+  ? 'Les mêmes extraits du portfolio, à taille et graisse identiques, en clair et en sombre. Inter est la police actuelle.'
+  : 'The same portfolio excerpts at the same size and weight, in light and dark. Inter is the current font.';
+const fonts = [
+  { name: 'Inter', license: interLicense },
+  { name: 'Source Sans 3', license: sourceSansLicense },
+  { name: 'IBM Plex Sans', license: plexLicense },
+  { name: 'Atkinson Hyperlegible Next', license: atkinsonLicense },
+  { name: 'Work Sans', license: workSansLicense },
+  { name: 'Manrope', license: manropeLicense },
+  { name: 'Literata', license: literataLicense, serif: true },
+];
+const { intro } = ui[lang];
+const job = jobs[0];
+const themes = [
+  { scheme: 'light', label: fr ? 'Clair' : 'Light' },
+  { scheme: 'dark', label: fr ? 'Sombre' : 'Dark' },
+];
+---
+<Base {lang} {title} {description} noindex pathFr="/polices/" pathEn="/en/polices/">
+  <main id="main" class="specimens">
+    <header>
+      <a class="language" href={fr ? '/en/polices/' : '/polices/'} hreflang={fr ? 'en' : 'fr'} lang={fr ? 'en' : 'fr'}>{fr ? 'English' : 'Français'}</a>
+      <h1 class="section-title">{title}</h1>
+      <p>{description}</p>
+    </header>
+
+    {fonts.map(({ name, serif }) => (
+      <section class="specimen" aria-labelledby={name.replaceAll(' ', '-')}>
+        <h2 id={name.replaceAll(' ', '-')}>{name}{name === 'Inter' && <small>{fr ? 'Police actuelle' : 'Current font'}</small>}</h2>
+        <div class="pair" style={`--specimen-font: "${name} Variable", ${serif ? 'Georgia, serif' : 'var(--font-sans)'}`}>
+          {themes.map(({ scheme, label }) => (
+            <div class:list={['sample', scheme]}>
+              <h3>{label}</h3>
+              <div class="excerpt" data-font={name}>
+                <p class="lead">{intro[0]}</p>
+                <ul>
+                  {intro.slice(1).map(text => <li>{text}</li>)}
+                </ul>
+                <p class="job">{job.role[lang]}</p>
+                <p>{job.summary[lang]}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <details class="licenses">
+      <summary>{fr ? 'Licences des polices (SIL Open Font License 1.1)' : 'Font licenses (SIL Open Font License 1.1)'}</summary>
+      {fonts.map(({ name, license }) => <section lang="en"><h2>{name}</h2><pre>{license}</pre></section>)}
+    </details>
+  </main>
+</Base>
+
+<style>
+  .specimens {
+    width: min(100% - 1rem, 66rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border-inline: 1px dashed var(--guide-line);
+    background: var(--color-paper);
+  }
+  header p { margin-top: .5rem; max-width: 62ch; color: var(--color-muted); }
+  .language { display: inline-block; margin-bottom: 1rem; text-decoration: underline; text-underline-offset: .2em; }
+  .specimen { margin-top: 2rem; }
+  .specimen h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; font-size: 1.125rem; font-weight: 600; }
+  small { font-size: .8125rem; font-weight: 400; color: var(--color-muted); }
+  .pair { display: grid; margin-top: .5rem; border: 1px solid var(--color-line); }
+  .sample {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: light-dark(#fcfcfb, #0b0b0d);
+    color: light-dark(#18181b, #ececec);
+  }
+  .light { color-scheme: light; }
+  .dark { color-scheme: dark; }
+  .sample h3 { margin-bottom: .75rem; font-size: .8125rem; color: light-dark(#55555e, #9a9aa3); }
+  .excerpt { font-family: var(--specimenFont); font-size: .875rem; line-height: 1.625; max-width: 70ch; }
+  .lead { font-size: 1.125rem; font-weight: 500; }
+  .excerpt ul { margin-top: .5rem; list-style: disc; padding-inline-start: 1.25rem; color: light-dark(#55555e, #9a9aa3); }
+  .excerpt li + li { margin-top: .375rem; }
+  .job { margin-block: 1rem .25rem; padding-top: .75rem; border-top: 1px solid light-dark(#d7d7dc, #26262b); font-size: 1rem; font-weight: 500; }
+  .licenses { margin-top: 2rem; font-size: .875rem; }
+  .licenses summary { cursor: pointer; }
+  .licenses h2 { margin-top: 1rem; font-weight: 600; }
+  .licenses pre { margin-top: .25rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+  @media (min-width: 640px) {
+    .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .excerpt ul { font-size: 1rem; }
+  }
+</style>
