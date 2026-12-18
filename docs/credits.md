@@ -60,4 +60,9 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - API REST (pas de marque propre) : [pictogramme Braces, Lucide](https://lucide.dev/icons/braces) (ISC).
 - Titre Stack : [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), fichier auto-hébergé de la [préversion des polices](./polices.md) (SIL OFL 1.1).
 
+## Voyages
+
+- Fond de carte : [Natural Earth 1:110m, Admin 0 – Countries, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson), [domaine public](https://www.naturalearthdata.com/about/terms-of-use/). Contours projetés, recadrés et arrondis pour le SVG du portfolio. Les points indiquent des villes ou régions, jamais un arrêt ou un itinéraire précis.
+- Photos : fournies par Romain, converties en WebP et en vignettes sans métadonnées.
+
 Les marques restent la propriété de leurs titulaires ; leur utilisation identifie les entreprises, écoles et outils cités et n’implique aucun partenariat.

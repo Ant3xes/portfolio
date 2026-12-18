@@ -37,7 +37,7 @@ const photos = [
   {videos.map((v, i) => (
     <li class="overflow-hidden rounded-2xl border border-line bg-column">
       <div data-yt data-id={v.id} data-title={v.title} class="relative aspect-video bg-column">
-        <button type="button" data-yt-play class="group absolute inset-0 block w-full focus-visible:-outline-offset-2" aria-label={`${c.play} : ${v.title}`}>
+        <button type="button" data-yt-play class="group absolute inset-0 block w-full focus-visible:-outline-offset-2" aria-label={`${c.play}${lang === 'fr' ? ' : ' : ': '}${v.title}`}>
           <img src={`/media/low-record/${v.id}.webp`} alt="" width="640" height="360" loading="lazy" class="size-full object-cover" />
           <span class="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-black/75 text-white group-hover:bg-black group-focus-visible:bg-black" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 22 22"><path d="M6 3l13 8-13 8z" fill="currentColor" /></svg>

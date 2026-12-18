@@ -9,6 +9,7 @@ import Projects from './Projects.astro';
 import Experience from './Experience.astro';
 import LowRecord from './LowRecord.astro';
 import Passions from './Passions.astro';
+import Travel from './Travel.astro';
 import Stack from './Stack.astro';
 import GithubHeatmap from './GithubHeatmap.astro';
 
@@ -70,6 +71,11 @@ const t = ui[lang];
     <section id="passions" class="home-section" aria-labelledby="passions-title">
       <h2 id="passions-title" class="section-title section-band">{t.slots.passions}</h2>
       <Passions lang={lang} />
+    </section>
+
+    <section id="voyages" class="home-section" aria-labelledby="voyages-title">
+      <h2 id="voyages-title" class="section-title section-band">{t.slots.travel}</h2>
+      <Travel lang={lang} />
     </section>
 
   </main>
