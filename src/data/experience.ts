@@ -187,7 +187,31 @@ export const jobs: Job[] = [
   },
 ];
 
-export const education: { period: string; school: string; title: L<string> }[] = [
-  { period: '2022 – 2023', school: 'EFREI Paris', title: { fr: 'Master 2 — Dev Manager Full Stack', en: 'Master 2 — Full Stack Dev Manager' } },
-  { period: '2019 – 2021', school: 'EFREI Paris', title: { fr: 'Master 1 — Concepteur Développeur Web et Mobile', en: 'Master 1 — Web and Mobile Developer' } },
+// Formations du profil LinkedIn (diplômes, établissements et périodes).
+export const education: { period: L<string>; school: string; logo?: string; initials?: string; title: L<string> }[] = [
+  {
+    period: { fr: 'sept. 2022 – sept. 2023', en: 'Sept 2022 – Sept 2023' },
+    school: 'EFREI - Grande école du numérique', logo: 'efrei.jpg',
+    title: { fr: 'Master 2 - Dev manager full stack, génie informatique', en: 'Master’s (year 2) - Full-stack development management, Computer Engineering' },
+  },
+  {
+    period: { fr: 'sept. 2021 – sept. 2022', en: 'Sept 2021 – Sept 2022' },
+    school: 'Ionis-STM', logo: 'ionis-stm.jpg',
+    title: { fr: 'Master 2 - EPITA - Analyse de données', en: 'Master’s (year 2) - EPITA - Data Analysis' },
+  },
+  {
+    period: { fr: '2019 – 2021', en: '2019 – 2021' },
+    school: 'EFREI - Grande école du numérique', logo: 'efrei.jpg',
+    title: { fr: 'Master 1 - Concepteur développeur web et mobile, génie informatique', en: 'Master’s (year 1) - Web and mobile application design and development, Computer Engineering' },
+  },
+  {
+    period: { fr: '2017 – 2019', en: '2017 – 2019' },
+    school: 'IMC Alternance', logo: 'imc.png',
+    title: { fr: 'BTS SIO SLAM - Développement informatique', en: 'BTS in IT Services (SIO), Software and Business Applications (SLAM)' },
+  },
+  {
+    period: { fr: '2015 – 2017', en: '2015 – 2017' },
+    school: 'Lycée Charles de Gaulle, Poissy', initials: 'CDG',
+    title: { fr: 'Baccalauréat STI2D SIN - Informatique', en: 'Technological baccalaureate (STI2D), Information and Digital Systems (SIN) - Computer Science' },
+  },
 ];

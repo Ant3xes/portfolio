@@ -1,18 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import photo from '../assets/photo-romain.jpeg';
-import { EMAIL, ui, type Lang } from '../i18n/ui';
+import { ageAtBuild } from '../data/age';
+import { ui, type Lang } from '../i18n/ui';
 import ParisClock from './ParisClock';
 import ProfileIcon from './ProfileIcon.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const overview = [
-  { icon: 'briefcase', label: t.info.jobLabel, value: t.roles[0] },
-  { icon: 'location', label: t.info.placeLabel, value: t.info.place },
-  { icon: 'clock', label: t.info.clock },
-  { icon: 'mail', label: t.info.mail },
-] as const;
+const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
 ---
 <section class="px-5 py-8 sm:px-8 sm:pt-10" aria-labelledby="intro-title">
   <div class="flex items-center gap-4 sm:gap-6">
@@ -24,15 +20,10 @@ const overview = [
     </button>
     <div class="min-w-0">
       <h1 id="intro-title" class="font-serif text-3xl leading-tight tracking-tight sm:text-5xl">Romain Pereira</h1>
-      <div class="roles flex items-center gap-1 text-sm font-medium text-accent sm:text-base">
-        <p class="sr-only">{t.roles.join(' · ')}</p>
-        <p class="roles-track" aria-hidden="true">{t.roles.map(role => <span>{role}</span>)}</p>
-        <button type="button" class="roles-pause place-items-center rounded-lg text-muted hover:text-ink"
-          aria-label={t.rolePause} title={t.rolePause} aria-pressed="false" hidden>
-          <span class="pause-icon"><ProfileIcon name="pause" class="size-3.5" /></span>
-          <span class="play-icon"><ProfileIcon name="play" class="size-3.5" /></span>
-        </button>
-      </div>
+      <p class="sr-only">{t.role.label}</p>
+      <p class="text-sm font-medium text-accent sm:text-base" aria-hidden="true">
+        {t.role.prefix}{t.role.separator}<span data-role-suffixes={JSON.stringify(t.role.suffixes)}>{t.role.suffixes[0]}</span>
+      </p>
     </div>
   </div>
 
@@ -47,21 +38,11 @@ const overview = [
   </div>
 
   <h2 class="mt-7 border-y border-line py-2 font-serif text-xl">{t.info.title}</h2>
-  <dl class="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-    {overview.map(({ icon, label, ...item }) => (
-      <div class="relative min-w-0 min-h-9 pl-12">
-        <dt class="text-xs text-muted">
-          <span class="absolute top-0 left-0 grid size-9 place-items-center rounded-xl border border-line bg-column"><ProfileIcon name={icon} /></span>
-          {label}
-        </dt>
-        <dd class="wrap-break-word">
-          {'value' in item ? item.value : icon === 'clock' ? <ParisClock client:only="react" /> : (
-            <a class="underline decoration-line underline-offset-4 hover:decoration-ink" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          )}
-        </dd>
-      </div>
-    ))}
-  </dl>
+  <p class="mt-3 flex flex-wrap items-baseline gap-x-1 gap-y-1 text-xs text-muted sm:gap-x-2 sm:text-sm" data-overview>
+    <span>{t.info.place}</span>
+    <span class="whitespace-nowrap"><span aria-hidden="true">· </span>{t.info.clock} <ParisClock client:only="react"><span slot="fallback">–:–</span></ParisClock></span>
+    {age !== undefined && <span class="whitespace-nowrap" data-age><span aria-hidden="true">· </span>{t.info.age(age)}</span>}
+  </p>
 </section>
 
 <script>
@@ -91,12 +72,36 @@ const overview = [
       if (event.animationName.startsWith('portrait-shake')) portrait.classList.remove('glitch');
     });
   }
-  const pause = document.querySelector<HTMLButtonElement>('.roles-pause');
-  if (pause) {
-    pause.hidden = false;
-    pause.addEventListener('click', () => {
-      pause.setAttribute('aria-pressed', String(pause.getAttribute('aria-pressed') !== 'true'));
-    });
+  const suffix = document.querySelector<HTMLElement>('[data-role-suffixes]');
+  if (suffix?.dataset.roleSuffixes) {
+    const words: string[] = JSON.parse(suffix.dataset.roleSuffixes);
+    let timer: ReturnType<typeof setTimeout>;
+    const start = () => {
+      clearTimeout(timer);
+      suffix.textContent = words[0];
+      if (reducedMotion.matches) return;
+
+      let word = 0;
+      let length = words[word].length;
+      let erasing = true;
+      const step = () => {
+        length += erasing ? -1 : 1;
+        suffix.textContent = words[word].slice(0, length);
+        if (erasing && length === 0) {
+          word = (word + 1) % words.length;
+          erasing = false;
+          timer = setTimeout(step, 180);
+        } else if (!erasing && length === words[word].length) {
+          erasing = true;
+          timer = setTimeout(step, 1700);
+        } else {
+          timer = setTimeout(step, erasing ? 35 : 60);
+        }
+      };
+      timer = setTimeout(step, 1700);
+    };
+    reducedMotion.addEventListener('change', start);
+    start();
   }
 </script>
 
@@ -119,17 +124,7 @@ const overview = [
     border: 1px solid var(--color-line);
   }
   .portrait:disabled .portrait-hint { display: none; }
-  .roles-track { display: grid; overflow: hidden; }
-  .roles-track span { grid-area: 1 / 1; align-self: center; }
-  .roles-track span:not(:first-child) { opacity: 0; }
-  .roles-pause { flex: 0 0 2rem; height: 2rem; display: grid; }
-  .roles-pause[hidden], .play-icon, .roles-pause[aria-pressed='true'] .pause-icon { display: none; }
-  .roles-pause[aria-pressed='true'] .play-icon { display: block; }
   @media (prefers-reduced-motion: no-preference) {
-    .roles:has(.roles-pause:not([hidden])) .roles-track span { animation: role-scroll 12s cubic-bezier(.22, 1, .36, 1) infinite; animation-delay: -.36s; }
-    .roles:has(.roles-pause:not([hidden])) .roles-track span:nth-child(2) { animation-delay: 3.64s; }
-    .roles:has(.roles-pause:not([hidden])) .roles-track span:nth-child(3) { animation-delay: 7.64s; }
-    .roles:has(.roles-pause[aria-pressed='true']) .roles-track span { animation-play-state: paused; }
     .portrait.glitch { animation: portrait-shake 650ms steps(1, end); }
     .portrait.glitch::before, .portrait.glitch::after { content: ''; position: absolute; z-index: 1; pointer-events: none; }
     .portrait.glitch::before {
@@ -144,12 +139,7 @@ const overview = [
       animation: portrait-sweep 650ms cubic-bezier(.22, 1, .36, 1) both;
     }
   }
-  @media (prefers-reduced-motion: reduce) { .roles-pause { display: none; } }
-  @keyframes role-scroll {
-    0% { opacity: 0; transform: translateY(100%); }
-    3%, 33.333% { opacity: 1; transform: translateY(0); }
-    36.333%, 100% { opacity: 0; transform: translateY(-100%); }
-  }
+
   @keyframes portrait-shake {
     0%, 62%, 100% { transform: none; }
     9%, 34% { transform: translateX(2px); }

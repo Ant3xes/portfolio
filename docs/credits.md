@@ -26,6 +26,12 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Veolia : [logo Veolia, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Veolia_logo.svg), cadré sur l’emblème.
 - Freelance : monogramme RP du portfolio.
 
+## Logos des formations
+
+- EFREI et Ionis-STM : logos des établissements affichés sur LinkedIn.
+- IMC Alternance : logo du [site officiel](https://imc.randstad.fr/).
+- Lycée Charles de Gaulle, Poissy : monogramme CDG en l’absence de logo sur LinkedIn.
+
 ## Low Record
 
 - Logo : fichiers fournis par Romain (`2025_logo_LR_blanc.svg`, passé en `currentColor` pour suivre le thème).
@@ -55,4 +61,4 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - API REST (pas de marque propre) : [pictogramme Braces, Lucide](https://lucide.dev/icons/braces) (ISC).
 - Titre Stack : [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), fichier auto-hébergé de la [préversion des polices](./polices.md) (SIL OFL 1.1).
 
-Les marques restent la propriété de leurs titulaires ; leur utilisation identifie les entreprises et outils cités et n’implique aucun partenariat.
+Les marques restent la propriété de leurs titulaires ; leur utilisation identifie les entreprises, écoles et outils cités et n’implique aucun partenariat.
