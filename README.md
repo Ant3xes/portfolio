@@ -2,6 +2,14 @@
 
 Site personnel de Romain Pereira : romain-pereira.fr (Astro, Cloudflare Pages).
 
+## Build local et déploiement
+
+```sh
+PORTFOLIO_BIRTHDATE=$(cat ~/.hermes/secrets/portfolio-birthdate) npm run build
+```
+
+La variable attend une date au format `AAAA-MM-JJ`. Seul l’âge calculé à la date du build (heure de Paris) est publié ; sans variable valide, il n’est pas affiché. Garder la date hors du dépôt. Pour un déploiement manuel sur Cloudflare Pages, utiliser le `dist/` généré par cette commande.
+
 ## Contenu et données
 
 - Projets : `src/data/projects.ts` ; expérience : `src/data/experience.ts` ; stack : `src/data/stack.ts` ; textes de sections FR/EN : `src/data/copy.ts`.

@@ -46,10 +46,10 @@ const months = days.flatMap((day, i) => {
       <span class="mono">{c.measured} {data.fetchedAt}</span>
       <span class="flex items-center gap-1.5"><span>{c.less}</span>{colors.map((col) => <i class="size-3 rounded-[3px]" style={`background:${col}`}></i>)}<span>{c.more}</span></span>
     </div>
-    <p class="mt-4"><a href={URLS.github} target="_blank" rel="noopener" class="text-sm underline decoration-line underline-offset-4 hover:decoration-ink">{c.profile} ↗</a></p>
+    <p class="mt-4"><a href={URLS.github} target="_blank" rel="noopener" class="text-sm underline decoration-line underline-offset-4 hover:decoration-ink">{c.profile}</a></p>
   </div>
 ) : (
-  <p class="mt-4 rounded-2xl border border-dashed border-line p-5 text-sm text-muted">{c.fallback} <a href={URLS.github} target="_blank" rel="noopener" class="underline underline-offset-4">{c.profile} ↗</a></p>
+  <p class="mt-4 rounded-2xl border border-dashed border-line p-5 text-sm text-muted">{c.fallback} <a href={URLS.github} target="_blank" rel="noopener" class="underline underline-offset-4">{c.profile}</a></p>
 )}
 <script>
   const calendar = document.querySelector<HTMLElement>('[data-calendar]');
