@@ -1,6 +1,5 @@
-// Frise des consoles : un seul fichier à corriger. Années validées par Romain le 16/12/2026.
-// Sprites : gamicons de Jason Wilson (MIT, voir docs/credits.md), 16 px maximum, `file` = public/media/passions/console-<file>.png.
-// Une console sans sprite réel n’est pas listée (GBA SP, DSi, DSi XL, Xbox One, Switch, Series X).
+// Années validées par Romain le 16/12/2026 ; les trois dernières sont les années de sortie.
+// Sprites de 16 px maximum dans public/media/passions/console-<file>.png (voir docs/credits.md).
 export const consoles: { name: string; year: number; file: string; w: number; h: number }[] = [
   { name: 'Game Boy Color', year: 2000, file: 'gbc', w: 12, h: 16 },
   { name: 'Game Boy Advance', year: 2002, file: 'gba', w: 16, h: 11 },
@@ -11,4 +10,7 @@ export const consoles: { name: string; year: number; file: string; w: number; h:
   { name: 'Xbox 360', year: 2010, file: '360', w: 16, h: 16 },
   { name: '3DS', year: 2011, file: '3ds', w: 15, h: 16 },
   { name: 'Wii U', year: 2012, file: 'wiiu', w: 16, h: 11 },
+  { name: 'Xbox One', year: 2013, file: 'xbox-one', w: 16, h: 8 },
+  { name: 'Switch', year: 2017, file: 'switch', w: 16, h: 8 },
+  { name: 'Xbox Series X', year: 2020, file: 'xbox-series-x', w: 10, h: 16 },
 ];
