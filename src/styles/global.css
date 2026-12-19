@@ -111,13 +111,21 @@ html.theme-transition::view-transition-old(root) { animation: none; }
 html.theme-transition::view-transition-old(root),
 html.theme-transition::view-transition-new(root) { mix-blend-mode: normal; }
 
+/* Cercle lent : ouverture, pause à mi-course, puis fin du balayage. */
 html.theme-transition::view-transition-new(root) {
-  animation: theme-wipe 1.2s cubic-bezier(.22, 1, .36, 1) both;
+  animation: theme-wipe 3.2s linear both;
 }
 
+/* Le bonhomme reste vivant par-dessus la bascule, sans fondu d'ancien état. */
+html.theme-transition::view-transition-group(theme-guy) { animation: none; }
+html.theme-transition::view-transition-old(theme-guy) { display: none; }
+html.theme-transition::view-transition-new(theme-guy) { animation: none; }
+
 @keyframes theme-wipe {
-  from { clip-path: circle(0 at var(--theme-x) var(--theme-y)); }
-  to { clip-path: circle(150vmax at var(--theme-x) var(--theme-y)); }
+  0% { clip-path: circle(0 at var(--theme-x) var(--theme-y)); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  42% { clip-path: circle(42vmax at var(--theme-x) var(--theme-y)); }
+  58% { clip-path: circle(42vmax at var(--theme-x) var(--theme-y)); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+  100% { clip-path: circle(150vmax at var(--theme-x) var(--theme-y)); }
 }
 
 .pulse-dot { animation: pulse 2s ease-out infinite; }

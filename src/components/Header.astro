@@ -46,6 +46,7 @@ const icons = {
     <span class="dock-tip" aria-hidden="true"><span>{languages[alternate]}</span></span>
   </a>
 </nav>
+<div class="theme-guy" aria-hidden="true" hidden></div>
 
 <script>
   const dock = document.querySelector<HTMLElement>('.dock');
@@ -83,22 +84,74 @@ const icons = {
       const { x, y, width, height } = button.getBoundingClientRect();
       root.style.setProperty('--theme-x', `${x + width / 2}px`);
       root.style.setProperty('--theme-y', `${y + height / 2}px`);
-      root.classList.add('theme-transition');
       changing = true;
       try {
+        // Le bonhomme arrive, attrape le levier et tire ; la bascule ne démarre qu'après.
+        await pullLever(x + width / 2, y);
+        root.classList.add('theme-transition');
         const transition = document.startViewTransition(apply);
         // Une transition ignorée par le navigateur ne doit pas produire de rejet non géré.
         void transition.ready.catch(() => {});
         await transition.finished;
       } catch {
-        apply();
+        if (root.dataset.theme !== next) apply();
       } finally {
+        await leave();
         changing = false;
         root.classList.remove('theme-transition');
         root.style.removeProperty('--theme-x');
         root.style.removeProperty('--theme-y');
       }
     });
+  }
+
+  // Bonhomme en pixel art (grille 20 × 18, pixel = 3 px) : deux poses, levier relevé puis tiré.
+  const guy = document.querySelector<HTMLElement>('.theme-guy');
+  const PIXEL = 3;
+  const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+  type Cell = [number, number, string];
+  function line(x0: number, y0: number, x1: number, y1: number, fill: string): Cell[] {
+    const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    return Array.from({ length: steps + 1 }, (_, i): Cell => [Math.round(x0 + ((x1 - x0) * i) / steps), Math.round(y0 + ((y1 - y0) * i) / steps), fill]);
+  }
+  function pose(handle: [number, number]): string {
+    const box = (x: number, y: number, w: number, h: number, fill: string): Cell[] =>
+      Array.from({ length: w * h }, (_, i): Cell => [x + (i % w), y + Math.floor(i / w), fill]);
+    const cells: Cell[] = [
+      ...box(4, 0, 4, 1, 'ink'), ...box(4, 1, 4, 3, 'skin'), [5, 2, 'ink'], [7, 2, 'ink'],
+      ...box(4, 4, 4, 6, 'accent'),
+      ...box(4, 10, 2, 6, 'ink'), ...box(6, 10, 2, 6, 'ink'), ...box(3, 16, 3, 2, 'ink'), ...box(6, 16, 3, 2, 'ink'),
+      ...box(12, 16, 5, 2, 'ink'),
+      ...line(14, 15, handle[0], handle[1], 'ink'),
+      ...line(8, 5, handle[0], handle[1], 'skin'),
+      ...box(handle[0] - 1, handle[1] - 1, 2, 2, 'accent'),
+    ];
+    return cells.map(([cx, cy, fill]) => `<rect x="${cx}" y="${cy}" width="1" height="1" class="px-${fill}"/>`).join('');
+  }
+  if (guy) {
+    guy.innerHTML = `<svg viewBox="0 0 20 18" width="${20 * PIXEL}" height="${18 * PIXEL}" shape-rendering="crispEdges">` +
+      `<g class="pose-up">${pose([15, 4])}</g><g class="pose-down">${pose([11, 9])}</g></svg>`;
+  }
+  async function pullLever(centerX: number, buttonTop: number) {
+    if (!guy) return;
+    const left = Math.max(4, Math.min(centerX - 14.5 * PIXEL, innerWidth - 20 * PIXEL - 4));
+    guy.style.left = `${left}px`;
+    guy.style.bottom = `${innerHeight - buttonTop + 6}px`;
+    guy.dataset.pose = 'up';
+    guy.hidden = false;
+    guy.classList.remove('leaving');
+    void guy.offsetWidth;
+    guy.classList.add('arrived');
+    await wait(1000);
+    guy.dataset.pose = 'down';
+    await wait(700);
+  }
+  async function leave() {
+    if (!guy || guy.hidden) return;
+    guy.classList.add('leaving');
+    await wait(450);
+    guy.hidden = true;
+    guy.classList.remove('arrived', 'leaving');
   }
 
   // Échap masque l'infobulle sans faire perdre le focus au contrôle.
@@ -204,7 +257,28 @@ const icons = {
     .dock-tip { left: auto; right: 0; translate: none; }
     .dock-action:nth-child(-n+4) .dock-tip { left: 0; right: auto; }
   }
+  .theme-guy {
+    position: fixed;
+    z-index: 31;
+    width: 60px;
+    height: 54px;
+    pointer-events: none;
+    view-transition-name: theme-guy;
+    transform-origin: bottom center;
+    translate: 0 70px;
+    opacity: 0;
+  }
+  .theme-guy[hidden] { display: none; }
+  .theme-guy svg { display: block; overflow: visible; }
+  .theme-guy.arrived { translate: 0 0; opacity: 1; transition: translate .5s steps(5), opacity .2s; }
+  .theme-guy.leaving { translate: 0 70px; opacity: 0; transition: translate .45s steps(5), opacity .45s; }
+  .theme-guy :global(.px-ink) { fill: var(--color-ink); }
+  .theme-guy :global(.px-accent) { fill: var(--color-accent); }
+  .theme-guy :global(.px-skin) { fill: #e8b08a; }
+  .theme-guy :global(.pose-down), .theme-guy[data-pose='down'] :global(.pose-up) { display: none; }
+  .theme-guy[data-pose='down'] :global(.pose-down) { display: inline; }
   @media (prefers-reduced-motion: reduce) {
     .dock-icon { transition: none; }
+    .theme-guy { display: none; }
   }
 </style>
