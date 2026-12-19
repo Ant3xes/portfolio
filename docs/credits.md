@@ -48,6 +48,8 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 ## Décor en collage
 
 - Dessins (platine, Game Boy, Pokéball, Étoile noire, casque Vader, etc.) : originaux, dessinés pour le portfolio.
+- Dessins ajoutés au décor (retours 3) : cliparts d'[Openclipart](https://openclipart.org/), domaine public (CC0 1.0). Passés en niveaux de gris avec un contraste légèrement relevé, métadonnées retirées, rien d'autre modifié (`src/assets/decor/`). Kart : [gokart](https://openclipart.org/detail/17272/gokart) par TomBrough. Joystick : [joystick](https://openclipart.org/detail/172635/joystick) par sagism. Borne d'arcade : [arcade machine](https://openclipart.org/detail/298445/arcade-machine) par j4p4n. Sabres laser : [lightsaber single](https://openclipart.org/detail/14756/lightsaber-single) par mystica. Micro : [vintage microphone](https://openclipart.org/detail/181395/vintage-microphone) par liftarn. Valise : [maletin](https://openclipart.org/detail/1604/maletin) par rilke.
+- Retirés du décor (retours 3) : le dessin en haut à droite, le Pikachu et l'avion.
 - Sprites de consoles : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT) ; sprites de Pokémon : [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
 - Halo : [Master Chief Icon](http://pixeljoint.com/pixelart/1254.htm) par sedgemonkey (Pixel Joint). Battlefield : [American M1 Helmet](https://pixeljoint.com/pixelart/106473.htm) par TheWellplayed (Pixel Joint). Final Fantasy : [Chocobo](https://pixieengine.com/sprites/9780-chocobo) par Goomba (Pixie Engine). Fonds retirés, rien d’autre modifié.
 - Polaroïds (Faucon Millenium en Lego, DJ Necklow, Low Record) : photos de Romain, miniatures 280 px dans `public/media/collage/`.

@@ -21,7 +21,7 @@ import Vicky from './Vicky.astro';
       {decorSide(s).map((i) => (
         <div
           class="piece"
-          style={`--top:${i.top}%;--p:${i.p};--s:${i.size}px;--r:${i.photo ? i.photo[1] / i.photo[2] : 1};--rot:${i.rot}deg;--dur:${i.dur}s;--delay:${i.delay}s;--tx:${i.tx}%;--ty:${i.ty}%;--ta:${i.ta}deg;--tw:${i.tw}px`}
+          style={`--top:${i.top}%;--p:${i.p};--s:${i.size}px;--r:${i.ratio};--rot:${i.rot}deg;--dur:${i.dur}s;--fx:${i.fx}px;--fy:${i.fy}px;--fr:${i.fr}deg;--delay:${i.delay}s;--tx:${i.tx}%;--ty:${i.ty}%;--ta:${i.ta}deg;--tw:${i.tw}px`}
         >
           <div class="bob">
             <i class={`tape tape-${i.tape}`}></i>
@@ -80,6 +80,9 @@ import Vicky from './Vicky.astro';
     .decor .piece { --width: calc(var(--s) * 1.25); }
     .decor .tape { width: calc(var(--tw) * 1.25); }
   }
-  @keyframes decor-float { 0%, 100% { translate: 0 0; } 50% { translate: 3px -6px; } }
+  @keyframes decor-float {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: var(--fx, 8px) var(--fy, -16px); rotate: var(--fr, 3deg); }
+  }
   @media (prefers-reduced-motion: reduce) { .decor .bob { animation: none; } }
 </style>
