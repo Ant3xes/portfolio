@@ -66,3 +66,9 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Photos : fournies par Romain, converties en WebP et en vignettes sans métadonnées.
 
 Les marques restent la propriété de leurs titulaires ; leur utilisation identifie les entreprises, écoles et outils cités et n’implique aucun partenariat.
+
+## Barre de menu et polices de texte (retours 3)
+
+- **Bonhomme du bouton jour/nuit** : pixel art dessiné pour ce portfolio (rectangles SVG dans `Header.astro`), sans ressource externe.
+- **Polices de texte d’essai** (DM Sans, Source Serif 4, IBM Plex Sans, Public Sans) : SIL OFL 1.1, via [Fontsource](https://fontsource.org/), notices dans `public/fonts/text/<police>/OFL.txt`.
+- **Données du calendrier GitHub** : API publique [github-contributions-api.jogruber.de](https://github-contributions-api.jogruber.de/), appelée par le navigateur au chargement ; repli sur les données relevées au build.

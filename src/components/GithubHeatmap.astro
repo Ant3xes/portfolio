@@ -1,5 +1,5 @@
 ---
-import { getContributions, type Day } from '../data/github';
+import { getContributions, LOGIN, type Day } from '../data/github';
 import { copy, URLS } from '../data/copy';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
@@ -25,8 +25,8 @@ const months = days.flatMap((day, i) => {
 }).filter((month, i, entries) => i !== 0 || !entries[1] || entries[1].x - month.x >= 4 * STEP);
 ---
 {data && days.length ? (
-  <div class="heatmap">
-    <p class="mt-3 text-muted"><strong class="font-medium text-ink">{fmt.format(data.total)}</strong> {c.total}</p>
+  <div class="heatmap" data-heatmap data-locale={locale} data-one={c.oneContribOn} data-many={c.contribOn} data-measured-live={c.measuredLive} data-measured-build={c.measured} data-login={LOGIN}>
+    <p class="mt-3 text-muted"><strong data-heat-total class="font-medium text-ink">{fmt.format(data.total)}</strong> {c.total}</p>
     <span id="heat-keyboard" class="sr-only">{c.keyboard}</span>
     <div data-calendar class="relative mt-8">
       <div data-heat class="overflow-x-auto rounded-xl border border-line bg-paper p-3">
@@ -43,7 +43,7 @@ const months = days.flatMap((day, i) => {
       <span data-heat-tip hidden aria-hidden="true" class="heat-tip mono absolute top-0 z-10 rounded-md border border-line bg-paper px-2.5 py-1.5 text-xs text-ink shadow-lg"></span>
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-      <span class="mono">{c.measured} {data.fetchedAt}</span>
+      <span class="mono" data-heat-measured>{c.measured} {data.fetchedAt}</span>
       <span class="flex items-center gap-1.5"><span>{c.less}</span>{colors.map((col) => <i class="size-3 rounded-[3px]" style={`background:${col}`}></i>)}<span>{c.more}</span></span>
     </div>
     <p class="mt-4"><a href={URLS.github} target="_blank" rel="noopener" class="text-sm underline decoration-line underline-offset-4 hover:decoration-ink">{c.profile}</a></p>
@@ -52,13 +52,16 @@ const months = days.flatMap((day, i) => {
   <p class="mt-4 rounded-2xl border border-dashed border-line p-5 text-sm text-muted">{c.fallback} <a href={URLS.github} target="_blank" rel="noopener" class="underline underline-offset-4">{c.profile}</a></p>
 )}
 <script>
+  import { contributionLevel, type Day } from '../data/github';
+
+  const heatmap = document.querySelector<HTMLElement>('[data-heatmap]');
   const calendar = document.querySelector<HTMLElement>('[data-calendar]');
   const scroller = calendar?.querySelector<HTMLElement>('[data-heat]');
   const tip = calendar?.querySelector<HTMLElement>('[data-heat-tip]');
-  const cells = [...(scroller?.querySelectorAll<SVGRectElement>('[data-day]') ?? [])];
+  let cells = [...(scroller?.querySelectorAll<SVGRectElement>('[data-day]') ?? [])];
   const dayCell = (target: EventTarget | null) => target instanceof SVGRectElement && target.hasAttribute('data-day') ? target : null;
 
-  if (calendar && scroller && tip && cells.length) {
+  if (heatmap && calendar && scroller && tip && cells.length) {
     let current = cells[cells.length - 1];
     let shown: SVGRectElement | null = null;
     scroller.scrollLeft = scroller.scrollWidth;
@@ -106,6 +109,64 @@ const months = days.flatMap((day, i) => {
       event.preventDefault();
       cells[next]?.focus();
     });
+
+    // Données du jour : le calendrier du build est remplacé par celui de l'API publique si elle répond.
+    const CELL = 10, STEP = 12, HEADER = 19;
+    const { locale = 'fr-FR', one = '', many = '', measuredLive = '', login = '' } = heatmap.dataset;
+    const fmt = new Intl.NumberFormat(locale);
+    const formatDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+    const formatMonth = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+    const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+
+    function render(days: Day[], total: number, date: string) {
+      const svg = scroller!.querySelector('svg')!;
+      const firstDay = utc(days[0].date).getUTCDay();
+      const x = (index: number) => Math.floor((firstDay + index) / 7) * STEP;
+      const width = Math.ceil((firstDay + days.length) / 7) * STEP - (STEP - CELL);
+      const months = days.flatMap((day, i) => day.date.slice(0, 7) !== days[i - 1]?.date.slice(0, 7)
+        ? [{ x: x(i), text: formatMonth.format(utc(day.date)) }] : [])
+        .filter((month, i, entries) => i !== 0 || !entries[1] || entries[1].x - month.x >= 4 * STEP);
+      const ns = 'http://www.w3.org/2000/svg';
+      const make = (name: string, attrs: Record<string, string | number>) => {
+        const el = document.createElementNS(ns, name);
+        for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+        return el;
+      };
+      svg.replaceChildren();
+      svg.setAttribute('width', String(width));
+      svg.setAttribute('height', String(HEADER + 6 * STEP + CELL));
+      for (const month of months) {
+        const text = make('text', { 'aria-hidden': 'true', x: Math.min(month.x, width - 32), y: 11, class: 'mono fill-muted text-[10px]' });
+        text.textContent = month.text;
+        svg.append(text);
+      }
+      days.forEach((day, index) => svg.append(make('rect', {
+        'data-day': '', role: 'img', tabindex: index === days.length - 1 ? 0 : -1,
+        'aria-label': `${fmt.format(day.count)} ${day.count === 1 ? one : many} ${formatDate.format(utc(day.date))}`,
+        x: x(index), y: HEADER + ((index + firstDay) % 7) * STEP, width: CELL, height: CELL, rx: 2, fill: `var(--heat-${day.level})`,
+      })));
+      heatmap!.querySelector('[data-heat-total]')!.textContent = fmt.format(total);
+      heatmap!.querySelector('[data-heat-measured]')!.textContent = `${measuredLive} ${date}`;
+      cells = [...svg.querySelectorAll<SVGRectElement>('[data-day]')];
+      current = cells[cells.length - 1];
+      shown = null;
+      tip!.hidden = true;
+      scroller!.scrollLeft = scroller!.scrollWidth;
+    }
+
+    (async () => {
+      try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${login}?y=last`, { signal: AbortSignal.timeout(8000) });
+        if (!res.ok) return;
+        const json = await res.json();
+        const today = new Date().toISOString().slice(0, 10);
+        const days: Day[] = json.contributions
+          .filter(({ date }: { date: string }) => date <= today)
+          .map(({ date, count }: Pick<Day, 'date' | 'count'>) => ({ date, count, level: contributionLevel(count) }));
+        if (days.length < 300 || typeof json.total?.lastYear !== 'number') return;
+        render(days, json.total.lastYear, today);
+      } catch { /* Repli : les données du build restent affichées. */ }
+    })();
   }
 </script>
 <style>

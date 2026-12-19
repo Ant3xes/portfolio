@@ -20,3 +20,16 @@ Ouvrir [`/?fonts=1`](https://romain-pereira.pages.dev/?fonts=1) ou [`/en/?fonts=
 Les WOFF2 latins FR/EN sont auto-hébergés dans `public/fonts/preview/` avec leur notice `OFL.txt` d’origine. Le sélecteur ne lance aucun téléchargement avant un choix ou le rétablissement d’un choix mémorisé. Le titre de la section Stack utilise déjà Instrument Serif ([#17](https://github.com/Ant3xes/portfolio/issues/17)) : l’accueil charge donc ce fichier indépendamment du sélecteur, sans charger les neuf autres. En cas d’échec de chargement, les titres gardent la dernière police disponible.
 
 Le motif d’ouverture est inspiré de [harshitr.me](https://www.harshitr.me/) ; le plan filaire est dessiné en CSS pour le portfolio, sans réutiliser ses ressources.
+
+## Police de texte (réglage ajouté en retours 3)
+
+Le panneau `?fonts=1` a maintenant deux réglages : **Police des titres** (ci-dessus) et **Police de texte**, qui remplace Inter pour le texte courant (`--font-sans`). Le choix est mémorisé séparément (`portfolio-text-font`) ; **Par défaut** rétablit Inter. Quatre candidates, toutes SIL OFL 1.1, variables (graisses 100–900), WOFF2 latin auto-hébergés dans `public/fonts/text/` avec leur `OFL.txt` (source : Fontsource, jsDelivr) :
+
+| Police | Source / version Fontsource | Pourquoi l’essayer |
+| --- | --- | --- |
+| DM Sans | [Fontsource](https://fontsource.org/fonts/dm-sans) | Géométrique, ronde et chaleureuse ; proche d’Inter en lisibilité, avec plus de caractère. Va avec Instrument Serif et Bricolage Grotesque. |
+| Source Serif 4 | [Fontsource](https://fontsource.org/fonts/source-serif-4) | Empattements de lecture pour le texte courant : accentue le côté éditorial avec des titres serif ou pixel. |
+| IBM Plex Sans | [Fontsource](https://fontsource.org/fonts/ibm-plex-sans) | Grotesque technique, proche de JetBrains Mono utilisé pour les annotations ; cohérent avec l’univers développeur. |
+| Public Sans | [Fontsource](https://fontsource.org/fonts/public-sans) | Neutre et très lisible, le choix le plus sobre, à l’opposé des titres expressifs. |
+
+**Premier duo à comparer :** DM Sans (si les titres restent sans empattements) ou Source Serif 4 (si les titres sont en Geist Pixel ou Archivo Black). Aucun téléchargement n’a lieu avant un choix ou le rétablissement d’un choix mémorisé.

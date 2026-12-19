@@ -1,7 +1,7 @@
 export interface Day { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 export interface Contributions { total: number; days: Day[]; source: 'graphql' | 'public-api'; fetchedAt: string }
 
-const LOGIN = 'Ant3xes';
+export const LOGIN = 'Ant3xes';
 
 export function contributionLevel(count: number): Day['level'] {
   return count >= 10 ? 4 : count >= 7 ? 3 : count >= 4 ? 2 : count > 0 ? 1 : 0;
