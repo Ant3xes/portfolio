@@ -34,7 +34,7 @@ export const copy = {
       lead: 'Association loi 1901 que j’ai fondée en 2024 et que je préside. Une équipe de 10 personnes filme des sets de bass music en multicaméra.',
       points: [
         'Captation multicaméra de DJ sets (dubstep, drum & bass, riddim, UK garage, bass house), avec lumière, son et logistique sur place.',
-        'Publication hebdomadaire sur YouTube et Instagram.',
+        'Publication sur YouTube et Instagram.',
         'Pour moi : pilotage de bout en bout, équipe, budget, réseau d’artistes et de vidéastes.',
       ],
       statsTitle: 'La chaîne en chiffres',
@@ -158,7 +158,7 @@ export const copy = {
       lead: 'A non-profit (French loi 1901) that I founded in 2024 and chair. A team of 10 films bass-music sets with multiple cameras.',
       points: [
         'Multi-camera filming of DJ sets (dubstep, drum & bass, riddim, UK garage, bass house), with lighting, sound and on-site logistics.',
-        'Weekly publishing on YouTube and Instagram.',
+        'Publishing on YouTube and Instagram.',
         'My part: end-to-end management, team, budget, a network of artists and videographers.',
       ],
       statsTitle: 'The channel in numbers',
