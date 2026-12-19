@@ -6,13 +6,6 @@ import { previews } from '../data/previews';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].passions;
-const travel = [
-  { src: 'italie-plage-ischia', w: 450, h: 600, rot: -8 },
-  { src: 'italie-forio', w: 450, h: 600, rot: -4 },
-  { src: 'van-albanie', w: 450, h: 600, rot: 0 },
-  { src: 'snowboard', w: 450, h: 600, rot: 4 },
-  { src: 'clarisse-et-moi', w: 450, h: 600, rot: 8 },
-];
 // Kart pixel art : # = carrosserie, A = bande, o = pneus, c = casque, w = visière/moyeux/volant, . = vide.
 const kartMap = [
   '..............................',
@@ -134,17 +127,6 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
   <p class="mono mt-5 text-[11px] text-muted">{c.music.credit}</p>
 </div>
 
-<h3 class="mono mt-10 text-xs uppercase tracking-wider text-muted">{c.travel.title}</h3>
-<ul class="fan mt-6 flex justify-center gap-1 px-2 pb-8 sm:gap-3 sm:px-4">
-  {travel.map((t, i) => (
-    <li class="fan-card" style={`--r:${t.rot}deg`}>
-      <figure class="w-[4rem] bg-column p-1 pb-1.5 shadow-md ring-1 ring-ink/10 sm:w-32 sm:p-2 sm:pb-2">
-        <img src={`/media/photos/${t.src}-thumb.webp`} alt={c.travel.alts[i]} width={t.w} height={t.h} loading="lazy" class="aspect-[3/4] w-full object-cover" />
-        <figcaption class="mono mt-1.5 text-center text-[8px] leading-tight text-muted sm:text-[10px]">{c.travel.captions[i]}</figcaption>
-      </figure>
-    </li>
-  ))}
-</ul>
 <style>
   /* Fin contour clair/sombre (selon le thème) pour que les sprites noirs restent lisibles. */
   .pix { image-rendering: pixelated; filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--color-ink) 80%, transparent)); }
@@ -191,10 +173,6 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
   @keyframes marquee { to { transform: translateX(-50%); } }
   .kart { image-rendering: pixelated; }
   @keyframes vinyl-spin { to { transform: rotate(1turn); } }
-  /* Éventail : rotation depuis un pivot sous la carte, espacement régulier, aucun chevauchement. */
-  .fan-card { transform-origin: 50% 130%; transform: rotate(var(--r)); transition: transform .3s ease; }
-  .fan-card:hover, .fan-card:focus-within { transform: rotate(0deg) translateY(-8px) scale(1.06); z-index: 5; }
-  @media (prefers-reduced-motion: reduce) { .fan-card { transition: none; } }
 </style>
 
 <script>
