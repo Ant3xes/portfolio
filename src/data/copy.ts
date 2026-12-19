@@ -31,7 +31,7 @@ export const copy = {
     },
     lowrecord: {
       title: 'Low Record',
-      lead: 'Association loi 1901 que j’ai fondée en 2024 et que je préside. Une équipe de 10 personnes filme des sets de bass music en multicaméra et les publie chaque semaine.',
+      lead: 'Association loi 1901 que j’ai fondée en 2024 et que je préside. Une équipe de 10 personnes filme des sets de bass music en multicaméra.',
       points: [
         'Captation multicaméra de DJ sets (dubstep, drum & bass, riddim, UK garage, bass house), avec lumière, son et logistique sur place.',
         'Publication hebdomadaire sur YouTube et Instagram.',
@@ -56,13 +56,12 @@ export const copy = {
       photos: {
         equipe: 'L’équipe Low Record devant la bannière',
         groupe: 'Le public et l’équipe derrière les platines lors d’un tournage avec Samplifire',
-        pogo: 'Pogo dans le public pendant le tournage Samplifire',
+        micro: 'Romain au micro devant un grand écran, lors d’un tournage Low Record',
         spoink: 'Écran de contrôle pendant le tournage avec Spoink',
       },
     },
     passions: {
       title: 'Passions',
-      lead: 'Ce que je fais quand je ne code pas.',
       games: {
         title: 'Jeux vidéo',
         text: 'Fan de Pokémon, Battlefield, Halo et Final Fantasy. Des consoles portables aux consoles de salon, depuis le début des années 2000.',
@@ -78,18 +77,20 @@ export const copy = {
         text: 'Les films au cinéma, et un Faucon Millennium en Lego sur l’étagère.',
         alt: 'Faucon Millennium en Lego posé sur un meuble',
       },
-      films: {
-        title: 'Films',
-        text: 'Les grands classiques : Tarantino, Scorsese, Kubrick, David Fincher.',
-      },
       gym: {
         title: 'Sport',
         text: 'De la musculation, du karting et du tennis.',
+        alt: 'Petit kart en pixel art',
       },
       music: {
         title: 'Musique',
-        text: 'Les albums que j’écoute en ce moment. Le lecteur Spotify se charge quand vous cliquez.',
+        text: 'Les albums que j’écoute en ce moment. Extrait de 30 s, au survol ou au toucher.',
         play: 'Écouter',
+        hintClick: 'clique pour écouter',
+        hintHover: 'survole pour écouter',
+        hintTouch: 'touche pour écouter',
+        stop: 'Arrêter',
+        credit: 'Extraits fournis par Apple (iTunes).',
         openSpotify: 'Ouvrir dans Spotify',
         albums: ['Fred again.. — Ten Days', 'Tame Impala — Currents', 'A$AP Rocky — Testing', 'Pink Floyd — A Momentary Lapse of Reason'],
       },
@@ -154,7 +155,7 @@ export const copy = {
     },
     lowrecord: {
       title: 'Low Record',
-      lead: 'A non-profit (French loi 1901) that I founded in 2024 and chair. A team of 10 films bass-music sets with multiple cameras and publishes them every week.',
+      lead: 'A non-profit (French loi 1901) that I founded in 2024 and chair. A team of 10 films bass-music sets with multiple cameras.',
       points: [
         'Multi-camera filming of DJ sets (dubstep, drum & bass, riddim, UK garage, bass house), with lighting, sound and on-site logistics.',
         'Weekly publishing on YouTube and Instagram.',
@@ -179,13 +180,12 @@ export const copy = {
       photos: {
         equipe: 'The Low Record team in front of the banner',
         groupe: 'The crowd and the team behind the decks during a shoot with Samplifire',
-        pogo: 'Pogo in the crowd during the Samplifire shoot',
+        micro: 'Romain at the mic in front of a big screen, at a Low Record shoot',
         spoink: 'Monitor screen during the shoot with Spoink',
       },
     },
     passions: {
       title: 'Interests',
-      lead: 'What I do when I’m not coding.',
       games: {
         title: 'Video games',
         text: 'A fan of Pokémon, Battlefield, Halo and Final Fantasy. From handhelds to home consoles, since the early 2000s.',
@@ -201,18 +201,20 @@ export const copy = {
         text: 'The films in the cinema, and a Lego Millennium Falcon on the shelf.',
         alt: 'Lego Millennium Falcon on a piece of furniture',
       },
-      films: {
-        title: 'Films',
-        text: 'The great classics: Tarantino, Scorsese, Kubrick, David Fincher.',
-      },
       gym: {
         title: 'Sport',
         text: 'Weight training, karting and tennis.',
+        alt: 'Small pixel-art go-kart',
       },
       music: {
         title: 'Music',
-        text: 'The albums I am listening to right now. The Spotify player loads when you click.',
+        text: 'The albums I am listening to right now. A 30 s preview on hover or touch.',
         play: 'Listen',
+        hintClick: 'click to listen',
+        hintHover: 'hover to listen',
+        hintTouch: 'tap to listen',
+        stop: 'Stop',
+        credit: 'Previews provided by Apple (iTunes).',
         openSpotify: 'Open in Spotify',
         albums: ['Fred again.. — Ten Days', 'Tame Impala — Currents', 'A$AP Rocky — Testing', 'Pink Floyd — A Momentary Lapse of Reason'],
       },
