@@ -1,0 +1,43 @@
+- Général :
+	- L'animation de changement de photo doit être automatique, et zoom sur la photo DJ, améliore l'animation aussi
+	- Ajoute une option pour des polices de texte en plus des polices de titres dans le choix de font, fais une recherche sur ce qui pourrait être sympa
+	- Le chien animé soit se balader un peu plus partout, et s'arrêter et faire quelques animations quand on clique dessus 
+	- L'animation de chargement se declenche a chaque refresh, et aussi quand on change de langue, et chaque refresh nous emmene en haut de la page du coup pour que ça ai du sens avec l'animation. Ralenti aussi l'animation
+- Barre de menu : 
+	- L'animation du bouton jour nuit faut la faire un peu plus lente, et ajoute une pause au milieu de l'animation, et un petit bonhomme en pixel qui vient tirer pour changer
+
+- Intro : 
+	- Enleve en braf et le contenu de en bref mets le sous le nom avec développeur
+	- Dans le texte d'intro, ne parle pas du langage mais plus de qui je suis en terme d'expereince pro et ce que je propsoe de service et dans quoi j'ai des skill en général, un peu comme https://www.harshitr.me/
+- Offre : 
+	- Essaye de développer cette partie, je la trouve assez pauvre et assez faible, et pourquoi parler de PME pour les projets au forfait techniquement je suis ouvert a tout, même pour les missions en régie
+- Contact : 
+	- Enleve la marge sous les différents contacts
+- Projet : 
+	- Fait en sorte qu'on puisse cliquer sur la carte pour voir les détails des projets
+- Experience : 
+	- Fais en sorte que chaque experience soit fermée par défaut
+- Activité github : 
+	- Fias en sorte que ça soit dynamique en fonction des jours
+- Low record : 
+	- Remplace la photo https://romain-pereira.pages.dev/media/photos/low-record-pogo-samplifire-thumb.webp par /Users/romainpereira/Dev/Projets_persos/Portfolio/Photos/moi_micro_low_record.jpg
+	- "Et les publie chaque semaine" tu peux enlever
+- Passions : 
+	- Enleve la phrase Ce que je fais quand je ne code pas.
+	- Enleve la partie film
+	- En fait j'aimerais plus partir sur un classement par licence, donc pokemon et star wars c'est ce que je préfère en vrai, ensuite les console oui je toruve ça cool
+	- Pour le sport il faudrait au moins une photo de moi qui fait du karting je pense
+	- La partie jeux vidéo y'a peut etre trop de console, ou je sais pas trop mais je pense surtout que cette section prend bcp de place, essaye de me proposer des solutions
+- Muqique : 
+	- Fait en sorte que les musiques défile quand on passe la souris sur les vinyles
+- Voyages : 
+	- Laisse juste la carte mais améliores là, et ajoute un truc interactif ou je peux passer ma souris et on voit les photos en conséquence, essaye de toi même aller chercher les photos en rapport. Vire la partie "quelques souvenris du coup" Et vire la liste sous la carte. Et trouve un fond de carte plus sympa
+	- Déplace la partie "en voyage" de "passion" sous la carte
+- Contour : 
+	- Ajoute des éléments pour que ça fasse plus rempli
+	- Accentu l'animation de flottement de chacun des élements
+	- Enleve le dessin en hait a droite jsp ce qu'il représente
+	- Pareil le dessin pikachu il est moche on enleve
+	- L'avion aucun sens aussi
+	- Si tu veux ajouter des dessins en rapport avec mes passions essaye de trouve rsur internet, mais faut mettre en noir et blanc et que ça ai de la cohérence avec le reste
+	
