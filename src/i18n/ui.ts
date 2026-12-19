@@ -30,7 +30,7 @@ export const ui = {
     photoAlt: 'Portrait de Romain Pereira',
     offers: {
       title: 'Offre',
-      gets: 'Ce que tu obtiens',
+      gets: 'Ce que vous obtenez',
       example: 'Exemple dans le portfolio',
       work: [
         {
@@ -48,7 +48,7 @@ export const ui = {
           title: 'Mission en régie',
           text: 'Renfort d’équipe sur la durée, au taux journalier.',
           gets: [
-            'Un développeur intégré à ton équipe et à tes outils',
+            'Un développeur intégré à votre équipe et à vos outils',
             'Du code versionné et testé, relu comme le reste',
             'Un suivi clair de ce qui avance, semaine après semaine',
             'Une durée adaptable selon l’évolution du besoin',
@@ -64,9 +64,9 @@ export const ui = {
       process: {
         title: 'Comment je travaille',
         steps: [
-          { title: 'Appel', text: 'On fait connaissance et on parle de ton besoin.' },
+          { title: 'Appel', text: 'On fait connaissance et on parle de votre besoin.' },
           { title: 'Devis ou cadrage', text: 'Je chiffre un forfait ou je cadre la mission.' },
-          { title: 'Livraisons régulières', text: 'Tu vois le travail avancer par petites étapes.' },
+          { title: 'Livraisons régulières', text: 'Vous voyez le travail avancer par petites étapes.' },
           { title: 'Mise en ligne et suivi', text: 'Je publie, puis j’assure la maintenance.' },
         ],
       },
