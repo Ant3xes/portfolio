@@ -1,9 +1,23 @@
-// Dessins originaux en trame (motifs définis dans Decor.astro) et polaroïds de Romain.
+// Dessins originaux en trame (motifs définis dans Decor.astro), dessins Openclipart (CC0) passés en noir et blanc, et polaroïds de Romain.
 import logoLR from '../assets/low-record-logo.svg?raw';
+import kart from '../assets/decor/kart.svg?raw';
+import joystick from '../assets/decor/joystick.svg?raw';
+import arcade from '../assets/decor/arcade.svg?raw';
+import lightsaber from '../assets/decor/lightsaber.svg?raw';
+import microphone from '../assets/decor/microphone.svg?raw';
+import suitcase from '../assets/decor/suitcase.svg?raw';
 const S = 'stroke="#16161a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
 const svg = (inner: string) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${inner}</svg>`;
 
+// Dessins Openclipart (CC0), convertis en niveaux de gris : la boîte reprend le rapport largeur / hauteur du dessin.
+const CLIP = { kart, joystick, arcade, lightsaber, microphone, suitcase };
+const RATIO = Object.fromEntries(Object.entries(CLIP).map(([key, raw]) => {
+  const [w, h] = raw.match(/viewBox="([^"]+)"/)![1].split(/[\s,]+/).slice(2).map(Number);
+  return [key, w / h];
+})) as Record<keyof typeof CLIP, number>;
+
 export const ART = {
+  ...CLIP,
   handheld: svg(`<g ${S}>
     <rect x="28" y="8" width="64" height="104" rx="7" fill="url(#d-hl)"/>
     <rect x="35" y="15" width="50" height="42" rx="4" fill="#16161a"/>
@@ -18,24 +32,6 @@ export const ART = {
     <circle cx="86" cy="52" r="5" fill="#16161a"/><circle cx="96" cy="61" r="5" fill="#16161a"/>
     <circle cx="76" cy="61" r="5" fill="#65656b"/>
     <rect x="52" y="52" width="6" height="3" fill="#16161a"/><rect x="62" y="52" width="6" height="3" fill="#16161a"/></g>`),
-  creatureA: svg(`<g ${S}>
-    <path d="M86 84Q108 84 104 56Q112 66 108 82Q104 98 84 98Z" fill="url(#d-ht)"/>
-    <path d="M100 58l5 -14l5 14z" fill="#96969c"/>
-    <ellipse cx="58" cy="82" rx="28" ry="26" fill="#fff"/>
-    <ellipse cx="58" cy="88" rx="15" ry="16" fill="url(#d-ht)"/>
-    <path d="M36 28l-4 -20l20 12zM80 28l4 -20l-20 12z" fill="#16161a"/>
-    <circle cx="58" cy="42" r="23" fill="#fff"/>
-    <circle cx="49" cy="40" r="3.6" fill="#16161a"/><circle cx="67" cy="40" r="3.6" fill="#16161a"/>
-    <path d="M53 51q5 4 10 0" fill="none"/>
-    <circle cx="42" cy="48" r="4" fill="url(#d-hd)" stroke="none"/><circle cx="74" cy="48" r="4" fill="url(#d-hd)" stroke="none"/>
-    <path d="M40 106l-2 6h14l-2 -6M66 106l-2 6h14l-2 -6" fill="#fff"/></g>`),
-  creatureB: svg(`<g ${S}>
-    <path d="M60 8C60 8 26 50 26 80C26 102 41 114 60 114C79 114 94 102 94 80C94 50 60 8 60 8Z" fill="url(#d-ht)"/>
-    <path d="M32 78Q14 72 12 92Q24 96 34 90zM88 78Q106 72 108 92Q96 96 86 90z" fill="#fff"/>
-    <circle cx="48" cy="72" r="9" fill="#fff"/><circle cx="72" cy="72" r="9" fill="#fff"/>
-    <circle cx="50" cy="73" r="4" fill="#16161a"/><circle cx="70" cy="73" r="4" fill="#16161a"/>
-    <path d="M52 90q8 7 16 0" fill="none"/>
-    <path d="M60 26v14M52 34l8 -6l8 6" fill="none" stroke="#fff" stroke-width="3"/></g>`),
   turntable: svg(`<g ${S}>
     <rect x="8" y="14" width="104" height="92" rx="7" fill="url(#d-hl)"/>
     <circle cx="52" cy="62" r="36" fill="#16161a"/>
@@ -70,12 +66,6 @@ export const ART = {
     <rect x="28" y="54" width="64" height="12" rx="3" fill="url(#d-hl)"/>
     <rect x="16" y="28" width="16" height="64" rx="4" fill="#16161a"/><rect x="6" y="38" width="10" height="44" rx="3" fill="url(#d-ht)"/>
     <rect x="88" y="28" width="16" height="64" rx="4" fill="#16161a"/><rect x="104" y="38" width="10" height="44" rx="3" fill="url(#d-ht)"/></g>`),
-  fighter: svg(`<g ${S}>
-    <path d="M60 6L76 54L112 94L86 90L74 108H46L34 90L8 94L44 54Z" fill="url(#d-ht)"/>
-    <path d="M60 6V74" fill="none" stroke-width="1.6"/>
-    <ellipse cx="60" cy="48" rx="8" ry="14" fill="#16161a"/><ellipse cx="57" cy="42" rx="2.4" ry="5" fill="#fff" stroke="none"/>
-    <rect x="44" y="108" width="8" height="8" fill="#96969c"/><rect x="68" y="108" width="8" height="8" fill="#96969c"/>
-    <path d="M22 92l12 -14M98 92l-12 -14" fill="none" stroke-width="1.6"/></g>`),
   cruiser: svg(`<g ${S}>
     <path d="M4 60L92 34L112 52V68L92 86Z" fill="url(#d-ht)"/>
     <path d="M4 60L112 60M30 52L92 40M30 68L92 80" fill="none" stroke-width="1.5"/>
@@ -152,11 +142,12 @@ export type Tape = 'yellow' | 'beige' | 'lavender';
 // Point d'accroche du scotch sur le bord réel de l'objet, en % de sa boîte (x, y), et pente locale du bord (deg).
 // Relevé sur les tracés (viewBox 120).
 const ANCHOR_ART: Record<ArtKey, [number, number, number]> = {
-  handheld: [50, 7, 0], creatureA: [48, 17, 0], turntable: [50, 12, 0], camera: [46, 25, 0], fighter: [50, 22, 0],
-  dumbbell: [50, 45, 0], videocam: [58, 32, 0], creatureB: [50, 18, 0], map: [50, 13, 0], headphones: [50, 25, 0],
+  handheld: [50, 7, 0], turntable: [50, 12, 0], camera: [46, 25, 0],
+  dumbbell: [50, 45, 0], videocam: [58, 32, 0], map: [50, 13, 0], headphones: [50, 25, 0],
   gamepad: [50, 28, 0], cruiser: [40, 39, -16], vinyl: [50, 10, 0], cassette: [50, 22, 0], pokeball: [50, 13, 0],
   vader: [50, 9, 0], deathstar: [50, 13, 0], mixer: [50, 17, 0], clapper: [48, 24, -8.5], speaker: [50, 7, 0],
   laptop: [50, 13, 0], logoLR: [50, 22, 0],
+  kart: [50, 6, 0], joystick: [50, 4, 0], arcade: [50, 4, 0], lightsaber: [50, 10, 0], microphone: [50, 4, 0], suitcase: [50, 8, 0],
 };
 // Polaroïds : [URL de la miniature, largeur intrinsèque, hauteur intrinsèque].
 const PHOTOS = {
@@ -174,19 +165,23 @@ const PHOTOS = {
 type Spec = readonly [key: ArtKey | keyof typeof PHOTOS, size: number];
 const LEFT: Spec[] = [
   ['handheld', 112], ['dour', 132], ['turntable', 140], ['deathstar', 118],
-  ['faucon', 132], ['logoLR', 130], ['mixer', 132], ['creatureA', 120],
-  ['rampageFestival', 110], ['vader', 116], ['videocam', 130], ['tournage', 96],
+  ['lightsaber', 150], ['faucon', 132], ['logoLR', 130], ['suitcase', 96], ['mixer', 132],
+  ['rampageFestival', 110], ['vader', 116], ['microphone', 62], ['videocam', 130], ['tournage', 96],
   ['speaker', 112], ['map', 140], ['gamepad', 130], ['pokeball', 112],
 ];
 const RIGHT: Spec[] = [
-  ['creatureB', 112], ['rampageScene', 108], ['camera', 130], ['vinyl', 124],
-  ['headphones', 116], ['dj', 132], ['cruiser', 136], ['clapper', 128],
-  ['vicky', 108], ['cassette', 126], ['fighter', 120], ['dumbbell', 130],
+  ['rampageScene', 108], ['kart', 150], ['camera', 130], ['vinyl', 124],
+  ['headphones', 116], ['dj', 132], ['arcade', 104], ['cruiser', 136], ['clapper', 128],
+  ['joystick', 104], ['vicky', 108], ['cassette', 126], ['dumbbell', 130],
   ['pogo', 132], ['laptop', 126], ['rampageIndoor', 134],
 ];
 // Variations déterministes (pas de hasard : même rendu à chaque build).
 const P = [0.1, 0.62, 0.3, 0.85, 0.45, 0.02, 0.72, 0.22, 0.92, 0.52];
 const ROT = [-6, 5, -4, 7, -7, 4, -5, 6, -3, 3];
+// Amplitude du flottement (px, px, deg) : variée d'un objet à l'autre.
+const FX = [9, -11, 7, -8, 12, -6];
+const FY = [-16, -20, -14, -22, -18];
+const FR = [3, -4, 2.5, -3, 4];
 const TA = [-3, 2, -1, 3, -2, 1, 2, -3];
 const TAPES: Tape[] = ['yellow', 'lavender', 'beige'];
 
@@ -203,8 +198,8 @@ export function decorSide(side: 'l' | 'r') {
       : { photo: undefined, art: ART[key], anchor: ANCHOR_ART[key] };
     return {
       ...visual,
-      top: index * 94 / (list.length - 1), p: P[i % P.length], size,
-      rot: ROT[(i * 3) % ROT.length], tape: TAPES[i % 3], dur: 12 + i % 5, delay: -(i * 3 % 11),
+      top: index * 94 / (list.length - 1), p: P[i % P.length], size, ratio: isPhoto(key) ? PHOTOS[key][1] / PHOTOS[key][2] : (RATIO as Record<string, number>)[key] ?? 1,
+      rot: ROT[(i * 3) % ROT.length], tape: TAPES[i % 3], dur: 7 + i % 5, delay: -(i * 3 % 11), fx: FX[i % FX.length], fy: FY[i % FY.length], fr: FR[i % FR.length],
       ta: angle + TA[i % TA.length], tx, ty, tw: Math.max(34, Math.min(56, Math.round(size * 0.38))),
     };
   });

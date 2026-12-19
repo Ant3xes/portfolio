@@ -1,0 +1,170 @@
+<svg
+   
+   
+    xmlns="http://www.w3.org/2000/svg"
+   
+   
+   
+    xmlns:svg="http://www.w3.org/2000/svg"
+    xmlns:ns1="http://sozi.baierouge.fr"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    id="suitcase-svg2"
+    style="fill-rule:evenodd"
+   
+    xml:space="preserve"
+   
+    version="1.0"
+   
+   
+    viewBox="0 0 215.9 279.4"
+  ><defs
+      id="suitcase-defs4"
+    ><style
+        id="suitcase-style6"
+        type="text/css"
+      >
+    .str2 {stroke:#020202;stroke-width:0.0762}
+    .str0 {stroke:#d2d2d2;stroke-width:0.0762}
+    .str1 {stroke:#f5f5f5;stroke-width:0.0762}
+    .fil3 {fill:none}
+    .fil0 {fill:#555555}
+    .fil1 {fill:#838383}
+    .fil4 {fill:#d2d2d2}
+    .fil2 {fill:#f5f5f5}
+  </style
+    ></defs
+  ><g
+      id="suitcase-Capa_x0020_1"
+      transform="matrix(4.1749 0 0 4.1749 -385.91 -399.41)"
+    ><rect
+        id="suitcase-rect10"
+        style="stroke:#d2d2d2;stroke-width:.0762;fill:#555555"
+        class="fil0 str0"
+        transform="matrix(-1.6167 -.61070 3.2103 -.43787 118.75 138.84)"
+        height="25.508"
+        width="51.017"
+        y="0"
+        x="0"
+    /><rect
+        id="suitcase-rect12"
+        style="stroke:#f5f5f5;stroke-width:.0762;fill:#838383"
+        class="fil1 str1"
+        transform="matrix(3.3109 1.2567 0 1.53 36.229 107.68)"
+        height="7.6232"
+        width="24.922"
+        y="0"
+        x="0"
+    /><rect
+        id="suitcase-rect14"
+        style="stroke:#f5f5f5;stroke-width:.0762;fill:#838383"
+        class="fil1 str1"
+        transform="matrix(3.3109 1.2567 0 1.53 36.229 119.44)"
+        height="7.6232"
+        width="24.922"
+        y="0"
+        x="0"
+    /><rect
+        id="suitcase-rect16"
+        style="stroke:#d2d2d2;stroke-width:.0762;fill:#555555"
+        class="fil0 str0"
+        transform="matrix(2.2524 -.30651 0 2.8608 118.74 138.92)"
+        height="4.1048"
+        width="36.357"
+        y="0"
+        x="0"
+    /><rect
+        id="suitcase-rect18"
+        style="stroke:#f5f5f5;stroke-width:.0762;fill:#555555"
+        class="fil0 str1"
+        transform="matrix(2.2524 -.30651 0 2.8608 118.74 150.69)"
+        height="4.1048"
+        width="36.357"
+        y="0"
+        x="0"
+    /><rect
+        id="suitcase-rect20"
+        style="stroke:#020202;stroke-width:.0762;fill:#f5f5f5"
+        class="fil2 str2"
+        transform="matrix(1.4374 .56751 0 1.8304 43.859 113.44)"
+        height="9.529"
+        width="6.597"
+        y="0"
+        x="0"
+    /><polyline
+        id="suitcase-polyline22"
+        style="stroke:#020202;stroke-width:.0762;fill:none"
+        points="43.859 125.74 46.102 126.63 46.102 116.11 51.003 118.04 51.003 128.56 53.342 129.48"
+        class="fil3 str2"
+    /><rect
+        id="suitcase-rect24"
+        style="stroke:#020202;stroke-width:.0762;fill:#f5f5f5"
+        class="fil2 str2"
+        transform="matrix(1.4374 .56751 0 1.8304 101.84 135.45)"
+        height="9.529"
+        width="6.597"
+        y="0"
+        x="0"
+    /><polyline
+        id="suitcase-polyline26"
+        style="stroke:#020202;stroke-width:.0762;fill:none"
+        points="101.84 147.75 104.08 148.63 104.08 138.12 108.98 140.05 108.98 150.57 111.32 151.49"
+        class="fil3 str2"
+    /><polygon
+        id="suitcase-polygon28"
+        style="stroke:#020202;stroke-width:.0762;fill:#d2d2d2"
+        points="59.172 123.47 63.197 125.04 63.197 132.28 86.006 141.18 86.006 133.94 90.568 135.72 90.568 148.73 59.172 136.48"
+        class="fil4 str2"
+    /></g
+  ><metadata
+    ><rdf:RDF
+      ><cc:Work
+        ><dc:format
+          >image/svg+xml</dc:format
+        ><dc:type
+            rdf:resource="http://purl.org/dc/dcmitype/StillImage"
+        /><cc:license
+            rdf:resource="http://creativecommons.org/licenses/publicdomain/"
+        /><dc:publisher
+          ><cc:Agent
+              rdf:about="http://openclipart.org/"
+            ><dc:title
+              >Openclipart</dc:title
+            ></cc:Agent
+          ></dc:publisher
+        ><dc:title
+          >maletin</dc:title
+        ><dc:date
+          >2006-11-24T04:35:38</dc:date
+        ><dc:description
+        /><dc:source
+          >https://openclipart.org/detail/1604/maletin-by-rilke</dc:source
+        ><dc:creator
+          ><cc:Agent
+            ><dc:title
+              >rilke</dc:title
+            ></cc:Agent
+          ></dc:creator
+        ><dc:subject
+          ><rdf:Bag
+            ><rdf:li
+              >case</rdf:li
+            ><rdf:li
+              >office</rdf:li
+            ><rdf:li
+              >suitcase</rdf:li
+            ></rdf:Bag
+          ></dc:subject
+        ></cc:Work
+      ><cc:License
+          rdf:about="http://creativecommons.org/licenses/publicdomain/"
+        ><cc:permits
+            rdf:resource="http://creativecommons.org/ns#Reproduction"
+        /><cc:permits
+            rdf:resource="http://creativecommons.org/ns#Distribution"
+        /><cc:permits
+            rdf:resource="http://creativecommons.org/ns#DerivativeWorks"
+        /></cc:License
+      ></rdf:RDF
+    ></metadata
+  ></svg
+>
