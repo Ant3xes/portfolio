@@ -17,25 +17,59 @@ export const ui = {
     dock: { label: 'Navigation principale', home: 'Accueil', cv: 'CV', light: 'Passer au thème clair', dark: 'Passer au thème sombre' },
     role: { prefix: 'Développeur', separator: ' ', suffixes: ['web freelance', 'React & Next.js', 'full-stack'], label: 'Développeur web freelance full-stack (React & Next.js)' },
     intro: [
-      'Je développe des logiciels depuis 2017.',
-      'Aujourd’hui, je conçois et développe des sites et des applications web avec React et Next.js.',
-      'En freelance, j’accompagne des PME, des agences et des équipes produit.',
+      'Développeur depuis 2017, aujourd’hui à mon compte.',
+      'J’ai travaillé dans la finance, les services et l’édition de logiciels : automatisation, intégration d’API, interfaces web et services cloud.',
+      'Je propose des sites et des applications web sur mesure, du cadrage à la mise en ligne, ou du renfort dans une équipe existante. Je m’occupe aussi du suivi après la livraison.',
     ],
     available: 'Disponible pour des missions freelance',
     info: {
-      title: 'En bref',
       place: 'Châtillon / Paris, France',
       clock: 'Heure à Paris :',
       age: (years: number) => `${years} ${years === 1 ? 'an' : 'ans'}`,
     },
     photoAlt: 'Portrait de Romain Pereira',
-    photoSwap: 'Changer de portrait (avec son)',
     offers: {
       title: 'Offre',
+      gets: 'Ce que tu obtiens',
+      example: 'Exemple dans le portfolio',
       work: [
-        { title: 'Projet au forfait', who: 'PME', text: 'Périmètre et prix fixés au devis, avant de commencer.' },
-        { title: 'Mission en régie', who: 'ESN, agences, équipes produit', text: 'Renfort d’équipe sur la durée, au taux journalier.' },
+        {
+          title: 'Projet au forfait',
+          text: 'Périmètre et prix fixés au devis, avant de commencer.',
+          gets: [
+            'Un périmètre écrit et validé avant le premier jour',
+            'Un site ou une application livré de bout en bout',
+            'Des points d’étape pour voir l’avancement et ajuster',
+            'Une documentation de passation',
+          ],
+          project: 'la-cotriade',
+        },
+        {
+          title: 'Mission en régie',
+          text: 'Renfort d’équipe sur la durée, au taux journalier.',
+          gets: [
+            'Un développeur intégré à ton équipe et à tes outils',
+            'Du code versionné et testé, relu comme le reste',
+            'Un suivi clair de ce qui avance, semaine après semaine',
+            'Une durée adaptable selon l’évolution du besoin',
+          ],
+          project: 'pdf-to-csv',
+        },
       ],
+      terms: {
+        title: 'Modalités',
+        items: ['À distance ou sur site en Île-de-France', 'Disponibilité : à discuter ensemble', 'Démarrage : après un premier échange'],
+        button: 'Me contacter',
+      },
+      process: {
+        title: 'Comment je travaille',
+        steps: [
+          { title: 'Appel', text: 'On fait connaissance et on parle de ton besoin.' },
+          { title: 'Devis ou cadrage', text: 'Je chiffre un forfait ou je cadre la mission.' },
+          { title: 'Livraisons régulières', text: 'Tu vois le travail avancer par petites étapes.' },
+          { title: 'Mise en ligne et suivi', text: 'Je publie, puis j’assure la maintenance.' },
+        ],
+      },
     },
     contact: {
       title: 'Contact',
@@ -66,25 +100,59 @@ export const ui = {
     dock: { label: 'Primary navigation', home: 'Home', cv: 'CV', light: 'Switch to light theme', dark: 'Switch to dark theme' },
     role: { prefix: 'Developer', separator: ' — ', suffixes: ['freelance web', 'React & Next.js', 'full-stack'], label: 'Freelance full-stack web developer (React & Next.js)' },
     intro: [
-      'I’ve been building software since 2017.',
-      'Today I design and develop websites and web apps with React and Next.js.',
-      'As a freelancer, I work with small businesses, agencies and product teams.',
+      'Developer since 2017, now working for myself.',
+      'I’ve worked in finance, services and software publishing: automation, API integration, web interfaces and cloud services.',
+      'I offer custom websites and web apps, from scoping to going live, or extra hands inside an existing team. I also look after things once delivered.',
     ],
     available: 'Available for freelance missions',
     info: {
-      title: 'Overview',
       place: 'Châtillon / Paris, France',
       clock: 'Paris time:',
       age: (years: number) => `${years} ${years === 1 ? 'year' : 'years'} old`,
     },
     photoAlt: 'Portrait of Romain Pereira',
-    photoSwap: 'Switch portrait (with sound)',
     offers: {
       title: 'Services',
+      gets: 'What you get',
+      example: 'Example from the portfolio',
       work: [
-        { title: 'Fixed-price project', who: 'Small businesses', text: 'Scope and price agreed in a quote before we start.' },
-        { title: 'Time & materials engagement', who: 'Consultancies, agencies, product teams', text: 'Team reinforcement over time, billed at a day rate.' },
+        {
+          title: 'Fixed-price project',
+          text: 'Scope and price agreed in a quote before we start.',
+          gets: [
+            'A written scope, agreed before day one',
+            'A website or app delivered end to end',
+            'Regular check-ins to see progress and adjust',
+            'Handover documentation',
+          ],
+          project: 'la-cotriade',
+        },
+        {
+          title: 'Time & materials engagement',
+          text: 'Team reinforcement over time, billed at a day rate.',
+          gets: [
+            'A developer working inside your team and tools',
+            'Version-controlled, tested code, reviewed like the rest',
+            'A clear view of what moves forward, week after week',
+            'A duration that adapts as your needs change',
+          ],
+          project: 'pdf-to-csv',
+        },
       ],
+      terms: {
+        title: 'Terms',
+        items: ['Remote or on site in Île-de-France', 'Availability: to be discussed together', 'Start: after a first conversation'],
+        button: 'Get in touch',
+      },
+      process: {
+        title: 'How I work',
+        steps: [
+          { title: 'Call', text: 'We get to know each other and talk about your need.' },
+          { title: 'Quote or scoping', text: 'I price a fixed project or scope the engagement.' },
+          { title: 'Regular deliveries', text: 'You see the work move forward in small steps.' },
+          { title: 'Go-live and follow-up', text: 'I ship it, then handle maintenance.' },
+        ],
+      },
     },
     contact: {
       title: 'Contact',
