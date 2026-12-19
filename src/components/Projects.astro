@@ -14,7 +14,7 @@ const c = copy[lang].projects;
     const code = p.links[0];
     return (
       <li class="flex">
-        <article class="flex w-full flex-col rounded-2xl border border-line bg-column p-3 transition hover:border-ink/40 sm:p-4">
+        <article class="relative flex w-full flex-col rounded-2xl border border-line bg-column p-3 transition hover:border-ink/40 sm:p-4">
           <BrowserFrame label={p.frameUrl[lang]}>
             <ProjectVideo slug={p.slug[lang]} alt={p.video.alt[lang]} lang={lang} />
           </BrowserFrame>
@@ -29,11 +29,18 @@ const c = copy[lang].projects;
             {p.stack.slice(0, 6).map((s) => <TechChip name={s} />)}
           </ul>
           <div class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5 text-sm font-medium">
-            <a href={projectPath(p, lang)} class="hover:text-accent">{c.open}</a>
-            {code && <a href={code.href} target="_blank" rel="noopener" class="mono text-xs text-muted hover:text-ink">{code.label[lang]}</a>}
+            <a href={projectPath(p, lang)} class="project-link hover:text-accent focus-visible:text-accent">{c.open}</a>
+            {code && <a href={code.href} target="_blank" rel="noopener" class="relative z-10 mono text-xs text-muted hover:text-ink">{code.label[lang]}</a>}
           </div>
         </article>
       </li>
     );
   })}
 </ul>
+<style>
+  /* Carte entière cliquable : le lien « Voir la fiche » s'étend sur toute la carte ; le lien code reste au-dessus. */
+  .project-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
+  :global(.project-video-toggle) { z-index: 10; }
+  .project-link:focus-visible { outline: none; }
+  .project-link:focus-visible::after { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+</style>
