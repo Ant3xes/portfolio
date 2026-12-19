@@ -4,7 +4,6 @@ import photo from '../assets/photo-romain.jpeg';
 import { ageAtBuild } from '../data/age';
 import { ui, type Lang } from '../i18n/ui';
 import ParisClock from './ParisClock';
-import ProfileIcon from './ProfileIcon.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
@@ -12,66 +11,38 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
 ---
 <section class="px-5 py-8 sm:px-8 sm:pt-10" aria-labelledby="intro-title">
   <div class="flex items-center gap-4 sm:gap-6">
-    <button type="button" class="portrait size-20 shrink-0 rounded-2xl border border-line bg-column sm:size-28"
-      aria-label={`${t.photoAlt} — ${t.photoSwap}`} title={t.photoSwap} aria-pressed="false" disabled>
-      <Image src={photo} alt={t.photoAlt} width={192} height={192} densities={[1, 2]} format="webp" loading="eager" />
+    <div class="portrait size-20 shrink-0 rounded-2xl border border-line bg-column sm:size-28">
+      <Image src={photo} alt={t.photoAlt} width={192} height={192} densities={[1, 2]} format="webp" loading="eager" class="portrait-main" />
       <img class="portrait-alt" src="/media/photos/necklow-portrait-thumb.webp" alt="" width="192" height="192" />
-      <span class="portrait-hint"><ProfileIcon name="swap" class="size-3.5" /></span>
-    </button>
+    </div>
     <div class="min-w-0">
       <h1 id="intro-title" class="font-serif text-3xl leading-tight tracking-tight sm:text-5xl">Romain Pereira</h1>
       <p class="sr-only">{t.role.label}</p>
       <p class="text-sm font-medium text-accent sm:text-base" aria-hidden="true">
         {t.role.prefix}{t.role.separator}<span data-role-suffixes={JSON.stringify(t.role.suffixes)}>{t.role.suffixes[0]}</span>
       </p>
+      <p class="mt-1 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs text-muted sm:gap-x-2 sm:text-sm" data-overview>
+        <span>{t.info.place}</span>
+        <span class="whitespace-nowrap"><span aria-hidden="true">· </span>{t.info.clock} <ParisClock client:only="react"><span slot="fallback">–:–</span></ParisClock></span>
+        {age !== undefined && <span class="whitespace-nowrap" data-age><span aria-hidden="true">· </span>{t.info.age(age)}</span>}
+      </p>
     </div>
   </div>
 
   <div class="mt-6 border-t border-line pt-5">
     <p class="text-lg font-medium">{t.intro[0]}</p>
-    <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted sm:text-base">
-      {t.intro.slice(1).map(sentence => <li>{sentence}</li>)}
-    </ul>
+    <div class="mt-2 space-y-2 text-sm leading-relaxed text-muted sm:text-base">
+      {t.intro.slice(1).map(sentence => <p>{sentence}</p>)}
+    </div>
     <a href="#contact" class="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink hover:underline underline-offset-4">
       <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>{t.available}
     </a>
   </div>
 
-  <h2 class="mt-7 border-y border-line py-2 font-serif text-xl">{t.info.title}</h2>
-  <p class="mt-3 flex flex-wrap items-baseline gap-x-1 gap-y-1 text-xs text-muted sm:gap-x-2 sm:text-sm" data-overview>
-    <span>{t.info.place}</span>
-    <span class="whitespace-nowrap"><span aria-hidden="true">· </span>{t.info.clock} <ParisClock client:only="react"><span slot="fallback">–:–</span></ParisClock></span>
-    {age !== undefined && <span class="whitespace-nowrap" data-age><span aria-hidden="true">· </span>{t.info.age(age)}</span>}
-  </p>
 </section>
 
 <script>
-  const portrait = document.querySelector<HTMLButtonElement>('.portrait');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (portrait) {
-    portrait.disabled = false;
-    const sounds = ['click', 'static'].map(name => {
-      const audio = new Audio();
-      audio.preload = 'none';
-      audio.src = `/media/audio/portrait-${name}.mp3`;
-      return audio;
-    });
-    portrait.addEventListener('click', () => {
-      portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true'));
-      if (!reducedMotion.matches) {
-        portrait.classList.remove('glitch');
-        void portrait.offsetWidth; // Rejoue l’effet même si le clic suivant arrive avant sa fin.
-        portrait.classList.add('glitch');
-      }
-      for (const audio of sounds) {
-        audio.currentTime = 0;
-        void audio.play().catch(() => { /* Le portrait fonctionne aussi si l’audio est bloqué. */ });
-      }
-    });
-    portrait.addEventListener('animationend', event => {
-      if (event.animationName.startsWith('portrait-shake')) portrait.classList.remove('glitch');
-    });
-  }
   const suffix = document.querySelector<HTMLElement>('[data-role-suffixes]');
   if (suffix?.dataset.roleSuffixes) {
     const words: string[] = JSON.parse(suffix.dataset.roleSuffixes);
@@ -107,45 +78,21 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
 
 <style>
   .portrait { position: relative; overflow: hidden; }
-  .portrait:not(:disabled) { cursor: pointer; }
   .portrait :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-  .portrait .portrait-alt { object-position: center; opacity: 0; }
-  .portrait[aria-pressed='true'] .portrait-alt { opacity: 1; }
-  .portrait-hint {
-    position: absolute;
-    inset: auto .25rem .25rem auto;
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: .4rem;
-    color: var(--color-ink);
-    background: var(--color-paper);
-    border: 1px solid var(--color-line);
-  }
-  .portrait:disabled .portrait-hint { display: none; }
+  .portrait .portrait-alt { object-position: 50% 30%; opacity: 0; transform: scale(1.45); }
+  /* Alternance automatique photo ↔ photo DJ : fondu croisé avec léger flou et zoom. */
   @media (prefers-reduced-motion: no-preference) {
-    .portrait.glitch { animation: portrait-shake 650ms steps(1, end); }
-    .portrait.glitch::before, .portrait.glitch::after { content: ''; position: absolute; z-index: 1; pointer-events: none; }
-    .portrait.glitch::before {
-      inset: 0;
-      background: repeating-linear-gradient(0deg, #0b132b80 0 2px, #b5ceff50 2px 3px, transparent 3px 6px);
-      animation: portrait-lines 650ms ease-out both;
-    }
-    .portrait.glitch::after {
-      inset: 0 0 auto;
-      height: 28%;
-      background: linear-gradient(transparent, #a4d6ffb0 75%, #e8f4ffe0 95%, transparent);
-      animation: portrait-sweep 650ms cubic-bezier(.22, 1, .36, 1) both;
-    }
+    .portrait :global(.portrait-main) { animation: portrait-main 14s ease-in-out infinite; }
+    .portrait .portrait-alt { animation: portrait-alt 14s ease-in-out infinite; }
   }
-
-  @keyframes portrait-shake {
-    0%, 62%, 100% { transform: none; }
-    9%, 34% { transform: translateX(2px); }
-    20%, 47% { transform: translateX(-3px); }
-    55% { transform: translateX(1px); }
+  @keyframes portrait-main {
+    0%, 42% { opacity: 1; filter: none; transform: scale(1); }
+    50%, 92% { opacity: 0; filter: blur(6px); transform: scale(1.08); }
+    100% { opacity: 1; filter: none; transform: scale(1); }
   }
-  @keyframes portrait-lines { 0%, 100% { opacity: 0; } 15%, 50% { opacity: .8; } }
-  @keyframes portrait-sweep { from { transform: translateY(-100%); } to { transform: translateY(365%); } }
+  @keyframes portrait-alt {
+    0%, 42% { opacity: 0; filter: blur(6px); transform: scale(1.6); }
+    50%, 92% { opacity: 1; filter: none; transform: scale(1.45); }
+    100% { opacity: 0; filter: blur(6px); transform: scale(1.6); }
+  }
 </style>
