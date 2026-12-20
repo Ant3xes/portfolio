@@ -28,6 +28,7 @@ export const ui = {
       age: (years: number) => `${years} ${years === 1 ? 'an' : 'ans'}`,
     },
     photoAlt: 'Portrait de Romain Pereira',
+    photoSwap: 'Changer de photo',
     offers: {
       title: 'Offre',
       gets: 'Ce que vous obtenez',
@@ -99,6 +100,7 @@ export const ui = {
       age: (years: number) => `${years} ${years === 1 ? 'year' : 'years'} old`,
     },
     photoAlt: 'Portrait of Romain Pereira',
+    photoSwap: 'Switch photo',
     offers: {
       title: 'Services',
       gets: 'What you get',
