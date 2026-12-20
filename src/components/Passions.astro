@@ -2,6 +2,8 @@
 import { consoles } from '../data/consoles';
 import { copy, URLS } from '../data/copy';
 import spotify from '../assets/icon-spotify.svg?raw';
+import instagram from '../assets/icon-instagram.svg?raw';
+import soundcloud from '../assets/icon-soundcloud.svg?raw';
 import { previews } from '../data/previews';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
@@ -30,14 +32,26 @@ const kartMap = [
 ];
 const kartFill: Record<string, string> = { '#': 'var(--color-ink)', o: 'var(--color-ink)', A: 'var(--color-accent)', c: 'var(--color-accent)', w: 'var(--color-paper)' };
 const kartRects = kartMap.flatMap((row, y) => [...row].map((ch, x) => (kartFill[ch] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${kartFill[ch]}"/>` : ''))).join('');
-const cartridges = ['yellow', 'firered', 'emerald', 'platinum', 'black'];
+const cartridges = [
+  ['yellow', 'Jaune', 'Yellow'],
+  ['emerald', 'Émeraude', 'Emerald'],
+  ['leafgreen', 'Vert Feuille', 'LeafGreen'],
+  ['diamond', 'Diamant', 'Diamond'],
+  ['platinum', 'Platine', 'Platinum'],
+  ['black', 'Noire', 'Black'],
+  ['omega-ruby', 'Rubis Oméga', 'Omega Ruby'],
+  ['lets-go-pikachu', "Let's Go Pikachu", "Let's Go Pikachu"],
+  ['sword', 'Épée', 'Sword'],
+  ['violet', 'Violet', 'Violet'],
+  ['explorers-of-sky', 'Pokémon Donjon Mystère : Explorateurs du Ciel', 'Pokémon Mystery Dungeon: Explorers of Sky'],
+] as const;
 const albums = [
   { id: '3DQueEd1Ft9PHWgovDzPKh', cover: 'ten-days' },
   { id: '79dL7FLiJFOO0EoehUHQBv', cover: 'currents' },
   { id: '3MATDdrpHmQCmuOcozZjDa', cover: 'testing' },
   { id: '1tWgv9v78StWukBRBVNyxA', cover: 'a-momentary-lapse-of-reason' },
 ];
-const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" ');
+const icon = (svg: string) => svg.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" ');
 ---
 <h3 class="mt-4 font-serif text-xl">{c.games.title}</h3>
 <p class="mt-2 text-sm leading-relaxed text-muted">{c.games.text}</p>
@@ -46,15 +60,14 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
   <div class="rounded-2xl border border-line bg-column p-5">
     <h4 class="font-serif text-xl">{c.games.pokemon}</h4>
     <p class="mt-2 text-sm text-muted">{c.games.pokemonText}</p>
-    <ul class="mt-3 grid grid-cols-5 gap-2 border-t border-dashed border-line pt-4">
-      {cartridges.map((n, i) => (
-        <li class="text-center">
-          <img src={`/media/passions/cartridge-${n}.png`} alt="" width="64" height="64" loading="lazy" class="pix mx-auto h-auto w-full max-w-16" />
-          <p class="mono mt-1.5 text-[10px] leading-tight">{c.games.pokemonGames[i]}</p>
+    <ul class="mt-3 grid grid-cols-3 gap-x-2 gap-y-4 border-t border-dashed border-line pt-4">
+      {cartridges.map(([file, fr, en]) => (
+        <li class="min-w-0 text-center">
+          <img src={`/media/passions/cartridge-${file}.png`} alt="" width="64" height="64" loading="lazy" class="pix mx-auto h-auto w-full max-w-16" />
+          <p class="mono mt-1.5 text-[11px] leading-tight">{lang === 'fr' ? fr : en}</p>
         </li>
       ))}
     </ul>
-    <p class="mono mt-2 text-[11px] text-muted">{c.games.pokemonMore}</p>
   </div>
   <div class="overflow-hidden rounded-2xl border border-line bg-column">
     <img src="/media/photos/faucon-millenium-lego-thumb.webp" alt={c.starwars.alt} width="600" height="450" loading="lazy" class="aspect-[4/3] w-full object-cover" />
@@ -96,16 +109,15 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
     <img src="/media/photos/dj-necklow-neon-thumb.webp" alt={c.dj.alt1} width="600" height="400" loading="lazy" class="aspect-[3/2] w-full rounded-xl object-cover" />
     <img src="/media/photos/necklow-portrait-thumb.webp" alt={c.dj.alt2} width="600" height="480" loading="lazy" class="aspect-[3/2] w-full rounded-xl object-cover" />
   </div>
-  <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-    <a href={URLS.instagramNecklow} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 hover:decoration-ink">{c.dj.instagram}</a>
-    <a href={URLS.soundcloudNecklow} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 hover:decoration-ink">{c.dj.soundcloud}</a>
+  <p class="mt-4 flex flex-wrap gap-3 text-sm">
+    <a href={URLS.instagramNecklow} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-column px-4 py-3 font-medium transition hover:border-ink [&_svg]:size-5 [&_svg]:fill-current"><span class="contents" set:html={icon(instagram)} />{c.dj.instagram}</a>
+    <a href={URLS.soundcloudNecklow} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg border border-ink/20 bg-column px-4 py-3 font-medium transition hover:border-ink [&_svg]:size-5 [&_svg]:fill-current"><span class="contents" set:html={icon(soundcloud)} />{c.dj.soundcloud}</a>
   </p>
 </div>
 
 <div class="mt-4 rounded-2xl border border-line bg-column p-5">
   <h3 class="font-serif text-xl">{c.music.title}</h3>
-  <p class="mt-2 text-sm leading-relaxed text-muted">{c.music.text}</p>
-  <ul class="music mt-6 grid items-start gap-x-4 gap-y-7 sm:grid-cols-2">
+  <ul class="music mt-4 grid items-start gap-x-4 gap-y-7 sm:grid-cols-2">
     {albums.map((a, i) => (
       <li data-album data-preview={previews[a.cover]} class="min-w-0">
         <button type="button" data-album-play class="album mx-auto block w-full max-w-64 cursor-pointer rounded-sm text-left" aria-label={`${c.music.play}${lang === 'fr' ? ' : ' : ': '}${c.music.albums[i]}`} aria-pressed="false">
@@ -115,11 +127,11 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
           </span>
           <span class="mt-3 block text-sm font-medium leading-snug">{c.music.albums[i]}</span>
           <span class="mono mt-1 block text-[11px] text-muted">
-            <span class="hint hint-click">{c.music.hintClick}</span><span class="hint hint-hover">{c.music.hintHover}</span><span class="hint hint-touch">{c.music.hintTouch}</span>
+            <span class="hint hint-click">{c.music.hintClick}</span><span class="hint hint-touch">{c.music.hintTouch}</span>
           </span>
         </button>
         <a href={`https://open.spotify.com/album/${a.id}`} target="_blank" rel="noopener" class="mx-auto mt-1.5 flex w-full max-w-64 items-center gap-1.5 text-xs text-muted underline underline-offset-4 hover:text-ink">
-          <span class="contents [&_svg]:size-3.5 [&_svg]:fill-current" set:html={spotifyIcon} />{c.music.openSpotify}
+          <span class="contents [&_svg]:size-3.5 [&_svg]:fill-current" set:html={icon(spotify)} />{c.music.openSpotify}
         </a>
       </li>
     ))}
@@ -138,11 +150,11 @@ const spotifyIcon = spotify.replace(/<title>.*?<\/title>/, '').replace('<svg ', 
       repeating-radial-gradient(circle, #141414 0 2px, #262626 3px 4px);
     box-shadow: 0 2px 6px #0005;
   }
-  /* Indice d'écoute : clic avant le premier clic sur la page, survol ensuite, toucher sur mobile. */
+  /* L’indice de clic s’efface une fois le son armé ; sur mobile, l’indice reste visible. */
   .hint { display: none; }
   .hint-click { display: inline; }
   @media (hover: none) { .hint-click { display: none; } .hint-touch { display: inline; } }
-  @media (hover: hover) { :global(html[data-audio-armed]) .hint-click { display: none; } :global(html[data-audio-armed]) .hint-hover { display: inline; } }
+  @media (hover: hover) { :global(html[data-audio-armed]) .hint-click { display: none; } }
   [data-album].is-playing .hint { color: var(--color-accent); }
   .album[aria-pressed='true'] { outline: none; }
   @media (prefers-reduced-motion: no-preference) {

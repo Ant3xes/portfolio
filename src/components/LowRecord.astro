@@ -12,8 +12,9 @@ const nf = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB');
 const dateFmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 const measured = dateFmt.format(new Date(stats.measuredAt + 'T00:00:00Z'));
 const itw = [
-  { src: 'itw-shrq', href: 'https://www.instagram.com/p/DVY5RtqjQ_N/' },
-  { src: 'itw-redstain', href: 'https://www.instagram.com/p/DUgLpsyiHcR/' },
+  { src: 'itw-shrq', href: 'https://www.instagram.com/p/DVY5RtqjQ_N/', title: c.itw[0] },
+  { src: 'itw-redstain', href: 'https://www.instagram.com/p/DUgLpsyiHcR/', title: c.itw[1] },
+  { src: 'itw-jacques-fromage', href: 'https://www.instagram.com/p/DTf7mQyDWEJ/', title: lang === 'fr' ? 'Fromage ou Bass Music ?' : 'Cheese or Bass Music?' },
 ];
 const icon = (svg: string) => svg.replace(/<title>.*?<\/title>/, '').replace('<svg ', '<svg aria-hidden="true" ');
 const photos = [
@@ -52,33 +53,31 @@ const photos = [
   ))}
 </ul>
 
-<div class="mt-8 grid gap-8 sm:grid-cols-[auto_1fr] sm:items-start">
-  <div>
-    <h3 class="mono text-xs uppercase tracking-wider text-muted">{c.itwTitle}</h3>
-    <ul class="mt-3 grid max-w-sm grid-cols-2 gap-3">
-      {itw.map((t, i) => (
-        <li>
-          <a href={t.href} target="_blank" rel="noopener" class="itw group relative block overflow-hidden rounded-2xl border border-line bg-column" aria-label={`${c.itw[i]} : ${c.itwOpen}`}>
-            <img src={`/media/low-record/${t.src}.webp`} alt={c.itwAlt[i]} width="405" height="720" loading="lazy" class="aspect-[9/16] w-full object-cover transition duration-300 group-hover:scale-105" />
-            <span class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/80 to-transparent p-3 pt-8 text-xs font-medium text-white">
-              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-white text-black [&_svg]:size-3.5 [&_svg]:fill-current" set:html={icon(instagram)} />
-              <span>{c.itw[i]}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-  <div>
-    <h3 class="mono text-xs uppercase tracking-wider text-muted">{c.statsTitle}</h3>
-    <dl class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-1">
-      <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.subscribers)}</dd><dt class="mono mt-1 text-xs text-muted">{c.subscribers}</dt></div>
-      <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.views)}</dd><dt class="mono mt-1 text-xs text-muted">{c.views}</dt></div>
-      <div class="rounded-2xl border border-line bg-column p-4"><dd class="font-serif text-3xl">{nf.format(stats.videos)}</dd><dt class="mono mt-1 text-xs text-muted">{c.videos}</dt></div>
-    </dl>
-    <p class="mono mt-2 text-[11px] text-muted">{c.measured} {measured}</p>
-  </div>
-</div>
+<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.itwTitle}</h3>
+<ul class="mt-3 grid grid-cols-3 gap-2 sm:gap-4">
+  {itw.map((t) => (
+    <li>
+      <a href={t.href} target="_blank" rel="noopener" class="itw group block overflow-hidden rounded-2xl border border-line bg-column sm:relative" aria-label={`${t.title}${lang === 'fr' ? ' : ' : ': '}${c.itwOpen}`}>
+        <img src={`/media/low-record/${t.src}.webp`} alt="" width="405" height="720" loading="lazy" class="aspect-[9/16] w-full object-cover transition duration-300 group-hover:scale-105" />
+        <span class="relative flex min-h-14 items-start gap-2 bg-column px-2 py-2 text-xs font-medium sm:absolute sm:inset-x-0 sm:bottom-0 sm:min-h-0 sm:items-center sm:bg-transparent sm:bg-gradient-to-t sm:from-black/90 sm:to-transparent sm:p-3 sm:pt-8 sm:text-white">
+          <span class="hidden size-6 shrink-0 place-items-center rounded-full bg-white text-black sm:grid [&_svg]:size-3.5 [&_svg]:fill-current" set:html={icon(instagram)} />
+          <span>{t.title}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.statsTitle}</h3>
+<dl class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+  {[[c.subscribers, stats.subscribers], [lang === 'fr' ? 'vues totales' : 'total views', stats.views], [c.videos, stats.videos]].map(([label, value]) => (
+    <div class="flex flex-col-reverse justify-end rounded-2xl border border-line bg-column px-2 py-3 sm:p-4">
+      <dt class="mono mt-1 text-[11px] text-muted sm:text-xs">{label}</dt>
+      <dd class="font-serif text-xl sm:text-3xl">{nf.format(Number(value))}</dd>
+    </div>
+  ))}
+</dl>
+<p class="mono mt-2 text-[11px] text-muted">{c.measured} {measured}</p>
 
 <h3 class="mono mt-8 text-xs uppercase tracking-wider text-muted">{c.momentsTitle}</h3>
 <ul class="moments mt-5 grid grid-cols-2 gap-4 px-1 sm:grid-cols-4">
