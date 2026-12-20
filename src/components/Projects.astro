@@ -8,8 +8,7 @@ import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].projects;
 ---
-<p class="mt-3 text-muted">{c.lead}</p>
-<ul class="mt-6 grid gap-5 sm:grid-cols-2">
+<ul class="mt-5 grid gap-5 sm:grid-cols-2">
   {projects.map((p) => {
     const code = p.links[0];
     return (
@@ -22,23 +21,22 @@ const c = copy[lang].projects;
             <span class="mono text-[11px] text-muted"><span class="text-accent">№ {p.number}</span> · {kindLabel[p.kind][lang]}</span>
             <span class="mono shrink-0 rounded border border-ink/25 px-1.5 py-0.5 text-[10px] uppercase tracking-wide">{p.tag[lang]}</span>
           </div>
-          <h3 class="mt-2 font-serif text-2xl leading-tight">{p.title}</h3>
+          <h3 class="mt-2 font-serif text-2xl leading-tight">
+            <a href={projectPath(p, lang)} class="project-link hover:text-accent focus-visible:text-accent">{p.title}</a>
+          </h3>
           <p class="mt-1 text-sm leading-snug text-muted">{p.tagline[lang]}</p>
           <p class="mt-3 text-sm leading-relaxed">{p.summary[lang]}</p>
           <ul class="mt-3 flex flex-wrap gap-2" aria-label={c.stack}>
             {p.stack.slice(0, 6).map((s) => <TechChip name={s} />)}
           </ul>
-          <div class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5 text-sm font-medium">
-            <a href={projectPath(p, lang)} class="project-link hover:text-accent focus-visible:text-accent">{c.open}</a>
-            {code && <a href={code.href} target="_blank" rel="noopener" class="relative z-10 mono text-xs text-muted hover:text-ink">{code.label[lang]}</a>}
-          </div>
+          {code && <div class="mt-auto pt-4"><a href={code.href} target="_blank" rel="noopener" class="relative z-10 mono text-xs text-muted hover:text-ink">{code.label[lang]}</a></div>}
         </article>
       </li>
     );
   })}
 </ul>
 <style>
-  /* Carte entière cliquable : le lien « Voir la fiche » s'étend sur toute la carte ; le lien code reste au-dessus. */
+  /* Carte entière cliquable : le lien du titre s'étend sur toute la carte ; le lien code reste au-dessus. */
   .project-link::after { content: ''; position: absolute; inset: 0; border-radius: 1rem; }
   :global(.project-video-toggle) { z-index: 10; }
   .project-link:focus-visible { outline: none; }

@@ -6,9 +6,9 @@ import ProfileIcon from './ProfileIcon.astro';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const links = [
-  { title: 'GitHub', href: URLS.github, icon: 'github', external: true },
-  { title: 'LinkedIn', href: LINKEDIN, icon: 'linkedin', external: true },
   { title: t.contact.mail, href: `mailto:${EMAIL}`, icon: 'mail', external: false },
+  { title: 'LinkedIn', href: LINKEDIN, icon: 'linkedin', external: true },
+  { title: 'GitHub', href: URLS.github, icon: 'github', external: true },
   { title: t.dock.cv, href: CV_PATHS[lang], icon: 'file', external: false },
 ] as const;
 ---

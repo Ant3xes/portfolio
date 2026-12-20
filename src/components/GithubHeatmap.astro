@@ -40,7 +40,7 @@ const months = days.flatMap((day, i) => {
           ))}
         </svg>
       </div>
-      <span data-heat-tip hidden aria-hidden="true" class="heat-tip mono absolute top-0 z-10 rounded-md border border-line bg-paper px-2.5 py-1.5 text-xs text-ink shadow-lg"></span>
+      <span data-heat-tip hidden aria-hidden="true" class="mono pointer-events-none absolute z-10 w-max rounded-md border border-line bg-paper px-2.5 py-1.5 text-xs text-ink shadow-lg"></span>
     </div>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
       <span class="mono" data-heat-measured>{c.measured} {data.fetchedAt}</span>
@@ -63,44 +63,78 @@ const months = days.flatMap((day, i) => {
 
   if (heatmap && calendar && scroller && tip && cells.length) {
     let current = cells[cells.length - 1];
-    let shown: SVGRectElement | null = null;
+    let mode: 'pointer' | 'touch' | 'focus' | null = null;
     scroller.scrollLeft = scroller.scrollWidth;
 
-    function updateTip(cell: SVGRectElement | null) {
-      if (!calendar || !tip) return;
-      shown = cell;
-      tip.hidden = !cell;
-      if (!cell) return;
+    const hideTip = () => {
+      mode = null;
+      tip.hidden = true;
+    };
+
+    const showTip = (cell: SVGRectElement, source: NonNullable<typeof mode>, point?: { clientX: number; clientY: number }) => {
       const area = calendar.getBoundingClientRect();
-      const box = cell.getBoundingClientRect();
-      if (box.right <= area.left || box.left >= area.right) {
-        tip.hidden = true;
-        return;
-      }
-      tip.textContent = cell.getAttribute('aria-label');
-      const centered = box.left + box.width / 2 - area.left - tip.offsetWidth / 2;
-      tip.style.left = `${Math.max(0, Math.min(centered, area.width - tip.offsetWidth))}px`;
+      const { left, right, top, bottom } = cell.getBoundingClientRect();
+      const { clientWidth, clientHeight } = document.documentElement;
+      const x = point?.clientX ?? (left + right) / 2;
+      const y = point?.clientY ?? (top + bottom) / 2;
+      mode = source;
+      tip.hidden = right <= area.left || left >= area.right || bottom <= 0 || top >= clientHeight;
+      if (tip.hidden) return;
+      const gap = 14, margin = 8;
+      const roomRight = clientWidth - x - gap - margin;
+      const roomLeft = x - gap - margin;
+      // Si aucune position ne tient sur une ligne, le texte se replie du côté le plus large.
+      tip.style.maxWidth = `${Math.max(roomLeft, roomRight)}px`;
+      const label = cell.getAttribute('aria-label');
+      if (tip.textContent !== label) tip.textContent = label;
+
+      const { width, height } = tip.getBoundingClientRect();
+      const fitsRight = roomRight >= roomLeft || width <= roomRight;
+      tip.style.left = `${(fitsRight ? x + gap : x - gap - width) - area.left}px`;
+      tip.style.top = `${Math.max(margin, Math.min(y - height / 2, clientHeight - height - margin)) - area.top}px`;
+    };
+
+    function showFocusedTip() {
+      const cell = dayCell(document.activeElement);
+      if (cell?.matches(':focus-visible')) showTip(cell, 'focus');
+      else hideTip();
     }
 
     // A keyboard scroll can move cells under a stationary pointer. Only real movement takes over.
     calendar.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
       const cell = dayCell(event.target);
-      if (cell && cell !== shown) updateTip(cell);
+      if (cell) showTip(cell, 'pointer', event);
+      else if (mode === 'pointer') showFocusedTip();
     });
-    calendar.addEventListener('pointerleave', () => updateTip(dayCell(document.activeElement)));
-    scroller.addEventListener('scroll', () => { if (shown) updateTip(dayCell(document.activeElement)); }, { passive: true });
+    calendar.addEventListener('pointerleave', () => { if (mode === 'pointer') showFocusedTip(); });
+    function onScroll() {
+      if (mode === 'focus') showFocusedTip();
+      else if (mode) hideTip();
+    }
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     calendar.addEventListener('focusin', (event) => {
       const cell = dayCell(event.target);
       if (!cell) return;
       current.setAttribute('tabindex', '-1');
       current = cell;
       current.setAttribute('tabindex', '0');
-      updateTip(cell);
+      if (cell.matches(':focus-visible')) showTip(cell, 'focus');
     });
-    calendar.addEventListener('focusout', () => updateTip(null));
-    calendar.addEventListener('click', (event) => { dayCell(event.target)?.focus(); });
+    calendar.addEventListener('focusout', () => { if (mode !== 'pointer') hideTip(); });
+    calendar.addEventListener('click', (event) => {
+      const cell = dayCell(event.target);
+      if (!cell) return;
+      cell.focus({ preventScroll: true });
+      if (event instanceof PointerEvent && event.pointerType === 'touch') showTip(cell, 'touch', event);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (mode === 'touch' && !dayCell(event.target)) hideTip();
+    });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && shown) updateTip(null);
+      if (event.key === 'Escape' && mode) hideTip();
       const cell = dayCell(event.target);
       if (!cell || !scroller.contains(cell)) return;
       const index = cells.indexOf(cell);
@@ -149,8 +183,7 @@ const months = days.flatMap((day, i) => {
       heatmap!.querySelector('[data-heat-measured]')!.textContent = `${measuredLive} ${date}`;
       cells = [...svg.querySelectorAll<SVGRectElement>('[data-day]')];
       current = cells[cells.length - 1];
-      shown = null;
-      tip!.hidden = true;
+      hideTip();
       scroller!.scrollLeft = scroller!.scrollWidth;
     }
 
@@ -184,7 +217,7 @@ const months = days.flatMap((day, i) => {
     --heat-3: #3f3f46;
     --heat-4: #09090b;
   }
-  .heat-tip { max-width: 100%; transform: translateY(-100%); }
+
   [data-day]:hover, [data-day]:focus-visible {
     outline: none;
     stroke: var(--color-ink);
