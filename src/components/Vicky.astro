@@ -1,24 +1,58 @@
-<div class="vicky" aria-hidden="true" data-state="walk">
+---
+const { roaming = false } = Astro.props as { roaming?: boolean };
+---
+<div class="vicky" aria-hidden="true" data-state="walk" data-roaming={roaming ? true : undefined}>
   <span class="bubble"></span>
   <svg class="sprite" viewBox="0 0 24 20" width="48" height="40" shape-rendering="crispEdges" focusable="false">
-    <ellipse cx="12" cy="19" rx="10" ry="1" fill="#241812" opacity=".28" />
-    <!-- Robe fauve, oreilles droites et masque sombre, d’après les deux photos de Vicky. -->
-    <g class="stride" stroke="#30241f" stroke-width="2">
-      <path d="M7 15v2H5v1h3m8-3v2h2v1h-3" />
-      <path d="M7 15v2H5v1h3m8-3v2h2v1h-3" stroke="#b68153" stroke-width="1" />
+    <g class="roaming-pose">
+      <ellipse cx="12" cy="19" rx="10" ry="1" fill="#241812" opacity=".28" />
+      <!-- Robe fauve, oreilles droites et masque sombre, d’après les deux photos de Vicky. -->
+      <g class="stride" stroke="#30241f" stroke-width="2">
+        <path d="M7 15v2H5v1h3m8-3v2h2v1h-3" />
+        <path d="M7 15v2H5v1h3m8-3v2h2v1h-3" stroke="#b68153" stroke-width="1" />
+      </g>
+      <g class="stride stride-alt" stroke="#30241f" stroke-width="2">
+        <path d="M7 15v2h2v1h2m5-3v2h-2v1h-2" />
+        <path d="M7 15v2h2v1h2m5-3v2h-2v1h-2" stroke="#b68153" stroke-width="1" />
+      </g>
+      <path fill="#30241f" d="M1 9h2v1h2V9h3V8h4V6h1V2h1V1h2v1h1v3h1V2h1V1h2v1h1v6h1v2h1v3h-1v2h-2v1h-4v1H6v-1H4v-2H3v-2H1Z" />
+      <path fill="#c49360" d="M2 10h1v1h3v-1h3V9h4V7h1V3h1V2h1v4h3V3h1V2h1v7h1v2h1v2h-2v2h-5v1H7v-1H5v-2H4v-2H2Z" />
+      <path fill="#e3bc87" d="M7 11h3v-1h3V8h2V7h5v2h-2v1h-3v3h-2v1H7Z" />
+      <path fill="#a96e64" d="M15 3h1v3h-1zm5 0h1v3h-1z" />
+      <path fill="#eed1a3" d="M15 13h2v2h2v1h-4Z" />
+      <path fill="#553a30" d="M17 11h2v-1h3v1h1v2h-1v1h-4v-1h-1Z" />
+      <path fill="#241917" d="M16 9h2v2h-2zm5 2h2v1h-1v1h-1z" />
+      <path fill="#fff0cc" d="M17 9h1v1h-1z" />
     </g>
-    <g class="stride stride-alt" stroke="#30241f" stroke-width="2">
-      <path d="M7 15v2h2v1h2m5-3v2h-2v1h-2" />
-      <path d="M7 15v2h2v1h2m5-3v2h-2v1h-2" stroke="#b68153" stroke-width="1" />
+    <!-- Trois poses originales sur la même grille et avec la palette de Vicky. -->
+    <g class="scene-pose descend">
+      <path fill="#30241f" d="M3 5h3v2h3V6h3V4h1V1h3v3h3V1h3v7h2v5h-2v2h-2v4h-4v-3h-3v3H9v-3H6v-2H4v-3H3Z" />
+      <path fill="#c49360" d="M4 6h1v2h5V7h3V5h1V2h1v3h5V2h1v7h2v3h-2v2h-2v4h-2v-3h-5v3h-2v-3H7v-2H5v-2H4Z" />
+      <path fill="#e3bc87" d="M8 9h4V8h3V6h5v2h-2v3h-2v3h-4v-1H8Z" />
+      <path fill="#a96e64" d="M14 3h1v2h-1zm6 0h1v2h-1z" />
+      <path fill="#eed1a3" d="M10 16h2v2h-2zm7 0h2v2h-2z" />
+      <path fill="#553a30" d="M17 11h2V9h3v1h1v3h-2v1h-4Z" />
+      <path fill="#241917" d="M16 8h2v2h-2zm5 2h2v2h-2z" />
+      <path fill="#fff0cc" d="M17 8h1v1h-1z" />
     </g>
-    <path fill="#30241f" d="M1 9h2v1h2V9h3V8h4V6h1V2h1V1h2v1h1v3h1V2h1V1h2v1h1v6h1v2h1v3h-1v2h-2v1h-4v1H6v-1H4v-2H3v-2H1Z" />
-    <path fill="#c49360" d="M2 10h1v1h3v-1h3V9h4V7h1V3h1V2h1v4h3V3h1V2h1v7h1v2h1v2h-2v2h-5v1H7v-1H5v-2H4v-2H2Z" />
-    <path fill="#e3bc87" d="M7 11h3v-1h3V8h2V7h5v2h-2v1h-3v3h-2v1H7Z" />
-    <path fill="#a96e64" d="M15 3h1v3h-1zm5 0h1v3h-1z" />
-    <path fill="#eed1a3" d="M15 13h2v2h2v1h-4Z" />
-    <path fill="#553a30" d="M17 11h2v-1h3v1h1v2h-1v1h-4v-1h-1Z" />
-    <path fill="#241917" d="M16 9h2v2h-2zm5 2h2v1h-1v1h-1z" />
-    <path fill="#fff0cc" d="M17 9h1v1h-1z" />
+    <g class="scene-pose press">
+      <path fill="#30241f" d="M1 7h3v2h4V8h4V7h1V3h3v3h2V2h3v6h1v2h2v4h-2v2h-1v3h-5v-3h-5v2H6v-4H4v-2H2v-2H1Z" />
+      <path fill="#c49360" d="M2 8h1v2h6V9h4V8h1V4h1v3h4V3h1v6h1v2h2v2h-2v2h-2v2h1v1h-3v-4h-7v3H7v-4H5v-2H3v-1H2Z" />
+      <path fill="#e3bc87" d="M8 11h4v-1h3V8h5v2h-2v3h-4v1H8Z" />
+      <path fill="#a96e64" d="M14 5h1v2h-1zm5-1h1v2h-1z" />
+      <path fill="#553a30" d="M17 12h2v-2h3v1h1v2h-1v2h-4v-1h-1Z" />
+      <path fill="#241917" d="M16 9h2v2h-2zm5 2h2v2h-2z" />
+      <path fill="#fff0cc" d="M17 9h1v1h-1zm1 8h2v1h-2z" />
+    </g>
+    <g class="scene-pose pull">
+      <path fill="#30241f" d="M1 11h3V9h3V8h5V6h1V2h3v3h2V1h3v6h1v2h2v5h-4v2h-3v3h-5v-3h-2v2H6v-4H3v-1H1Z" />
+      <path fill="#c49360" d="M2 12h2v-2h4V9h5V7h1V3h1v3h4V2h1v6h1v2h2v3h-4v2h-3v3h-3v-3H9v2H7v-4H4v-1H2Z" />
+      <path fill="#e3bc87" d="M8 11h4V9h2V7h6v2h-2v2h-2v3h-5v-1H8Z" />
+      <path fill="#a96e64" d="M14 4h1v2h-1zm5-1h1v3h-1z" />
+      <path fill="#553a30" d="M17 11h2V9h3v1h1v3h-2v1h-4Z" />
+      <path fill="#241917" d="M16 8h2v2h-2zm5 2h2v3h-2z" />
+      <path fill="#fff0cc" d="M17 8h1v1h-1zm5 4h2v1h-2z" />
+    </g>
   </svg>
 </div>
 
@@ -28,17 +62,22 @@
     position: fixed; z-index: 20; left: 0; top: 0;
     width: 48px; height: 40px;
     transform: translate(var(--x, 8px), var(--y, 60vh));
-    pointer-events: auto; cursor: pointer; touch-action: manipulation;
+    pointer-events: auto; cursor: grab; touch-action: none; user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
   .vicky:not([data-ready]) { visibility: hidden; }
+  .vicky[data-state='drag'] { cursor: grabbing; }
+  .scene-pose, .vicky[data-scene] .roaming-pose { display: none; }
+  .vicky[data-scene='descend'] .descend, .vicky[data-scene='press'] .press, .vicky[data-scene='pull'] .pull { display: inline; }
+  .vicky[data-scene] { z-index: 31; pointer-events: none; }
+  .vicky[data-scene='pull'] { view-transition-name: theme-vicky; }
   .sprite { display: block; transform-origin: 50% 100%; transform: scaleX(var(--face, 1)); }
   .stride { animation: step .56s step-end infinite; }
   .stride-alt { animation-delay: -.28s; }
   .vicky:not([data-state='walk']) .stride { animation: none; }
   .vicky:not([data-state='walk']) .stride-alt { display: none; }
   .vicky[data-state='sit'] .stride { display: none; }
-  .vicky[data-state='sit'] .sprite { transform: scaleX(var(--face, 1)) scaleY(.82); }
+  .vicky[data-state='sit']:not([data-scene]) .sprite { transform: scaleX(var(--face, 1)) scaleY(.82); }
   .vicky[data-state='jump'] .sprite { animation: jump .5s ease-out 3; }
   .vicky[data-state='spin'] .sprite { animation: spin .7s steps(6, end) 2; }
   .vicky[data-state='wag'] .sprite { animation: wag .16s ease-in-out 8 alternate; }
@@ -58,51 +97,207 @@
   @media (prefers-reduced-motion: reduce) { .vicky { display: none; } }
 </style>
 
+<style is:global>
+  html[data-vicky-scene] {
+    --wipe-timing: 1.65s cubic-bezier(.45, .05, .28, 1) both;
+  }
+  html[data-vicky-scene]::view-transition-group(root),
+  html[data-vicky-scene]::view-transition-old(root),
+  html[data-vicky-scene]::view-transition-group(theme-vicky),
+  html[data-vicky-scene]::view-transition-new(theme-vicky) { animation: none; }
+  html[data-vicky-scene]::view-transition-old(theme-vicky) { display: none; }
+  html[data-vicky-scene]::view-transition-old(root),
+  html[data-vicky-scene]::view-transition-new(root) { mix-blend-mode: normal; }
+  html[data-vicky-scene]::view-transition-new(root) { animation: vicky-curtain var(--wipe-timing); }
+  html[data-vicky-scene]::view-transition-group(theme-vicky) { animation: vicky-lift var(--wipe-timing); z-index: 1; }
+
+  /* Le bord s’ouvre depuis la gueule, puis monte exactement avec elle. */
+  @keyframes vicky-curtain {
+    0% { clip-path: polygon(var(--veil-x) var(--veil-y), var(--veil-x) var(--veil-y), var(--veil-x) 100%, var(--veil-x) 100%); }
+    16% { clip-path: polygon(0 var(--veil-y), 100% var(--veil-y), 100% 100%, 0 100%); }
+    100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  }
+  @keyframes vicky-lift {
+    0%, 16% { translate: 0 0; }
+    100% { translate: 0 calc(-1 * var(--veil-y)); }
+  }
+</style>
+
 <script>
-  // Promenade aléatoire dans la fenêtre ; un clic l'arrête et lance quelques animations.
   const el = document.querySelector<HTMLElement>('.vicky');
-  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const W = 48, H = 40, SPEED = 55; // px par seconde
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (el && button) initVicky(el, button);
+
+  function initVicky(el: HTMLElement, button: HTMLButtonElement) {
+    const root = document.documentElement;
+    const tip = button.querySelector('.dock-tip > span');
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const roaming = el.hasAttribute('data-roaming');
+    const W = 48, H = 40;
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
-    const bounds = () => ({
-      minX: 4, maxX: Math.max(4, innerWidth - W - 4),
-      // En haut sous la barre d'en-tête, en bas au-dessus du dock.
-      minY: Math.min(96, innerHeight * 0.2), maxY: Math.max(120, innerHeight - H - 80),
-    });
-    let x = rand(8, Math.max(8, innerWidth - W)), y = bounds().maxY;
-    let timer = 0, busy = false;
-    const place = (nx: number, ny: number) => { x = nx; y = ny; el.style.setProperty('--x', `${nx}px`); el.style.setProperty('--y', `${ny}px`); };
+    const clamp = (n: number, min: number, max: number) => Math.min(Math.max(min, max), Math.max(min, n));
+    const maxX = () => innerWidth - W - 4;
+    const maxY = () => innerHeight - H - 80;
+    const minY = () => Math.min(96, innerHeight * .2, Math.max(4, maxY()));
+    let x = rand(4, Math.max(4, maxX())), y = Math.max(4, maxY());
+    let timer = 0, changing = false;
+    let drag: { id: number; x: number; y: number; startX: number; startY: number; moved: boolean } | undefined;
+    let descent: Animation | undefined;
+    let transition: ViewTransition | undefined;
     const state = (s: string) => { el.dataset.state = s; };
-    const here = () => { const r = el.getBoundingClientRect(); return [r.left, r.top] as const; };
-    const freeze = () => { const [cx, cy] = here(); el.style.transition = 'none'; place(cx, cy); };
+    const face = (dx: number) => el.style.setProperty('--face', dx < 0 ? '-1' : '1');
+    const position = (px: number, py: number) => {
+      el.style.setProperty('--x', `${px}px`);
+      el.style.setProperty('--y', `${py}px`);
+    };
+    const place = (px: number, py: number) => {
+      x = clamp(px, 4, maxX());
+      y = clamp(py, minY(), maxY());
+      position(x, y);
+    };
+    const park = () => {
+      clearTimeout(timer);
+      el.style.transition = 'none';
+      state('sit');
+    };
+    const freeze = () => {
+      const { left, top } = el.getBoundingClientRect();
+      park();
+      place(left, top);
+    };
     const walk = () => {
-      if (busy) return;
-      const b = bounds();
-      const tx = rand(b.minX, b.maxX), ty = rand(b.minY, b.maxY);
-      const dist = Math.hypot(tx - x, ty - y);
-      const ms = Math.max(1200, (dist / SPEED) * 1000);
-      el.style.setProperty('--face', tx < x ? '-1' : '1');
-      void el.offsetWidth; // fige la position de départ avant la transition
+      if (!roaming || changing || drag || motion.matches) return;
+      const tx = rand(4, Math.max(4, maxX())), ty = rand(minY(), Math.max(minY(), maxY()));
+      const ms = Math.max(1200, Math.hypot(tx - x, ty - y) / 55 * 1000);
+      face(tx - x);
+      void el.offsetWidth; // Commence à la position déposée, pas à l'ancienne cible.
       state('walk');
       el.style.transition = `transform ${ms}ms linear`;
       place(tx, ty);
       timer = window.setTimeout(() => { state('sit'); timer = window.setTimeout(walk, rand(1500, 4500)); }, ms);
     };
-    const show = (s: string, ms: number) => new Promise<void>((done) => { state(s); setTimeout(done, ms); });
-    el.addEventListener('click', async () => {
-      if (busy) return;
-      busy = true; clearTimeout(timer); freeze();
-      const en = document.documentElement.lang.startsWith('en');
-      const bubble = el.querySelector<HTMLElement>('.bubble')!;
-      bubble.textContent = en ? 'Woof!' : 'Wouf !';
-      const moves = ['bark', 'jump', 'spin', 'wag', 'sit'].sort(() => Math.random() - 0.5).slice(0, 3);
-      if (!moves.includes('bark')) moves.unshift('bark');
+    const react = () => {
+      const bubble = el.querySelector('.bubble')!;
+      bubble.textContent = root.lang.startsWith('en') ? 'Woof!' : 'Wouf !';
+      const moves = ['jump', 'spin', 'wag', 'sit'].sort(() => Math.random() - .5).slice(0, 2);
       const length: Record<string, number> = { bark: 800, jump: 1500, spin: 1400, wag: 1300, sit: 1200 };
-      for (const m of moves) await show(m, length[m]);
-      busy = false; walk();
+      const queue = ['bark', ...moves];
+      const next = () => {
+        const move = queue.shift();
+        if (!move) return walk();
+        state(move);
+        timer = window.setTimeout(next, length[move]);
+      };
+      next();
+    };
+    const release = () => {
+      if (!drag) return;
+      const { id } = drag;
+      drag = undefined;
+      if (el.hasPointerCapture(id)) el.releasePointerCapture(id);
+    };
+    if (roaming) {
+      el.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || drag || changing) return;
+        freeze();
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: x, startY: y, moved: false };
+        el.setPointerCapture(event.pointerId);
+      });
+      el.addEventListener('pointermove', event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+        drag.moved = true;
+        state('drag');
+        place(drag.startX + dx, drag.startY + dy);
+      });
+      const end = (event: PointerEvent) => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const tap = event.type === 'pointerup' && !drag.moved;
+        release();
+        if (tap) react(); else walk();
+      };
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+      el.addEventListener('lostpointercapture', end);
+      el.addEventListener('contextmenu', event => event.preventDefault());
+    }
+
+    function updateLabel() {
+      const label = root.dataset.theme === 'light' ? button.dataset.dark! : button.dataset.light!;
+      button.setAttribute('aria-label', label);
+      if (tip) tip.textContent = label;
+    }
+    updateLabel();
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (changing) return;
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      const apply = () => {
+        root.dataset.theme = next;
+        if (meta) meta.content = getComputedStyle(root).getPropertyValue('--color-paper').trim();
+        try { localStorage.setItem('theme', next); } catch { /* Stockage indisponible. */ }
+        updateLabel();
+      };
+      if (motion.matches || !document.startViewTransition) return apply();
+
+      changing = true;
+      release();
+      if (roaming) freeze();
+      root.dataset.vickyScene = '';
+      el.dataset.ready = '';
+      const { x: bx, y: by, width, height } = button.getBoundingClientRect();
+      const cx = Math.round(bx + width / 2), cy = Math.round(by + height / 2);
+      const left = cx - 40, top = cy - 36; // Patte à (20, 18) sur la grille ×2.
+      try {
+        face(1);
+        el.dataset.scene = 'descend';
+        position(left, top);
+        descent = el.animate([
+          { transform: `translate(${left - 20}px, -${H}px)` },
+          { transform: `translate(${left}px, ${top}px)` },
+        ], { duration: Math.round(Math.min(1500, Math.max(700, top * 1.1))), easing: 'steps(22, end)' });
+        await descent.finished;
+        el.dataset.scene = 'press';
+        button.dataset.vickyPress = '';
+        await new Promise(resolve => setTimeout(resolve, 190));
+        delete button.dataset.vickyPress;
+        if (motion.matches) return apply();
+        el.dataset.scene = 'pull';
+        position(cx - 46, cy - 24); // Gueule à (23, 12), prise sur le bord du voile.
+        root.style.setProperty('--veil-x', `${cx}px`);
+        root.style.setProperty('--veil-y', `${cy}px`);
+        transition = document.startViewTransition(apply);
+        void transition.ready.catch(() => {});
+        await transition.finished;
+      } catch {
+        if (root.dataset.theme !== next) apply();
+      } finally {
+        descent = undefined;
+        transition = undefined;
+        delete button.dataset.vickyPress;
+        delete el.dataset.scene;
+        delete root.dataset.vickyScene;
+        root.style.removeProperty('--veil-x');
+        root.style.removeProperty('--veil-y');
+        changing = false;
+        if (roaming) { place(x, y); walk(); } else delete el.dataset.ready;
+      }
     });
-    const start = () => { place(x, y); setTimeout(() => { el.dataset.ready = ''; walk(); }, 60); };
-    addEventListener('resize', () => { const b = bounds(); if (x > b.maxX || y > b.maxY) { clearTimeout(timer); if (!busy) { freeze(); const [cx, cy] = here(); place(Math.min(cx, b.maxX), Math.min(cy, b.maxY)); walk(); } } });
-    start();
+
+    addEventListener('resize', () => {
+      if (changing) { descent?.cancel(); transition?.skipTransition(); }
+      else if (roaming && !motion.matches) { freeze(); walk(); }
+    });
+    motion.addEventListener('change', () => {
+      if (motion.matches) { descent?.cancel(); transition?.skipTransition(); park(); release(); }
+      else if (!changing) { place(x, y); walk(); }
+    });
+    if (roaming) {
+      place(x, y);
+      el.dataset.ready = '';
+      walk();
+    }
   }
 </script>

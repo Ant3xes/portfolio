@@ -49,7 +49,7 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 ## Décor en collage
 
 - Dessins (platine, Game Boy, Pokéball, Étoile noire, casque Vader, etc.) : originaux, dessinés pour le portfolio.
-- Dessins ajoutés au décor (retours 3) : cliparts d'[Openclipart](https://openclipart.org/), domaine public (CC0 1.0). Passés en niveaux de gris avec un contraste légèrement relevé, métadonnées retirées, rien d'autre modifié (`src/assets/decor/`). Kart : [gokart](https://openclipart.org/detail/17272/gokart) par TomBrough. Joystick : [joystick](https://openclipart.org/detail/172635/joystick) par sagism. Borne d'arcade : [arcade machine](https://openclipart.org/detail/298445/arcade-machine) par j4p4n. Sabres laser : [lightsaber single](https://openclipart.org/detail/14756/lightsaber-single) par mystica. Micro : [vintage microphone](https://openclipart.org/detail/181395/vintage-microphone) par liftarn. Valise : [maletin](https://openclipart.org/detail/1604/maletin) par rilke.
+- Décor des retours 4 : six objets originaux en pixel art dans la palette de Vicky (`src/assets/decor/`). Les six cliparts des retours 3 sont retirés.
 - Retirés du décor (retours 3) : le dessin en haut à droite, le Pikachu et l'avion.
 - Sprites de consoles : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT) ; sprites de Pokémon : [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
 - Halo : [Master Chief Icon](http://pixeljoint.com/pixelart/1254.htm) par sedgemonkey (Pixel Joint). Battlefield : [American M1 Helmet](https://pixeljoint.com/pixelart/106473.htm) par TheWellplayed (Pixel Joint). Final Fantasy : [Chocobo](https://pixieengine.com/sprites/9780-chocobo) par Goomba (Pixie Engine). Fonds retirés, rien d’autre modifié.
@@ -72,6 +72,6 @@ Les marques restent la propriété de leurs titulaires ; leur utilisation identi
 
 ## Barre de menu et polices de texte (retours 3)
 
-- **Bonhomme du bouton jour/nuit** : pixel art dessiné pour ce portfolio (rectangles SVG dans `Header.astro`), sans ressource externe.
+- **Vicky (jour/nuit)** : poses originales de descente, d’appui et de traction dessinées dans `Vicky.astro`, sans ressource externe.
 - **Polices de texte d’essai** (DM Sans, Source Serif 4, IBM Plex Sans, Public Sans) : SIL OFL 1.1, via [Fontsource](https://fontsource.org/), notices dans `public/fonts/text/<police>/OFL.txt`.
 - **Données du calendrier GitHub** : API publique [github-contributions-api.jogruber.de](https://github-contributions-api.jogruber.de/), appelée par le navigateur au chargement ; repli sur les données relevées au build.
