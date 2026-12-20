@@ -37,7 +37,6 @@ const rampageScene = photo('rampage-festival-belgique-scene-vide', label('Scène
 // Photos retenues (retours 4), choisies dans la photothèque de Romain ; UUID dans la PR #54.
 const laPlagne1 = photo('la-plagne-1', label('Sommets enneigés sous un ciel nuageux à La Plagne', 'Snow-capped peaks under a cloudy sky at La Plagne'), true);
 const laPlagne2 = photo('la-plagne-2', label('Crêtes enneigées vues depuis les pistes de La Plagne', 'Snowy ridges seen from the slopes of La Plagne'), true);
-const marbella1 = photo('marbella-1', label('Coucher de soleil sur la mer à Marbella', 'Sunset over the sea in Marbella'));
 const marbella2 = photo('marbella-2', label('Piscine et villa blanche à Marbella', 'Swimming pool and white villa in Marbella'), true);
 const marbella3 = photo('marbella-3', label('Clarisse devant une villa blanche à arcades à Marbella', 'Clarisse in front of a white arcaded villa in Marbella'), true);
 const albanie1 = photo('albanie-1', label('Plage et baie sous un ciel bleu sur la côte albanaise', 'Beach and bay under a blue sky on the Albanian coast'), true);
@@ -57,8 +56,6 @@ const hambourgParc1 = photo('hambourg-parc-1', label('Clarisse devant un ruissea
 const hambourgParc2 = photo('hambourg-parc-2', label('Romain et Clarisse en selfie au bord de l’eau à Hambourg', 'Romain and Clarisse in a selfie by the water in Hamburg'));
 const annecy1 = photo('annecy-1', label('Lac d’Annecy et montagnes enneigées', 'Lake Annecy and snowy mountains'));
 const annecy2 = photo('annecy-2', label('Prairie et sommets au-dessus du lac d’Annecy', 'Meadow and peaks above Lake Annecy'));
-const rampage20221 = photo('rampage-2022-1', label('Scène rouge et lasers au festival Rampage', 'Red stage and lasers at the Rampage festival'));
-const rampage20222 = photo('rampage-2022-2', label('Foule devant la scène à Rampage', 'Crowd in front of the stage at Rampage'));
 const bretagneDunes1 = photo('bretagne-dunes-1', label('Chemin de sable dans les dunes menant à la mer', 'Sandy path through the dunes to the sea'), true);
 const bretagneDunes2 = photo('bretagne-dunes-2', label('Herbes des dunes sous un soleil éclatant', 'Dune grass under a bright sun'), true);
 const dourNuit1 = photo('dour-nuit-1', label('Début de soirée sur le site du festival de Dour', 'Early evening on the Dour festival grounds'));
@@ -80,7 +77,7 @@ export const trips: readonly Trip[] = [
   { place: label('Italie (Rome et Ischia)', 'Italy (Rome and Ischia)'), month: '2026-09', country: 'ITA', area: [13, 41.5], photos: [rome, forio, ischia] },
   { place: label('Loiret'), month: '2026-07', country: 'FRA', area: [2.4, 47.8] },
   { place: label('La Plagne'), month: '2026-01', country: 'FRA', area: [6.7, 45.5], photos: [snowboard, laPlagne1, laPlagne2] },
-  { place: label('Marbella'), month: '2025-11', country: 'ESP', area: [-4.9, 36.5], photos: [marbella1, marbella2, marbella3] },
+  { place: label('Marbella'), month: '2025-11', country: 'ESP', area: [-4.9, 36.5], photos: [marbella2, marbella3] },
   { place: label('Albanie', 'Albania'), month: '2025-09', country: 'ALB', area: [20, 41.2], photos: [albanie, albanie1, albanie2] },
   { place: label('Dordogne et Lot', 'Dordogne and Lot'), month: '2024-08', country: 'FRA', area: [1.3, 44.8], photos: [dordogneLot1, dordogneLot2, dordogneLot3] },
   { place: label('La Rochelle'), month: '2023-12', country: 'FRA', area: [-1.2, 46.2], photos: [laRochelle1, laRochelle2] },
@@ -91,7 +88,7 @@ export const trips: readonly Trip[] = [
   { place: label('Hambourg', 'Hamburg'), month: '2023-06', country: 'DEU', area: [10.4, 53.6], photos: [hambourgParc1, hambourgParc2] },
   { place: label('Rampage (Belgique)', 'Rampage (Belgium)'), month: '2023-03', country: 'BEL', area: [4, 51.1], photos: [rampagePaysage, rampageScene] },
   { place: label('Annecy'), month: '2023-02', country: 'FRA', area: [6, 46], photos: [annecy1, annecy2] },
-  { place: label('Rampage (Belgique)', 'Rampage (Belgium)'), month: '2022-10', country: 'BEL', area: [5.2, 51.1], photos: [rampageIndoor, rampage20221, rampage20222] },
+  { place: label('Rampage (Belgique)', 'Rampage (Belgium)'), month: '2022-10', country: 'BEL', area: [5.2, 51.1], photos: [rampageIndoor] },
   { place: label('Bretagne', 'Brittany'), month: '2022-09', country: 'FRA', area: [-3.8, 48.2], photos: [bretagneDunes1, bretagneDunes2] },
   { place: label('Dour'), month: '2022-07', country: 'BEL', area: [3.8, 50.3], photos: [dour, dourNuit1, dourNuit2] },
   { place: label('Belgique', 'Belgium'), month: '2022-07', country: 'BEL', area: [4.8, 50.5], photos: [belgique1, belgique2] },
