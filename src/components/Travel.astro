@@ -88,7 +88,7 @@ const photoBase = '/media/photos/';
     <li class="fan-card" style={`--r:${f.rot}deg`}>
       <figure class="w-[4rem] bg-column p-1 pb-1.5 shadow-md ring-1 ring-ink/10 sm:w-32 sm:p-2 sm:pb-2">
         <img src={`${photoBase}${f.src}-thumb.webp`} alt={t.alts[i]} width={f.w} height={f.h} loading="lazy" class="aspect-[3/4] w-full object-cover" />
-        <figcaption class="mono mt-1.5 text-center text-[8px] leading-tight text-muted sm:text-[10px]">{t.captions[i]}</figcaption>
+        <figcaption class="mono mt-1.5 text-center text-[8px] leading-tight text-muted sm:text-[10px]">{f.src === 'clarisse-et-moi' ? <span role="img" aria-label={t.captions[i]}>❤️</span> : t.captions[i]}</figcaption>
       </figure>
     </li>
   ))}
