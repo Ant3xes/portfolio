@@ -101,13 +101,13 @@ export const copy = {
       },
       travel: {
         title: 'En voyage',
-        captions: ['Ischia, Italie', 'Forio, Italie', 'Albanie, en van', 'En snowboard', 'Avec Clarisse'],
+        captions: ['Ischia, Italie', 'Forio, Italie', 'Albanie, en van', 'En snowboard', 'À deux ❤️'],
         alts: [
           'Coucher de soleil sur la plage à Ischia',
           'Vespa verte devant une boutique à Forio',
           'Van garé devant les montagnes en Albanie',
           'Romain assis dans la neige avec son snowboard',
-          'Romain et Clarisse devant un coucher de soleil',
+          'À deux devant un coucher de soleil',
         ],
       },
     },
@@ -221,13 +221,13 @@ export const copy = {
       },
       travel: {
         title: 'On the road',
-        captions: ['Ischia, Italy', 'Forio, Italy', 'Albania, by van', 'Snowboarding', 'With Clarisse'],
+        captions: ['Ischia, Italy', 'Forio, Italy', 'Albania, by van', 'Snowboarding', 'Together ❤️'],
         alts: [
           'Sunset over the beach in Ischia',
           'Green Vespa in front of a shop in Forio',
           'A van parked in front of mountains in Albania',
           'Romain sitting in the snow with his snowboard',
-          'Romain and Clarisse in front of a sunset',
+          'The two of us in front of a sunset',
         ],
       },
     },
