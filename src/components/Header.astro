@@ -1,4 +1,5 @@
 ---
+import Vicky from './Vicky.astro';
 import { CV_PATHS, languages, ui, type Lang } from '../i18n/ui';
 
 const { lang, hrefs } = Astro.props as { lang: Lang; hrefs?: Record<Lang, string> };
@@ -12,7 +13,6 @@ const links = [
   { href: anchor('projets'), label: t.nav.projects, icon: 'folder-open' },
   { href: anchor('experience'), label: t.nav.experience, icon: 'briefcase-business' },
   { href: CV_PATHS[lang], label: t.dock.cv, icon: 'file-text' },
-  { href: anchor('voyages'), label: t.slots.travel, icon: 'map-pin' },
 ] as const;
 
 // Tracés Lucide (https://lucide.dev/icons/) — voir /licenses/lucide.txt.
@@ -22,7 +22,6 @@ const icons = {
   'briefcase-business': '<path d="M12 12h.01M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
   'file-text': '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/>',
   mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
-  'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
 };
@@ -46,114 +45,10 @@ const icons = {
     <span class="dock-tip" aria-hidden="true"><span>{languages[alternate]}</span></span>
   </a>
 </nav>
-<div class="theme-guy" aria-hidden="true" hidden></div>
+<Vicky roaming={!hrefs} />
 
 <script>
   const dock = document.querySelector<HTMLElement>('.dock');
-  const button = dock?.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const tip = button?.querySelector('.dock-tip > span');
-  const root = document.documentElement;
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let changing = false;
-
-  function updateLabel() {
-    if (!button || !tip) return;
-    const label = root.dataset.theme === 'light' ? button.dataset.dark! : button.dataset.light!;
-    button.setAttribute('aria-label', label);
-    tip.textContent = label;
-  }
-
-  if (button) {
-    updateLabel();
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      if (changing) return;
-      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      const apply = () => {
-        root.dataset.theme = next;
-        if (meta) meta.content = getComputedStyle(root).getPropertyValue('--color-paper').trim();
-        try { localStorage.setItem('theme', next); } catch { /* Stockage indisponible. */ }
-        updateLabel();
-      };
-      if (reducedMotion.matches || !document.startViewTransition) {
-        apply();
-        return;
-      }
-
-      const { x, y, width, height } = button.getBoundingClientRect();
-      root.style.setProperty('--theme-x', `${x + width / 2}px`);
-      root.style.setProperty('--theme-y', `${y + height / 2}px`);
-      changing = true;
-      try {
-        // Le bonhomme arrive, attrape le levier et tire ; la bascule ne démarre qu'après.
-        await pullLever(x + width / 2, y);
-        root.classList.add('theme-transition');
-        const transition = document.startViewTransition(apply);
-        // Une transition ignorée par le navigateur ne doit pas produire de rejet non géré.
-        void transition.ready.catch(() => {});
-        await transition.finished;
-      } catch {
-        if (root.dataset.theme !== next) apply();
-      } finally {
-        await leave();
-        changing = false;
-        root.classList.remove('theme-transition');
-        root.style.removeProperty('--theme-x');
-        root.style.removeProperty('--theme-y');
-      }
-    });
-  }
-
-  // Bonhomme en pixel art (grille 20 × 18, pixel = 3 px) : deux poses, levier relevé puis tiré.
-  const guy = document.querySelector<HTMLElement>('.theme-guy');
-  const PIXEL = 3;
-  const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
-  type Cell = [number, number, string];
-  function line(x0: number, y0: number, x1: number, y1: number, fill: string): Cell[] {
-    const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-    return Array.from({ length: steps + 1 }, (_, i): Cell => [Math.round(x0 + ((x1 - x0) * i) / steps), Math.round(y0 + ((y1 - y0) * i) / steps), fill]);
-  }
-  function pose(handle: [number, number]): string {
-    const box = (x: number, y: number, w: number, h: number, fill: string): Cell[] =>
-      Array.from({ length: w * h }, (_, i): Cell => [x + (i % w), y + Math.floor(i / w), fill]);
-    const cells: Cell[] = [
-      ...box(4, 0, 4, 1, 'ink'), ...box(4, 1, 4, 3, 'skin'), [5, 2, 'ink'], [7, 2, 'ink'],
-      ...box(4, 4, 4, 6, 'accent'),
-      ...box(4, 10, 2, 6, 'ink'), ...box(6, 10, 2, 6, 'ink'), ...box(3, 16, 3, 2, 'ink'), ...box(6, 16, 3, 2, 'ink'),
-      ...box(12, 16, 5, 2, 'ink'),
-      ...line(14, 15, handle[0], handle[1], 'ink'),
-      ...line(8, 5, handle[0], handle[1], 'skin'),
-      ...box(handle[0] - 1, handle[1] - 1, 2, 2, 'accent'),
-    ];
-    return cells.map(([cx, cy, fill]) => `<rect x="${cx}" y="${cy}" width="1" height="1" class="px-${fill}"/>`).join('');
-  }
-  if (guy) {
-    guy.innerHTML = `<svg viewBox="0 0 20 18" width="${20 * PIXEL}" height="${18 * PIXEL}" shape-rendering="crispEdges">` +
-      `<g class="pose-up">${pose([15, 4])}</g><g class="pose-down">${pose([11, 9])}</g></svg>`;
-  }
-  async function pullLever(centerX: number, buttonTop: number) {
-    if (!guy) return;
-    const left = Math.max(4, Math.min(centerX - 14.5 * PIXEL, innerWidth - 20 * PIXEL - 4));
-    guy.style.left = `${left}px`;
-    guy.style.bottom = `${innerHeight - buttonTop + 6}px`;
-    guy.dataset.pose = 'up';
-    guy.hidden = false;
-    guy.classList.remove('leaving');
-    void guy.offsetWidth;
-    guy.classList.add('arrived');
-    await wait(1000);
-    guy.dataset.pose = 'down';
-    await wait(700);
-  }
-  async function leave() {
-    if (!guy || guy.hidden) return;
-    guy.classList.add('leaving');
-    await wait(450);
-    guy.hidden = true;
-    guy.classList.remove('arrived', 'leaving');
-  }
-
   // Échap masque l'infobulle sans faire perdre le focus au contrôle.
   const actions = dock?.querySelectorAll<HTMLElement>('.dock-action');
   actions?.forEach(action => {
@@ -257,28 +152,9 @@ const icons = {
     .dock-tip { left: auto; right: 0; translate: none; }
     .dock-action:nth-child(-n+4) .dock-tip { left: 0; right: auto; }
   }
-  .theme-guy {
-    position: fixed;
-    z-index: 31;
-    width: 60px;
-    height: 54px;
-    pointer-events: none;
-    view-transition-name: theme-guy;
-    transform-origin: bottom center;
-    translate: 0 70px;
-    opacity: 0;
-  }
-  .theme-guy[hidden] { display: none; }
-  .theme-guy svg { display: block; overflow: visible; }
-  .theme-guy.arrived { translate: 0 0; opacity: 1; transition: translate .5s steps(5), opacity .2s; }
-  .theme-guy.leaving { translate: 0 70px; opacity: 0; transition: translate .45s steps(5), opacity .45s; }
-  .theme-guy :global(.px-ink) { fill: var(--color-ink); }
-  .theme-guy :global(.px-accent) { fill: var(--color-accent); }
-  .theme-guy :global(.px-skin) { fill: #e8b08a; }
-  .theme-guy :global(.pose-down), .theme-guy[data-pose='down'] :global(.pose-up) { display: none; }
-  .theme-guy[data-pose='down'] :global(.pose-down) { display: inline; }
+  :global(html[data-vicky-scene]) .dock-tip { visibility: hidden !important; }
+  .dock-action[data-vicky-press] .dock-icon { scale: .80; translate: 0 .1rem; color: var(--color-accent); }
   @media (prefers-reduced-motion: reduce) {
     .dock-icon { transition: none; }
-    .theme-guy { display: none; }
   }
 </style>

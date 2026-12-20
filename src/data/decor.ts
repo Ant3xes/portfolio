@@ -1,23 +1,23 @@
-// Dessins originaux en trame (motifs définis dans Decor.astro), dessins Openclipart (CC0) passés en noir et blanc, et polaroïds de Romain.
+// Dessins originaux en trame (motifs définis dans Decor.astro), sprites originaux en pixel art, et polaroïds de Romain.
 import logoLR from '../assets/low-record-logo.svg?raw';
-import kart from '../assets/decor/kart.svg?raw';
-import joystick from '../assets/decor/joystick.svg?raw';
-import arcade from '../assets/decor/arcade.svg?raw';
-import lightsaber from '../assets/decor/lightsaber.svg?raw';
-import microphone from '../assets/decor/microphone.svg?raw';
-import suitcase from '../assets/decor/suitcase.svg?raw';
+import gameBoy from '../assets/decor/game-boy.svg?raw';
+import vinylSleeve from '../assets/decor/vinyl-sleeve.svg?raw';
+import pixelDeck from '../assets/decor/platine-pixel.svg?raw';
+import pixelBall from '../assets/decor/pokeball-pixel.svg?raw';
+import pixelHeadphones from '../assets/decor/casque-pixel.svg?raw';
+import pixelPad from '../assets/decor/manette-pixel.svg?raw';
 const S = 'stroke="#16161a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
 const svg = (inner: string) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${inner}</svg>`;
 
-// Dessins Openclipart (CC0), convertis en niveaux de gris : la boîte reprend le rapport largeur / hauteur du dessin.
-const CLIP = { kart, joystick, arcade, lightsaber, microphone, suitcase };
-const RATIO = Object.fromEntries(Object.entries(CLIP).map(([key, raw]) => {
+// La boîte du pixel art reprend le rapport largeur / hauteur du dessin.
+const PIXEL = { gameBoy, vinylSleeve, pixelDeck, pixelBall, pixelHeadphones, pixelPad };
+const RATIO = Object.fromEntries(Object.entries(PIXEL).map(([key, raw]) => {
   const [w, h] = raw.match(/viewBox="([^"]+)"/)![1].split(/[\s,]+/).slice(2).map(Number);
   return [key, w / h];
-})) as Record<keyof typeof CLIP, number>;
+})) as Record<keyof typeof PIXEL, number>;
 
 export const ART = {
-  ...CLIP,
+  ...PIXEL,
   handheld: svg(`<g ${S}>
     <rect x="28" y="8" width="64" height="104" rx="7" fill="url(#d-hl)"/>
     <rect x="35" y="15" width="50" height="42" rx="4" fill="#16161a"/>
@@ -147,7 +147,8 @@ const ANCHOR_ART: Record<ArtKey, [number, number, number]> = {
   gamepad: [50, 28, 0], cruiser: [40, 39, -16], vinyl: [50, 10, 0], cassette: [50, 22, 0], pokeball: [50, 13, 0],
   vader: [50, 9, 0], deathstar: [50, 13, 0], mixer: [50, 17, 0], clapper: [48, 24, -8.5], speaker: [50, 7, 0],
   laptop: [50, 13, 0], logoLR: [50, 22, 0],
-  kart: [50, 6, 0], joystick: [50, 4, 0], arcade: [50, 4, 0], lightsaber: [50, 10, 0], microphone: [50, 4, 0], suitcase: [50, 8, 0],
+  gameBoy: [50, 4, 0], vinylSleeve: [36, 12, 0], pixelDeck: [50, 8, 0],
+  pixelBall: [50, 4, 0], pixelHeadphones: [50, 4, 0], pixelPad: [50, 10, 0],
 };
 // Polaroïds : [URL de la miniature, largeur intrinsèque, hauteur intrinsèque].
 const PHOTOS = {
@@ -165,14 +166,14 @@ const PHOTOS = {
 type Spec = readonly [key: ArtKey | keyof typeof PHOTOS, size: number];
 const LEFT: Spec[] = [
   ['handheld', 112], ['dour', 132], ['turntable', 140], ['deathstar', 118],
-  ['lightsaber', 150], ['faucon', 132], ['logoLR', 130], ['suitcase', 96], ['mixer', 132],
-  ['rampageFestival', 110], ['vader', 116], ['microphone', 62], ['videocam', 130], ['tournage', 96],
+  ['pixelDeck', 126], ['faucon', 132], ['logoLR', 130], ['pixelBall', 96], ['mixer', 132],
+  ['rampageFestival', 110], ['vader', 116], ['pixelHeadphones', 102], ['videocam', 130], ['tournage', 96],
   ['speaker', 112], ['map', 140], ['gamepad', 130], ['pokeball', 112],
 ];
 const RIGHT: Spec[] = [
-  ['rampageScene', 108], ['kart', 150], ['camera', 130], ['vinyl', 124],
-  ['headphones', 116], ['dj', 132], ['arcade', 104], ['cruiser', 136], ['clapper', 128],
-  ['joystick', 104], ['vicky', 108], ['cassette', 126], ['dumbbell', 130],
+  ['rampageScene', 108], ['pixelPad', 122], ['camera', 130], ['vinyl', 124],
+  ['headphones', 116], ['dj', 132], ['gameBoy', 102], ['cruiser', 136], ['clapper', 128],
+  ['vinylSleeve', 118], ['vicky', 108], ['cassette', 126], ['dumbbell', 130],
   ['pogo', 132], ['laptop', 126], ['rampageIndoor', 134],
 ];
 // Variations déterministes (pas de hasard : même rendu à chaque build).
@@ -197,7 +198,7 @@ export function decorSide(side: 'l' | 'r') {
       ? { photo: PHOTOS[key], art: undefined, anchor: [50, 0, 0] }
       : { photo: undefined, art: ART[key], anchor: ANCHOR_ART[key] };
     return {
-      ...visual,
+      ...visual, pixel: Object.hasOwn(PIXEL, key),
       top: index * 94 / (list.length - 1), p: P[i % P.length], size, ratio: isPhoto(key) ? PHOTOS[key][1] / PHOTOS[key][2] : (RATIO as Record<string, number>)[key] ?? 1,
       rot: ROT[(i * 3) % ROT.length], tape: TAPES[i % 3], dur: 7 + i % 5, delay: -(i * 3 % 11), fx: FX[i % FX.length], fy: FY[i % FY.length], fr: FR[i % FR.length],
       ta: angle + TA[i % TA.length], tx, ty, tw: Math.max(34, Math.min(56, Math.round(size * 0.38))),
