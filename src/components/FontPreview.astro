@@ -5,21 +5,23 @@ const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
 const fonts = [
   ['instrument-serif', 'Instrument Serif'],
-  ['geist-pixel', 'Geist Pixel'],
-  ['gloria-hallelujah', 'Gloria Hallelujah'],
-  ['archivo-black', 'Archivo Black'],
-  ['caveat', 'Caveat'],
-  ['bricolage-grotesque', 'Bricolage Grotesque'],
   ['syne', 'Syne'],
-  ['unbounded', 'Unbounded'],
-  ['fraunces', 'Fraunces'],
-  ['bungee', 'Bungee'],
+  ['dm-serif-display', 'DM Serif Display'],
+  ['gloock', 'Gloock'],
+  ['young-serif', 'Young Serif'],
+  ['familjen-grotesk', 'Familjen Grotesk'],
 ];
 const textFonts = [
   ['dm-sans', 'DM Sans'],
   ['source-serif-4', 'Source Serif 4'],
   ['ibm-plex-sans', 'IBM Plex Sans'],
   ['public-sans', 'Public Sans'],
+  ['bricolage-grotesque', 'Bricolage Grotesque'],
+  ['plus-jakarta-sans', 'Plus Jakarta Sans'],
+  ['space-grotesk', 'Space Grotesk'],
+  ['figtree', 'Figtree'],
+  ['nunito', 'Nunito'],
+  ['outfit', 'Outfit'],
 ];
 ---
 <aside id="font-preview" hidden data-error={fr ? 'Police indisponible. Réessayez.' : 'Font unavailable. Try again.'}>
