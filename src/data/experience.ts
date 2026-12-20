@@ -20,7 +20,7 @@ export const jobs: Job[] = [
     period: { fr: 'nov. 2026 – aujourd’hui', en: 'Nov 2026 – present' },
     company: 'Freelance',
     role: { fr: 'Développeur freelance', en: 'Freelance developer' },
-    place: 'Châtillon, Île-de-France, France',
+    place: 'Paris, France',
     summary: {
       fr: 'Activité de développement web full-stack en freelance, en sous-traitance ou en renfort d\'équipe pour des ESN, agences et freelances, au forfait ou en régie.',
       en: 'Full-stack web development as a freelancer, subcontracting or reinforcing teams for IT services firms, agencies and freelancers, fixed-price or time & materials.',
