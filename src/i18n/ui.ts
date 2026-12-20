@@ -19,11 +19,11 @@ export const ui = {
     intro: [
       'Développeur depuis 2017, aujourd’hui à mon compte.',
       'J’ai travaillé dans la finance, les services et l’édition de logiciels : automatisation, intégration d’API, interfaces web et services cloud.',
-      'Je propose des sites et des applications web sur mesure, du cadrage à la mise en ligne, ou du renfort dans une équipe existante. Je m’occupe aussi du suivi après la livraison.',
+      'Je développe des sites et des applications web sur mesure avec React, Next.js et Supabase. Je m’appuie aussi sur mon expérience en Java côté serveur et en automatisation avec Python. Claude Code et Codex m’assistent dans le développement. J’ai mis en place un environnement avec Hermes Agent et créé Hermes HQ, un tableau de bord pour suivre le travail de mes agents.',
     ],
-    available: 'Disponible pour des missions freelance',
+    available: 'Disponible',
     info: {
-      place: 'Châtillon / Paris, France',
+      place: 'Paris, France',
       clock: 'Heure à Paris :',
       age: (years: number) => `${years} ${years === 1 ? 'an' : 'ans'}`,
     },
@@ -31,7 +31,6 @@ export const ui = {
     offers: {
       title: 'Offre',
       gets: 'Ce que vous obtenez',
-      example: 'Exemple dans le portfolio',
       work: [
         {
           title: 'Projet au forfait',
@@ -42,7 +41,6 @@ export const ui = {
             'Des points d’étape pour voir l’avancement et ajuster',
             'Une documentation de passation',
           ],
-          project: 'la-cotriade',
         },
         {
           title: 'Mission en régie',
@@ -53,22 +51,12 @@ export const ui = {
             'Un suivi clair de ce qui avance, semaine après semaine',
             'Une durée adaptable selon l’évolution du besoin',
           ],
-          project: 'pdf-to-csv',
         },
       ],
       terms: {
         title: 'Modalités',
         items: ['À distance ou sur site en Île-de-France', 'Disponibilité : à discuter ensemble', 'Démarrage : après un premier échange'],
         button: 'Me contacter',
-      },
-      process: {
-        title: 'Comment je travaille',
-        steps: [
-          { title: 'Appel', text: 'On fait connaissance et on parle de votre besoin.' },
-          { title: 'Devis ou cadrage', text: 'Je chiffre un forfait ou je cadre la mission.' },
-          { title: 'Livraisons régulières', text: 'Vous voyez le travail avancer par petites étapes.' },
-          { title: 'Mise en ligne et suivi', text: 'Je publie, puis j’assure la maintenance.' },
-        ],
       },
     },
     contact: {
@@ -102,11 +90,11 @@ export const ui = {
     intro: [
       'Developer since 2017, now working for myself.',
       'I’ve worked in finance, services and software publishing: automation, API integration, web interfaces and cloud services.',
-      'I offer custom websites and web apps, from scoping to going live, or extra hands inside an existing team. I also look after things once delivered.',
+      'I build custom websites and web apps with React, Next.js and Supabase. I also draw on my experience with server-side Java and Python automation. I use Claude Code and Codex to assist with development. I set up an environment with Hermes Agent and built Hermes HQ, a dashboard to track my agents’ work.',
     ],
-    available: 'Available for freelance missions',
+    available: 'Available',
     info: {
-      place: 'Châtillon / Paris, France',
+      place: 'Paris, France',
       clock: 'Paris time:',
       age: (years: number) => `${years} ${years === 1 ? 'year' : 'years'} old`,
     },
@@ -114,7 +102,6 @@ export const ui = {
     offers: {
       title: 'Services',
       gets: 'What you get',
-      example: 'Example from the portfolio',
       work: [
         {
           title: 'Fixed-price project',
@@ -125,7 +112,6 @@ export const ui = {
             'Regular check-ins to see progress and adjust',
             'Handover documentation',
           ],
-          project: 'la-cotriade',
         },
         {
           title: 'Time & materials engagement',
@@ -136,22 +122,12 @@ export const ui = {
             'A clear view of what moves forward, week after week',
             'A duration that adapts as your needs change',
           ],
-          project: 'pdf-to-csv',
         },
       ],
       terms: {
         title: 'Terms',
         items: ['Remote or on site in Île-de-France', 'Availability: to be discussed together', 'Start: after a first conversation'],
         button: 'Get in touch',
-      },
-      process: {
-        title: 'How I work',
-        steps: [
-          { title: 'Call', text: 'We get to know each other and talk about your need.' },
-          { title: 'Quote or scoping', text: 'I price a fixed project or scope the engagement.' },
-          { title: 'Regular deliveries', text: 'You see the work move forward in small steps.' },
-          { title: 'Go-live and follow-up', text: 'I ship it, then handle maintenance.' },
-        ],
       },
     },
     contact: {

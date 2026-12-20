@@ -13,8 +13,6 @@ export const URLS = {
 export const copy = {
   fr: {
     projects: {
-      lead: 'Quatre réalisations, expliquées simplement : le problème, ce qui a été livré, les outils.',
-      open: 'Voir le projet',
       back: 'Tous les projets',
       problem: 'Le problème',
       delivered: 'Ce qui a été livré',
@@ -26,7 +24,6 @@ export const copy = {
       contactLead: 'Un besoin du même genre ? Écrivez-moi.',
     },
     experience: {
-      lead: 'Ce que j’ai fait à chaque poste, et avec quelles technos.',
       education: 'Formation',
     },
     lowrecord: {
@@ -116,7 +113,6 @@ export const copy = {
     },
     stack: {
       title: 'Stack',
-      lead: 'Les technos que j’ai utilisées en projet ou en poste.',
       all: 'Tout',
       filterLabel: 'Filtrer par famille',
     },
@@ -137,8 +133,6 @@ export const copy = {
   },
   en: {
     projects: {
-      lead: 'Four pieces of work, explained simply: the problem, what was delivered, the tools.',
-      open: 'See the project',
       back: 'All projects',
       problem: 'The problem',
       delivered: 'What was delivered',
@@ -150,7 +144,6 @@ export const copy = {
       contactLead: 'Need something similar? Write to me.',
     },
     experience: {
-      lead: 'What I did in each role, and with which technologies.',
       education: 'Education',
     },
     lowrecord: {
@@ -240,7 +233,6 @@ export const copy = {
     },
     stack: {
       title: 'Stack',
-      lead: 'Technologies I have used on projects or in jobs.',
       all: 'All',
       filterLabel: 'Filter by family',
     },

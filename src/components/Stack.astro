@@ -7,7 +7,6 @@ const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].stack;
 const filters = [{ id: 'all', label: c.all }, ...stackGroups.map(({ id, label }) => ({ id, label: label[lang] }))];
 ---
-<p class="mt-3 text-muted">{c.lead}</p>
 <div data-stack class="mt-5">
   <div role="group" aria-label={c.filterLabel} hidden data-tabs class="relative flex-wrap gap-1 rounded-lg border border-line bg-column p-1.5">
     <span aria-hidden="true" data-pill class="pointer-events-none absolute top-0 left-0 origin-top-left rounded-md bg-ink"></span>

@@ -26,6 +26,9 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
         <span class="whitespace-nowrap"><span aria-hidden="true">· </span>{t.info.clock} <ParisClock client:only="react"><span slot="fallback">–:–</span></ParisClock></span>
         {age !== undefined && <span class="whitespace-nowrap" data-age><span aria-hidden="true">· </span>{t.info.age(age)}</span>}
       </p>
+      <a href="#contact" class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line bg-column px-2.5 py-0.5 text-xs font-medium text-ink hover:border-accent hover:underline underline-offset-4">
+        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{t.available}
+      </a>
     </div>
   </div>
 
@@ -34,9 +37,6 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
     <div class="mt-2 space-y-2 text-sm leading-relaxed text-muted sm:text-base">
       {t.intro.slice(1).map(sentence => <p>{sentence}</p>)}
     </div>
-    <a href="#contact" class="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink hover:underline underline-offset-4">
-      <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>{t.available}
-    </a>
   </div>
 
 </section>
