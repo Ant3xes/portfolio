@@ -20,6 +20,6 @@ test('chaque photo est rattachée à un seul voyage et a une version WebP et une
   }
 });
 
-test('aucun voyage ne dépasse 5 photos', () => {
-  for (const trip of trips) assert.ok((trip.photos?.length ?? 0) <= 5, trip.place.fr);
+test('aucun voyage ne dépasse 4 photos', () => {
+  for (const trip of trips) assert.ok((trip.photos?.length ?? 0) <= 4, trip.place.fr);
 });
