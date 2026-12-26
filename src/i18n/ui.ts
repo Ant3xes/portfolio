@@ -31,6 +31,19 @@ export const ui = {
     },
     photoAlt: 'Portrait de Romain Pereira',
     photoSwap: 'Changer de photo',
+    game: {
+      label: 'Mini-jeu de foot : Romain contre Mbappé',
+      canvas: 'Terrain de foot. Flèches ou ZQSD pour diriger Romain, Échap pour sortir.',
+      hint: 'Premier à 3 buts. Flèches, ZQSD ou le doigt sur le terrain ; Échap pour sortir.',
+      play: 'Jouer',
+      pause: 'Pause',
+      resume: 'Reprendre',
+      replay: 'Rejouer',
+      paused: 'En pause',
+      goal: 'But de',
+      win: 'Gagné !',
+      lose: 'Mbappé gagne',
+    },
     offers: {
       title: 'Offre',
       work: [
@@ -99,6 +112,19 @@ export const ui = {
     },
     photoAlt: 'Portrait of Romain Pereira',
     photoSwap: 'Switch photo',
+    game: {
+      label: 'Football mini game: Romain vs Mbappé',
+      canvas: 'Football pitch. Arrow keys or WASD to move Romain, Escape to leave.',
+      hint: 'First to 3 goals. Arrows, WASD or your finger on the pitch; Esc to leave.',
+      play: 'Play',
+      pause: 'Pause',
+      resume: 'Resume',
+      replay: 'Play again',
+      paused: 'Paused',
+      goal: 'Goal by',
+      win: 'You win!',
+      lose: 'Mbappé wins',
+    },
     offers: {
       title: 'Services',
       work: [

@@ -3,6 +3,7 @@ import { ui, type Lang } from '../i18n/ui';
 import { copy } from '../data/copy';
 import Header from './Header.astro';
 import Intro from './Intro.astro';
+import FootballGame from './FootballGame.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 import Projects from './Projects.astro';
@@ -20,6 +21,7 @@ const t = ui[lang];
   <Header lang={lang} />
 
   <main id="main">
+    <FootballGame lang={lang} />
     <Intro lang={lang} />
 
     <!-- Offres -->
