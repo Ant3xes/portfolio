@@ -53,13 +53,13 @@ const photoBase = '/media/photos/';
         const px = (x / 680) * 100;
         const py = (y / 530) * 100;
         return (
-          <li class="pin" data-has-photos={trip.photos ? '' : undefined} style={`--x:${px.toFixed(2)}%;--y:${py.toFixed(2)}%;--below:${py < 50 ? 1 : 0}`}>
+          <li class="pin" data-has-photos={trip.photos ? '' : undefined} style={`--x:${px.toFixed(2)}%;--y:${py.toFixed(2)}%;--below:${py < 50 ? 1 : 0};--right:${px > 50 ? 1 : 0}`}>
             <button type="button" class="pin-dot" aria-expanded="false" aria-controls={`trip-card-${i}`} aria-label={`${trip.place[lang]} — ${when(trip)}`}><span aria-hidden="true"></span></button>
             <div class="pin-card" id={`trip-card-${i}`} role="group" aria-label={`${trip.place[lang]} — ${when(trip)}`}>
               <p class="text-sm font-semibold leading-snug">{trip.place[lang]}</p>
               <p class="mono mt-0.5 text-[11px] text-muted"><time datetime={trip.month}>{when(trip)}</time></p>
               {trip.photos && (
-                <div class="pin-photos mt-2" data-count={trip.photos.length}>
+                <div class="pin-photos mt-2">
                   {trip.photos.map(photo => (
                     <a class="travel-photo block overflow-hidden rounded-md" href={`${photoBase}${photo.file}.webp`} target="_blank" rel="noopener">
                       <img src={`${photoBase}${photo.file}-thumb.webp`} alt={photo.alt[lang]} width={photo.width} height={photo.height} loading="lazy" decoding="async" class="block aspect-square w-full object-cover" />
@@ -124,26 +124,26 @@ const photoBase = '/media/photos/';
   .pin-dot:hover span, .pin-dot:focus-visible span, .pin[data-open] .pin-dot span { transform: scale(1.35); }
   .pin-dot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 0; }
   .pin-card {
-    position: absolute; z-index: 10; width: min(17rem, calc(100% - 1rem));
-    left: clamp(.5rem, calc(var(--x) - 8.5rem), calc(100% - 17.5rem));
+    position: absolute; z-index: 10; width: var(--w);
+    left: clamp(.5rem, calc(var(--x) - var(--w) / 2), calc(100% - var(--w) - .5rem));
+    --thumb: 5rem; --pad: 1.5rem; --w: min(17rem, calc(100% - 1rem));
     top: calc(var(--y) + 1rem);
     padding: .75rem; border-radius: .75rem;
     background: var(--color-column); border: 1px solid var(--color-ink);
     box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-ink) 85%, transparent);
     visibility: hidden; opacity: 0; transform: translateY(4px);
   }
+  .pin[data-has-photos] .pin-card { --w: calc(2 * var(--thumb) + .375rem + var(--pad) + 2px); }
   .pin[style*='--below:0'] .pin-card { top: auto; bottom: calc(100% - var(--y) + 1rem); }
   .pin-dot:hover + .pin-card, .pin-card:hover, .pin-dot:focus-visible + .pin-card, .pin[data-open] .pin-card { visibility: visible; opacity: 1; transform: none; }
-  .pin-photos { display: grid; gap: .375rem; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
-  .pin-photos[data-count='1'] { grid-template-columns: 6rem; }
-  .pin-photos[data-count='2'] { grid-template-columns: repeat(2, 6rem); }
-  .pin-photos[data-count='3'] { grid-template-columns: repeat(3, 1fr); }
-  .pin-photos[data-count='4'] { grid-template-columns: repeat(4, 1fr); }
-  .pin-photos[data-count='5'] { grid-template-columns: repeat(5, 1fr); gap: .25rem; }
-  /* Sur téléphone, la carte est basse : vignettes à la taille « 5 par ligne » quel que soit leur nombre. */
-  @media (max-width: 420px) {
-    .pin-card { left: .5rem; }
-    .pin-photos[data-count] { grid-template-columns: repeat(5, 1fr); gap: .25rem; }
+  .pin-photos { display: grid; gap: .375rem; grid-template-columns: repeat(2, var(--thumb)); }
+  /* Sur les petits écrans, la carte est trop basse pour ouvrir la fiche au-dessus ou sous le point :
+     elle se place du côté opposé, centrée en hauteur. */
+  @media (max-width: 767px) {
+    .pin[style] .pin-card { top: 50%; bottom: auto; translate: 0 -50%; left: .5rem; padding: .5rem; --pad: 1rem; --thumb: min(4.5rem, 18vw, 22vw - 1rem); }
+    .pin[style*='--right:0'] .pin-card[id] { left: auto; right: .5rem; }
+    .pin[data-has-photos] .pin-card[id] { --w: max(10rem, calc(2 * var(--thumb) + .375rem + var(--pad) + 2px)); }
+    .pin-photos { justify-content: center; }
   }
   .travel-photo:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
