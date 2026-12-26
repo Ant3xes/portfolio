@@ -35,9 +35,9 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
 
   <div class="mt-6 border-t border-line pt-5">
     <p class="text-lg font-medium">{t.intro[0]}</p>
-    <div class="mt-2 space-y-2 text-sm leading-relaxed text-muted sm:text-base">
-      {t.intro.slice(1).map(sentence => <p>{sentence}</p>)}
-    </div>
+    <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted sm:text-base">
+      {t.intro.slice(1).map(point => <li>{point}</li>)}
+    </ul>
   </div>
 
 </section>
@@ -65,15 +65,17 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
       const img = photos[index]!;
       if (!img.naturalWidth) return;
       const { x, y, zoom } = frames[index];
-      const ratio = w / h;
-      let sw = img.naturalWidth;
-      let sh = sw / ratio;
-      if (sh > img.naturalHeight) { sh = img.naturalHeight; sw = sh * ratio; }
-      sw /= zoom;
-      sh /= zoom;
+      // Image entière placée en coordonnées du cadre : avec un srcset 2x, naturalWidth ne compte pas
+      // les pixels réels, un rectangle source découperait un quart de la photo.
+      const cover = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      const dw = img.naturalWidth * cover;
+      const dh = img.naturalHeight * cover;
+      // object-position puis scale() depuis le centre du cadre, comme en CSS.
+      const left = w / 2 + ((w - dw) * x - w / 2) * zoom;
+      const top = h / 2 + ((h - dh) * y - h / 2) * zoom;
       ctx.save();
       if (clip) { ctx.beginPath(); ctx.rect(0, clip[0], w, clip[1] - clip[0]); ctx.clip(); }
-      ctx.drawImage(img, (img.naturalWidth - sw) * x, (img.naturalHeight - sh) * y, sw, sh, 0, 0, w, h);
+      ctx.drawImage(img, left, top, dw * zoom, dh * zoom);
       ctx.restore();
     };
     const scanlines = (w: number, h: number, colors: (typeof palette)[number], alpha: number, clip?: [number, number]) => {
@@ -101,10 +103,9 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
       busy = true;
       clearTimeout(auto);
       if (reducedMotion.matches || document.hidden) { settle(); return; }
-      const rect = portrait.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const w = Math.round(rect.width);
-      const h = Math.round(rect.height);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -30,6 +30,7 @@ NAMES = {
     "faucon_milllenium_lego": "faucon-millenium-lego",
     "groupe_low_record_samplifire": "low-record-groupe-samplifire",
     "italie_forio": "italie-forio",
+    "kart": "kart",
     "moi_dj_necklow": "dj-necklow-neon",
     "moi_snowboard": "snowboard",
     "plage_italie_ischia": "italie-plage-ischia",

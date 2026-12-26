@@ -18,8 +18,10 @@ export const ui = {
     role: { prefix: 'Développeur', separator: ' ', suffixes: ['web freelance', 'React & Next.js', 'full-stack'], label: 'Développeur web freelance full-stack (React & Next.js)' },
     intro: [
       'Développeur depuis 2017, aujourd’hui à mon compte.',
-      'J’ai travaillé dans la finance, les services et l’édition de logiciels : automatisation, intégration d’API, interfaces web et services cloud.',
-      'Je développe des sites et des applications web sur mesure avec React, Next.js et Supabase. Je m’appuie aussi sur mon expérience en Java côté serveur et en automatisation avec Python. Claude Code et Codex m’assistent dans le développement. J’ai mis en place un environnement avec Hermes Agent et créé Hermes HQ, un tableau de bord pour suivre le travail de mes agents.',
+      'Parcours : finance, services et édition de logiciels.',
+      'Web : sites et applications sur mesure avec React, Next.js et Supabase.',
+      'Serveur et automatisation : Java et Python.',
+      'IA : développement assisté par Claude Code et Codex, et Hermes HQ, mon tableau de bord pour suivre mes agents.',
     ],
     available: 'Disponible',
     info: {
@@ -90,8 +92,10 @@ export const ui = {
     role: { prefix: 'Developer', separator: ' — ', suffixes: ['freelance web', 'React & Next.js', 'full-stack'], label: 'Freelance full-stack web developer (React & Next.js)' },
     intro: [
       'Developer since 2017, now working for myself.',
-      'I’ve worked in finance, services and software publishing: automation, API integration, web interfaces and cloud services.',
-      'I build custom websites and web apps with React, Next.js and Supabase. I also draw on my experience with server-side Java and Python automation. I use Claude Code and Codex to assist with development. I set up an environment with Hermes Agent and built Hermes HQ, a dashboard to track my agents’ work.',
+      'Background: finance, services and software publishing.',
+      'Web: custom websites and apps with React, Next.js and Supabase.',
+      'Server side and automation: Java and Python.',
+      'AI: development assisted by Claude Code and Codex, and Hermes HQ, my dashboard to track my agents.',
     ],
     available: 'Available',
     info: {

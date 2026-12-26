@@ -35,13 +35,14 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 ## Low Record
 
 - Logo : fichiers fournis par Romain (`2025_logo_LR_blanc.svg`, passé en `currentColor` pour suivre le thème).
-- Miniatures des vidéos : vignettes YouTube officielles (`i.ytimg.com`) des vidéos D6AO5IActOU et pBLlyBSjW5U, converties en WebP 640 × 360. Titres relevés via oEmbed.
-- Miniatures des interviews : visuels de Low Record (SHRQ, Redstain, « Fromage ou Bass Music ? », vignette publique du post [DTf7mQyDWEJ](https://www.instagram.com/p/DTf7mQyDWEJ/)), convertis en WebP.
+- Miniatures des vidéos : vignettes YouTube officielles (`i.ytimg.com`) de la vidéo D6AO5IActOU, converties en WebP 640 × 360. Titres relevés via oEmbed.
+- Miniatures des interviews : visuels de Low Record (SHRQ, « Fromage ou Bass Music ? », vignette publique du post [DTf7mQyDWEJ](https://www.instagram.com/p/DTf7mQyDWEJ/)), convertis en WebP.
 - Chiffres de la chaîne : YouTube Data API v3 (lecture seule), relevé du 20/12/2026 dans `src/data/low-record-stats.json`.
 - Logos YouTube, Instagram, SoundCloud et Spotify : [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0).
 
 ## Passions
 
+- Photo de kart (`kart-thumb.webp`) : photo fournie par Romain (tirage encadré), recadrée à l’intérieur du cadre, redressée et passée par `scripts/optimize-media.py` (WebP, métadonnées retirées).
 - Sprites de consoles (`console-*.png`) : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT), sauf Xbox One, Switch et Xbox Series X (dessins originaux pour le portfolio). Taille maximale : 16 px.
 - Sprites des cartouches Pokémon : faces avant des éditions nord-américaines (édition espagnole pour Violet, seule face avant disponible), issues de LaunchBox Games Database et réduites en PNG transparents de 64 × 64 px : [Jaune](https://gamesdb.launchbox-app.com/games/details/2237-pokmon-yellow-version), [Émeraude](https://gamesdb.launchbox-app.com/games/details/2243-pokemon-emerald-version), [Vert Feuille](https://gamesdb.launchbox-app.com/games/details/2193-pokemon-leafgreen-version), [Diamant](https://gamesdb.launchbox-app.com/games/details/1493-pokemon-diamond-version), [Platine](https://gamesdb.launchbox-app.com/games/details/2245-pokmon-platinum-version), [Noire](https://gamesdb.launchbox-app.com/games/details/2248-pokemon-black-version), [Rubis Oméga](https://gamesdb.launchbox-app.com/games/details/22928-pokemon-omega-ruby), [Let's Go Pikachu](https://gamesdb.launchbox-app.com/games/details/107867-pokemon-lets-go-pikachu), [Épée](https://gamesdb.launchbox-app.com/games/details/122520-pokmon-sword), [Violet](https://gamesdb.launchbox-app.com/games/details/163315-pokmon-violet), [Donjon Mystère : Explorateurs du Ciel](https://gamesdb.launchbox-app.com/games/details/20818-pokmon-mystery-dungeon-explorers-of-sky). Les visuels restent la propriété de leurs ayants droit.
 - Pochettes : miniatures Spotify oEmbed des albums [Ten Days](https://open.spotify.com/album/3DQueEd1Ft9PHWgovDzPKh), [Currents](https://open.spotify.com/album/79dL7FLiJFOO0EoehUHQBv), [Testing](https://open.spotify.com/album/3MATDdrpHmQCmuOcozZjDa) et [A Momentary Lapse of Reason](https://open.spotify.com/album/1tWgv9v78StWukBRBVNyxA) (remastérisé en 2011), converties en WebP de 300 × 300 px. Lecteurs Spotify officiels, chargés au clic.

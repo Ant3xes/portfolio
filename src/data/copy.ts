@@ -45,10 +45,8 @@ export const copy = {
       channel: 'Chaîne YouTube',
       instagram: 'Instagram',
       videosTitle: 'À l’écran',
-      itwTitle: 'Interviews',
       itwOpen: 'Voir sur Instagram',
-      itw: ['Interview SHRQ', 'Interview Redstain'],
-      itwAlt: ['Miniature de l’interview SHRQ', 'Miniature de l’interview Redstain'],
+      itw: 'Interview SHRQ',
       momentsTitle: 'Sur le terrain',
       photos: {
         equipe: 'L’équipe Low Record devant la bannière',
@@ -64,9 +62,6 @@ export const copy = {
         text: 'Fan de Pokémon, Battlefield, Halo et Final Fantasy. Des consoles portables aux consoles de salon, depuis le début des années 2000.',
         timeline: 'Frise des consoles',
         pokemon: 'Pokémon',
-        pokemonText: 'Quelques jeux que j’ai faits :',
-        pokemonGames: ['Jaune', 'Rouge Feu', 'Émeraude', 'Platine', 'Noir'],
-        pokemonMore: 'et aussi Rubis Oméga, Épée, Violet.',
         credit: 'Sprites © leurs éditeurs, repris à titre décoratif ; sources dans docs/credits.md.',
       },
       starwars: {
@@ -77,7 +72,7 @@ export const copy = {
       gym: {
         title: 'Sport',
         text: 'De la musculation, du karting et du tennis.',
-        alt: 'Petit kart en pixel art',
+        alt: 'Pilote casqué au volant d’un kart, devant deux personnes debout',
       },
       music: {
         title: 'Musique',
@@ -165,10 +160,8 @@ export const copy = {
       channel: 'YouTube channel',
       instagram: 'Instagram',
       videosTitle: 'On screen',
-      itwTitle: 'Interviews',
       itwOpen: 'View on Instagram',
-      itw: ['SHRQ interview', 'Redstain interview'],
-      itwAlt: ['Thumbnail of the SHRQ interview', 'Thumbnail of the Redstain interview'],
+      itw: 'SHRQ interview',
       momentsTitle: 'On the ground',
       photos: {
         equipe: 'The Low Record team in front of the banner',
@@ -184,9 +177,6 @@ export const copy = {
         text: 'A fan of Pokémon, Battlefield, Halo and Final Fantasy. From handhelds to home consoles, since the early 2000s.',
         timeline: 'Console timeline',
         pokemon: 'Pokémon',
-        pokemonText: 'A few of the games I have played:',
-        pokemonGames: ['Yellow', 'FireRed', 'Emerald', 'Platinum', 'Black'],
-        pokemonMore: 'and also Omega Ruby, Sword, Violet.',
         credit: 'Sprites © their publishers, used as decoration; sources in docs/credits.md.',
       },
       starwars: {
@@ -197,7 +187,7 @@ export const copy = {
       gym: {
         title: 'Sport',
         text: 'Weight training, karting and tennis.',
-        alt: 'Small pixel-art go-kart',
+        alt: 'Helmeted driver at the wheel of a go-kart, with two people standing behind',
       },
       music: {
         title: 'Music',
