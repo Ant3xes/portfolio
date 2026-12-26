@@ -66,13 +66,6 @@ export const ART = {
     <rect x="28" y="54" width="64" height="12" rx="3" fill="url(#d-hl)"/>
     <rect x="16" y="28" width="16" height="64" rx="4" fill="#16161a"/><rect x="6" y="38" width="10" height="44" rx="3" fill="url(#d-ht)"/>
     <rect x="88" y="28" width="16" height="64" rx="4" fill="#16161a"/><rect x="104" y="38" width="10" height="44" rx="3" fill="url(#d-ht)"/></g>`),
-  cruiser: svg(`<g ${S}>
-    <path d="M4 60L92 34L112 52V68L92 86Z" fill="url(#d-ht)"/>
-    <path d="M4 60L112 60M30 52L92 40M30 68L92 80" fill="none" stroke-width="1.5"/>
-    <path d="M84 40V24H100V46" fill="#fff"/><rect x="82" y="17" width="20" height="7" rx="1" fill="#16161a"/>
-    <rect x="94" y="52" width="14" height="16" fill="#16161a"/>
-    <path d="M112 56h6M112 64h6" stroke="#96969c" stroke-width="3"/>
-    <circle cx="60" cy="60" r="4" fill="#fff"/></g>`),
   map: svg(`<g ${S}>
     <path d="M8 18L42 12L78 20L112 14V102L78 108L42 100L8 106Z" fill="#efeff0"/>
     <path d="M42 12V100M78 20V108" fill="none" stroke-width="1.2" opacity=".6"/>
@@ -97,17 +90,6 @@ export const ART = {
     <path d="M12 62H108" fill="none" stroke-width="5"/>
     <circle cx="60" cy="62" r="14" fill="#fff"/><circle cx="60" cy="62" r="6" fill="url(#d-hl)"/>
     <path d="M30 36A38 38 0 0 1 48 24" fill="none" stroke="#fff" stroke-width="3.5"/></g>`),
-  vader: svg(`<g ${S}>
-    <path d="M22 76C18 30 46 10 60 10C74 10 102 30 98 76L90 98L76 110H44L30 98Z" fill="#16161a"/>
-    <path d="M30 56Q60 44 90 56L86 74Q60 66 34 74Z" fill="url(#d-ht)"/>
-    <path d="M52 78L60 90L68 78" fill="#fff"/>
-    <path d="M44 98h32M48 104h24" fill="none" stroke="#fff" stroke-width="2.4"/>
-    <path d="M36 28Q46 18 56 16" fill="none" stroke="#fff" stroke-width="3"/></g>`),
-  deathstar: svg(`<g ${S}>
-    <circle cx="60" cy="62" r="48" fill="url(#d-hl)"/>
-    <path d="M13 66Q60 76 107 60" fill="none" stroke-width="3"/>
-    <circle cx="82" cy="40" r="12" fill="#fff"/><circle cx="82" cy="40" r="6" fill="url(#d-ht)"/>
-    <path d="M24 92Q40 100 56 98M30 28Q38 22 48 22" fill="none" stroke-width="1.4"/></g>`),
   mixer: svg(`<g ${S}>
     <rect x="8" y="20" width="104" height="82" rx="6" fill="url(#d-hl)"/>
     <circle cx="32" cy="38" r="8" fill="#16161a"/><circle cx="60" cy="38" r="8" fill="#16161a"/><circle cx="88" cy="38" r="8" fill="#16161a"/>
@@ -115,12 +97,6 @@ export const ART = {
     <path d="M30 54V86M60 54V86M90 54V86" fill="none" stroke-width="3"/>
     <rect x="23" y="62" width="14" height="8" rx="2" fill="#fff"/><rect x="53" y="74" width="14" height="8" rx="2" fill="#fff"/><rect x="83" y="58" width="14" height="8" rx="2" fill="#65656b"/>
     <rect x="42" y="92" width="36" height="6" rx="2" fill="#16161a"/></g>`),
-  clapper: svg(`<g ${S}>
-    <rect x="12" y="50" width="96" height="56" rx="4" fill="url(#d-hl)"/>
-    <path d="M12 66h96M12 82h96M44 50l-8 16M76 50l-8 16" fill="none" stroke-width="1.6"/>
-    <path d="M10 26L104 12L110 34L16 46Z" fill="#16161a"/>
-    <path d="M30 43l8 -26M54 40l8 -26M78 37l8 -26" stroke="#fff" stroke-width="7" fill="none"/>
-    <path d="M10 26L104 12L110 34L16 46Z" fill="none"/></g>`),
   speaker: svg(`<g ${S}>
     <rect x="22" y="8" width="76" height="104" rx="8" fill="url(#d-hl)"/>
     <circle cx="60" cy="34" r="12" fill="#16161a"/><circle cx="60" cy="34" r="5" fill="url(#d-ht)"/>
@@ -144,8 +120,8 @@ export type Tape = 'yellow' | 'beige' | 'lavender';
 const ANCHOR_ART: Record<ArtKey, [number, number, number]> = {
   handheld: [50, 7, 0], turntable: [50, 12, 0], camera: [46, 25, 0],
   dumbbell: [50, 45, 0], videocam: [58, 32, 0], map: [50, 13, 0], headphones: [50, 25, 0],
-  gamepad: [50, 28, 0], cruiser: [40, 39, -16], vinyl: [50, 10, 0], cassette: [50, 22, 0], pokeball: [50, 13, 0],
-  vader: [50, 9, 0], deathstar: [50, 13, 0], mixer: [50, 17, 0], clapper: [48, 24, -8.5], speaker: [50, 7, 0],
+  gamepad: [50, 28, 0], vinyl: [50, 10, 0], cassette: [50, 22, 0], pokeball: [50, 13, 0],
+  mixer: [50, 17, 0], speaker: [50, 7, 0],
   laptop: [50, 13, 0], logoLR: [50, 22, 0],
   gameBoy: [50, 4, 0], vinylSleeve: [36, 12, 0], pixelDeck: [50, 8, 0],
   pixelBall: [50, 4, 0], pixelHeadphones: [50, 4, 0], pixelPad: [50, 10, 0],
@@ -161,18 +137,22 @@ const PHOTOS = {
   rampageFestival: ['/media/photos/rampage-festival-paysage-thumb.webp', 450, 600],
   rampageIndoor: ['/media/photos/rampage-indoor-thumb.webp', 600, 450],
   vicky: ['/media/photos/vicky-2-thumb.webp', 450, 600],
+  lisbonne: ['/media/photos/lisbonne-thumb.webp', 600, 450],
+  albanie: ['/media/photos/albanie-2-thumb.webp', 450, 600],
+  venise: ['/media/photos/venise-thumb.webp', 600, 450],
+  annecy: ['/media/photos/annecy-1-thumb.webp', 600, 450],
 } as const;
 
 type Spec = readonly [key: ArtKey | keyof typeof PHOTOS, size: number];
 const LEFT: Spec[] = [
-  ['handheld', 112], ['dour', 132], ['turntable', 140], ['deathstar', 118],
+  ['handheld', 112], ['dour', 132], ['turntable', 140], ['lisbonne', 118],
   ['pixelDeck', 126], ['faucon', 132], ['logoLR', 130], ['pixelBall', 96], ['mixer', 132],
-  ['rampageFestival', 110], ['vader', 116], ['pixelHeadphones', 102], ['videocam', 130], ['tournage', 96],
+  ['rampageFestival', 110], ['albanie', 116], ['pixelHeadphones', 102], ['videocam', 130], ['tournage', 96],
   ['speaker', 112], ['map', 140], ['gamepad', 130], ['pokeball', 112],
 ];
 const RIGHT: Spec[] = [
   ['rampageScene', 108], ['pixelPad', 122], ['camera', 130], ['vinyl', 124],
-  ['headphones', 116], ['dj', 132], ['gameBoy', 102], ['cruiser', 136], ['clapper', 128],
+  ['headphones', 116], ['dj', 132], ['gameBoy', 102], ['venise', 136], ['annecy', 128],
   ['vinylSleeve', 118], ['vicky', 108], ['cassette', 126], ['dumbbell', 130],
   ['pogo', 132], ['laptop', 126], ['rampageIndoor', 134],
 ];

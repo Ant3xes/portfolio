@@ -49,7 +49,7 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 
 ## Décor en collage
 
-- Dessins (platine, Game Boy, Pokéball, Étoile noire, casque Vader, etc.) : originaux, dessinés pour le portfolio.
+- Dessins (platine, Game Boy, Pokéball, etc.) : originaux, dessinés pour le portfolio.
 - Décor des retours 4 : six objets originaux en pixel art dans la palette de Vicky (`src/assets/decor/`). Les six cliparts des retours 3 sont retirés.
 - Retirés du décor (retours 3) : le dessin en haut à droite, le Pikachu et l'avion.
 - Sprites de consoles : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT) ; sprites de Pokémon : [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
@@ -68,6 +68,7 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 
 - Fond de carte : [Natural Earth 1:110m, Admin 0 – Countries, v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson), [domaine public](https://www.naturalearthdata.com/about/terms-of-use/). Contours projetés, recadrés et arrondis pour le SVG du portfolio. Les points indiquent des villes ou régions, jamais un arrêt ou un itinéraire précis.
 - Photos : tirées de la photothèque personnelle de Romain, converties en WebP et en vignettes sans métadonnées (EXIF et GPS retirés). Quand l'original n'était que dans iCloud (stockage optimisé), c'est la version de travail locale (1200 × 1600 px) qui a été utilisée.
+- Paysages du décor (retours 5) : Lisbonne, Albanie, Venise et Annecy, miniatures de ces mêmes photos.
 
 Les marques restent la propriété de leurs titulaires ; leur utilisation identifie les entreprises, écoles et outils cités et n’implique aucun partenariat.
 

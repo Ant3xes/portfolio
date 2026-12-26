@@ -133,13 +133,18 @@ const photoBase = '/media/photos/';
     visibility: hidden; opacity: 0; transform: translateY(4px);
   }
   .pin[style*='--below:0'] .pin-card { top: auto; bottom: calc(100% - var(--y) + 1rem); }
-  @media (max-width: 420px) { .pin-card { left: .5rem; } }
   .pin-dot:hover + .pin-card, .pin-card:hover, .pin-dot:focus-visible + .pin-card, .pin[data-open] .pin-card { visibility: visible; opacity: 1; transform: none; }
   .pin-photos { display: grid; gap: .375rem; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
   .pin-photos[data-count='1'] { grid-template-columns: 6rem; }
   .pin-photos[data-count='2'] { grid-template-columns: repeat(2, 6rem); }
   .pin-photos[data-count='3'] { grid-template-columns: repeat(3, 1fr); }
   .pin-photos[data-count='4'] { grid-template-columns: repeat(4, 1fr); }
+  .pin-photos[data-count='5'] { grid-template-columns: repeat(5, 1fr); gap: .25rem; }
+  /* Sur téléphone, la carte est basse : vignettes à la taille « 5 par ligne » quel que soit leur nombre. */
+  @media (max-width: 420px) {
+    .pin-card { left: .5rem; }
+    .pin-photos[data-count] { grid-template-columns: repeat(5, 1fr); gap: .25rem; }
+  }
   .travel-photo:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: no-preference) {
     .pin-card { transition: opacity .18s ease, transform .18s ease, visibility .18s; }
