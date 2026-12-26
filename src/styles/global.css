@@ -1,17 +1,25 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 
+/* Titres : un seul fichier gras ; il sert aussi les demandes en 400, sans faux gras sur les alternatives. */
 @font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/preview/instrument-serif/latin.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Syne';
+  src: url('/fonts/preview/syne/latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/text/space-grotesk/latin.woff2') format('woff2');
+  font-weight: 300 700;
   font-display: swap;
 }
 
 @theme {
-  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* « serif » : nom Tailwind historique de la police des titres. */
+  --font-serif: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
   --color-paper: #0b0b0d;
   --color-column: #111114;

@@ -43,7 +43,8 @@ const home = ['/', '/en', '/en/'].includes(Astro.url.pathname);
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta property="og:image" content={new URL(image, site).href} />
-    <link rel="preload" href="/fonts/preview/instrument-serif/latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/preview/syne/latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/text/space-grotesk/latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>

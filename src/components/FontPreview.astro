@@ -5,20 +5,19 @@ const { lang } = Astro.props as { lang: Lang };
 const fr = lang === 'fr';
 const fonts = [
   ['instrument-serif', 'Instrument Serif'],
-  ['syne', 'Syne'],
   ['dm-serif-display', 'DM Serif Display'],
   ['gloock', 'Gloock'],
   ['young-serif', 'Young Serif'],
   ['familjen-grotesk', 'Familjen Grotesk'],
 ];
 const textFonts = [
+  ['inter', 'Inter'],
   ['dm-sans', 'DM Sans'],
   ['source-serif-4', 'Source Serif 4'],
   ['ibm-plex-sans', 'IBM Plex Sans'],
   ['public-sans', 'Public Sans'],
   ['bricolage-grotesque', 'Bricolage Grotesque'],
   ['plus-jakarta-sans', 'Plus Jakarta Sans'],
-  ['space-grotesk', 'Space Grotesk'],
   ['figtree', 'Figtree'],
   ['nunito', 'Nunito'],
   ['outfit', 'Outfit'],
@@ -27,12 +26,12 @@ const textFonts = [
 <aside id="font-preview" hidden data-error={fr ? 'Police indisponible. Réessayez.' : 'Font unavailable. Try again.'}>
   <label for="font-preview-choice">{fr ? 'Police des titres' : 'Heading font'}</label>
   <select id="font-preview-choice" data-kind="heading">
-    <option value="">{fr ? 'Par défaut' : 'Default'}</option>
+    <option value="">{fr ? 'Par défaut (Syne)' : 'Default (Syne)'}</option>
     {fonts.map(([id, name]) => <option value={id}>{name}</option>)}
   </select>
   <label for="font-preview-text">{fr ? 'Police de texte' : 'Text font'}</label>
   <select id="font-preview-text" data-kind="text">
-    <option value="">{fr ? 'Par défaut (Inter)' : 'Default (Inter)'}</option>
+    <option value="">{fr ? 'Par défaut (Space Grotesk)' : 'Default (Space Grotesk)'}</option>
     {textFonts.map(([id, name]) => <option value={id}>{name}</option>)}
   </select>
   <p role="status"></p>
@@ -45,8 +44,8 @@ const textFonts = [
 
   // Chaque réglage : sa liste, sa clé de stockage, son dossier et la variable CSS qu'il pilote.
   const kinds = {
-    heading: { key: 'portfolio-heading-font', dir: 'preview', prop: '--preview-heading-font', attr: 'previewFont', weight: '', fallback: 'var(--font-sans)' },
-    text: { key: 'portfolio-text-font', dir: 'text', prop: '--font-sans', attr: 'previewText', weight: '100 900', fallback: "'Inter Variable', ui-sans-serif, system-ui, sans-serif" },
+    heading: { key: 'portfolio-heading-font', dir: 'preview', prop: '--font-serif', weight: '', fallback: 'var(--font-sans)' },
+    text: { key: 'portfolio-text-font', dir: 'text', prop: '--font-sans', weight: '100 900', fallback: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif" },
   } as const;
 
   function setup(select: HTMLSelectElement, kind: (typeof kinds)[keyof typeof kinds]) {
@@ -60,7 +59,6 @@ const textFonts = [
       if (!option) return;
 
       if (!choice) {
-        delete root.dataset[kind.attr];
         root.style.removeProperty(kind.prop);
       } else if (choice !== active) {
         const family = `Portfolio Preview ${kind.dir} ${choice}`;
@@ -70,7 +68,6 @@ const textFonts = [
           if (id !== request) return;
           document.fonts.add(font);
           root.style.setProperty(kind.prop, `"${family}", ${kind.fallback}`);
-          root.dataset[kind.attr] = choice;
         } catch {
           if (id !== request) return;
           select.value = active;
@@ -99,11 +96,6 @@ const textFonts = [
 </script>
 
 <style>
-  :global(html[data-preview-font] :is(h1, h2, h3, h4, h5, h6)) {
-    font-family: var(--preview-heading-font);
-    overflow-wrap: anywhere;
-  }
-
   aside {
     position: fixed;
     inset: auto max(.75rem, env(safe-area-inset-right)) calc(5.5rem + env(safe-area-inset-bottom)) auto;

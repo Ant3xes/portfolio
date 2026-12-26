@@ -73,7 +73,7 @@ const photos = [
   {[[c.subscribers, stats.subscribers], [lang === 'fr' ? 'vues totales' : 'total views', stats.views], [c.videos, stats.videos]].map(([label, value]) => (
     <div class="flex flex-col-reverse justify-end rounded-2xl border border-line bg-column px-2 py-3 sm:p-4">
       <dt class="mono mt-1 text-[11px] text-muted sm:text-xs">{label}</dt>
-      <dd class="font-serif text-xl sm:text-3xl">{nf.format(Number(value))}</dd>
+      <dd class="font-serif text-base min-[375px]:text-xl sm:text-3xl">{nf.format(Number(value))}</dd>
     </div>
   ))}
 </dl>
