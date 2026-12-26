@@ -67,7 +67,7 @@ const veniseVue1 = photo('venise-vue-1', label('Dômes de la basilique Saint-Mar
 const veniseVue2 = photo('venise-vue-2', label('Façade gothique de la Ca’ d’Oro sur le Grand Canal', 'Gothic façade of the Ca’ d’Oro on the Grand Canal'));
 const france20201 = photo('france-2020-1', label('Vagues sur la plage', 'Waves on the beach'), true);
 
-// Retours 5 : complément jusqu’à 5 photos par voyage ; UUID dans la PR.
+// Retours 5 : photos complémentaires (4 au plus par voyage depuis les retours 6) ; UUID dans la PR.
 const italie2 = photo('italie-2', label('Vue sur Ischia et la mer depuis un sommet', 'View of Ischia and the sea from a summit'), true);
 const laPlagne3 = photo('la-plagne-3', label('Selfie à deux sur un télésiège à La Plagne', 'Selfie of the two of us on a chairlift at La Plagne'));
 const laPlagne4 = photo('la-plagne-4', label('Panorama des pistes et des sommets à La Plagne', 'Panorama of the slopes and peaks at La Plagne'));
