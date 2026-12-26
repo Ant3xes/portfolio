@@ -71,6 +71,21 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
   .vicky[data-scene='descend'] .descend, .vicky[data-scene='press'] .press, .vicky[data-scene='pull'] .pull { display: inline; }
   .vicky[data-scene] { z-index: 31; pointer-events: none; }
   .vicky[data-scene='pull'] { view-transition-name: theme-vicky; }
+  .vicky[data-scene] .bubble { display: none; }
+  .vicky[data-scene='pull'] .sprite {
+    overflow: visible; transform-origin: 0 0;
+    /* La gueule, en (46, 24) sur le dessin, reste en (--mouth-x, 24) quels que soient le sens et l'inclinaison. */
+    transform: translate(var(--mouth-x), 24px) rotate(var(--tilt)) scaleX(var(--face)) translate(-46px, -24px);
+  }
+  /* Elle gigote autour de sa gueule, et plus fort pendant la pause où elle force. */
+  .vicky[data-tug] .pull { transform-origin: 23px 12px; animation: tug var(--wipe-duration) linear both; }
+  @keyframes tug {
+    0%, 8%, 16%, 24%, 32%, 40%, 62%, 70%, 78%, 86%, 94%, 100% { rotate: 0deg; }
+    4%, 12%, 20%, 28%, 36%, 66%, 74%, 82%, 90% { rotate: 6deg; }
+    44%, 48%, 52%, 56% { rotate: -9deg; }
+    46%, 50%, 54% { rotate: 7deg; }
+    58% { rotate: 0deg; }
+  }
   .sprite { display: block; transform-origin: 50% 100%; transform: scaleX(var(--face, 1)); }
   .stride { animation: step .56s step-end infinite; }
   .stride-alt { animation-delay: -.28s; }
@@ -98,9 +113,7 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
 </style>
 
 <style is:global>
-  html[data-vicky-scene] {
-    --wipe-timing: 1.65s cubic-bezier(.45, .05, .28, 1) both;
-  }
+  html[data-vicky-scene] { --wipe-duration: 2.8s; }
   html[data-vicky-scene]::view-transition-group(root),
   html[data-vicky-scene]::view-transition-old(root),
   html[data-vicky-scene]::view-transition-group(theme-vicky),
@@ -108,18 +121,21 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
   html[data-vicky-scene]::view-transition-old(theme-vicky) { display: none; }
   html[data-vicky-scene]::view-transition-old(root),
   html[data-vicky-scene]::view-transition-new(root) { mix-blend-mode: normal; }
-  html[data-vicky-scene]::view-transition-new(root) { animation: vicky-curtain var(--wipe-timing); }
-  html[data-vicky-scene]::view-transition-group(theme-vicky) { animation: vicky-lift var(--wipe-timing); z-index: 1; }
+  html[data-vicky-scene]::view-transition-new(root) { animation: vicky-circle var(--wipe-duration) linear both; }
+  html[data-vicky-scene]::view-transition-group(theme-vicky) { animation: vicky-drag var(--wipe-duration) linear both; z-index: 1; }
 
-  /* Le bord s’ouvre depuis la gueule, puis monte exactement avec elle. */
-  @keyframes vicky-curtain {
-    0% { clip-path: polygon(var(--veil-x) var(--veil-y), var(--veil-x) var(--veil-y), var(--veil-x) 100%, var(--veil-x) 100%); }
-    16% { clip-path: polygon(0 var(--veil-y), 100% var(--veil-y), 100% 100%, 0 100%); }
-    100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  /* Le cercle et la gueule partagent étapes et courbes : rayon et trajet avancent ensemble, pause comprise. */
+  @keyframes vicky-circle {
+    0% { clip-path: circle(0px at var(--veil-x) var(--veil-y)); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+    42% { clip-path: circle(var(--veil-mid) at var(--veil-x) var(--veil-y)); }
+    58% { clip-path: circle(var(--veil-mid) at var(--veil-x) var(--veil-y)); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+    100% { clip-path: circle(var(--veil-end) at var(--veil-x) var(--veil-y)); }
   }
-  @keyframes vicky-lift {
-    0%, 16% { translate: 0 0; }
-    100% { translate: 0 calc(-1 * var(--veil-y)); }
+  @keyframes vicky-drag {
+    0% { translate: 0px 0px; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+    42% { translate: var(--mid-x) var(--mid-y); }
+    58% { translate: var(--mid-x) var(--mid-y); animation-timing-function: cubic-bezier(.5, 0, .7, 1); }
+    100% { translate: var(--end-x) var(--end-y); }
   }
 </style>
 
@@ -250,6 +266,14 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
       const { x: bx, y: by, width, height } = button.getBoundingClientRect();
       const cx = Math.round(bx + width / 2), cy = Math.round(by + height / 2);
       const left = cx - 40, top = cy - 36; // Patte à (20, 18) sur la grille ×2.
+      // Elle tire vers le coin du haut le plus éloigné : le cercle couvre la page quand sa gueule y arrive.
+      const endX = cx > innerWidth / 2 ? 0 : innerWidth, toX = endX - cx, toY = -cy;
+      const radius = Math.hypot(toX, Math.max(cy, innerHeight - cy));
+      const reach = radius / Math.hypot(toX, toY);
+      const veil: Record<string, number> = {
+        '--veil-x': cx, '--veil-y': cy, '--veil-mid': radius / 2, '--veil-end': radius,
+        '--mid-x': toX * reach / 2, '--mid-y': toY * reach / 2, '--end-x': toX * reach, '--end-y': toY * reach,
+      };
       try {
         face(1);
         el.dataset.scene = 'descend';
@@ -265,12 +289,17 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
         delete button.dataset.vickyPress;
         if (motion.matches) return apply();
         el.dataset.scene = 'pull';
-        position(cx - 46, cy - 24); // Gueule à (23, 12), prise sur le bord du voile.
-        root.style.setProperty('--veil-x', `${cx}px`);
-        root.style.setProperty('--veil-y', `${cy}px`);
+        // Tournée vers le centre du cercle, elle le tire à reculons en diagonale.
+        const look = toX < 0 ? 1 : -1, mouth = look > 0 ? 46 : 2;
+        face(look);
+        el.style.setProperty('--mouth-x', `${mouth}px`);
+        el.style.setProperty('--tilt', `${look * Math.min(50, Math.atan2(cy, Math.abs(toX)) * 180 / Math.PI)}deg`);
+        position(cx - mouth, cy - 24); // La gueule part du centre du cercle.
+        for (const [name, value] of Object.entries(veil)) root.style.setProperty(name, `${value}px`);
         transition = document.startViewTransition(apply);
-        void transition.ready.catch(() => {});
+        void transition.ready.then(() => { el.dataset.tug = ''; }, () => {});
         await transition.finished;
+        x = cx + veil['--end-x']; y = 0; // La promenade reprend du coin où elle a fini.
       } catch {
         if (root.dataset.theme !== next) apply();
       } finally {
@@ -278,9 +307,10 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
         transition = undefined;
         delete button.dataset.vickyPress;
         delete el.dataset.scene;
+        delete el.dataset.tug;
+        for (const name of ['--mouth-x', '--tilt']) el.style.removeProperty(name);
         delete root.dataset.vickyScene;
-        root.style.removeProperty('--veil-x');
-        root.style.removeProperty('--veil-y');
+        for (const name of Object.keys(veil)) root.style.removeProperty(name);
         changing = false;
         if (roaming) { place(x, y); walk(); } else delete el.dataset.ready;
       }
