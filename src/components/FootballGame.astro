@@ -253,6 +253,9 @@ const t = ui[lang].game;
     const pause = () => { if (mode === 'running') setMode('paused'); };
 
     button.addEventListener('click', () => (mode === 'running' ? pause() : start()));
+    // Safari ne donne pas le focus aux boutons au clic : le terrain le perdrait, la partie passerait
+    // en pause avant le clic, qui la relancerait aussitôt. Le focus reste donc où il est.
+    button.addEventListener('mousedown', event => event.preventDefault());
     root.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'Escape' && (mode !== 'idle' || document.activeElement === canvas)) {
@@ -272,6 +275,10 @@ const t = ui[lang].game;
     // Quitter le jeu (tabulation, clic ou toucher ailleurs, autre fenêtre) met la partie en pause.
     root.addEventListener('focusout', event => {
       if (!root.contains(event.relatedTarget as Node | null)) pause();
+    });
+    // WebKit tactile garde le focus sur le terrain quand on touche ailleurs : focusout ne suffit pas.
+    document.addEventListener('pointerdown', event => {
+      if (!root.contains(event.target as Node)) pause();
     });
 
     const aim = (event: PointerEvent) => {
