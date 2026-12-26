@@ -1,0 +1,251 @@
+---
+// Fin de l'accueil : le nom en très grand, l'Étoile noire en pixel art qui se lève derrière.
+// Dessin original, calculé au build : une grille de SIZE × SIZE pixels en cinq gris.
+const SIZE = 72;
+const LIGHT = [-0.5, -0.56, 0.66];
+// Bruit fixe (même rendu à chaque build) : les plaques de la coque.
+const noise = (x: number, y: number) => Math.abs(Math.sin(x * 127.1 + y * 311.7) * 43758.5453) % 1;
+
+function shade(px: number, py: number) {
+  const x = (px + 0.5) / SIZE * 2 - 1;
+  const y = (py + 0.5) / SIZE * 2 - 1;
+  const r = Math.hypot(x, y);
+  if (r > 1) return -1;
+
+  // Le canon : une cuvette, donc éclairée à l'inverse de la coque.
+  const dx = x - 0.36, dy = y + 0.42, d = Math.hypot(dx, dy);
+  if (d < 0.07) return 4;
+  if (d < 0.23) return dx + dy > 0.1 ? 3 : dx + dy > -0.1 ? 2 : 1;
+  if (d < 0.28) return dx + dy > 0 ? 1 : 4;
+
+  // La tranchée équatoriale et son rebord.
+  if (y > 0.02 && y < 0.09) return 0;
+  if (y >= 0.09 && y < 0.12) return 4;
+
+  const lit = x * LIGHT[0] + y * LIGHT[1] + Math.sqrt(1 - r * r) * LIGHT[2];
+  const dither = ((px + py) % 2) * 0.35;
+  let level = Math.floor(Math.max(0, lit) * 3.4 + 0.6 + dither);
+  const plate = noise(Math.floor((px + (py >> 1) * 3) / 4), py >> 1);
+  if (plate < 0.14) level -= 1;
+  if (plate > 0.92) level += 1;
+  if ((py + 3) % 9 === 0) level -= 1;
+  return Math.max(0, Math.min(4, level));
+}
+
+// Un tracé par gris, les pixels voisins d'une ligne fusionnés.
+const paths = ['', '', '', '', ''];
+for (let y = 0; y < SIZE; y++) {
+  for (let x = 0; x < SIZE;) {
+    const level = shade(x, y);
+    let end = x + 1;
+    while (end < SIZE && shade(end, y) === level) end++;
+    if (level >= 0) paths[level] += `M${x} ${y}h${end - x}v1h${x - end}z`;
+    x = end;
+  }
+}
+---
+<!-- Décorative : le nom est déjà dans le titre et le pied de page. -->
+<div class="final-scene" aria-hidden="true" data-final>
+  <svg class="star" viewBox={`0 0 ${SIZE} ${SIZE}`} shape-rendering="crispEdges" focusable="false">
+    {paths.map((d, i) => <path d={d} style={`fill:var(--star-${i})`} />)}
+  </svg>
+  <p class="name" data-name><span>Romain</span> <span>Pereira</span></p>
+  <canvas></canvas>
+</div>
+
+<style>
+  .final-scene {
+    --star: min(80cqw, 32rem);
+    --star-0: #15151b; --star-1: #24242c; --star-2: #32323c; --star-3: #42424d; --star-4: #575762;
+    position: relative;
+    /* Sort de la colonne : toute la largeur de la page, jusqu'à 90rem. */
+    width: min(100cqw, 90rem);
+    margin-inline: calc(50% - min(50cqw, 45rem));
+    height: calc(var(--star) * .96);
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+  :global(html[data-theme='light']) .final-scene {
+    --star-0: #9d9da7; --star-1: #b3b3bc; --star-2: #c6c6ce; --star-3: #d6d6dc; --star-4: #e6e6ea;
+  }
+
+  .star {
+    position: absolute;
+    width: var(--star);
+    height: var(--star);
+    left: calc(50% - var(--star) / 2);
+    bottom: calc(var(--star) * -.08);
+  }
+
+  .name {
+    position: absolute;
+    inset-inline: 0;
+    bottom: .75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+    /* Calé sur « PEREIRA », le mot le plus large, puis sur le nom entier. */
+    font-size: 17cqw;
+  }
+  @media (min-width: 640px) {
+    .name { flex-direction: row; justify-content: center; gap: .28em; font-size: min(8.4cqw, 7.56rem); }
+  }
+
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* « armed » est posé par le script : sans lui, la scène finale est affichée. */
+    .final-scene[data-armed] .star { translate: 0 100%; }
+    .final-scene[data-armed] .name { opacity: 0; }
+    .final-scene[data-up] .star { translate: 0; transition: translate 2.6s cubic-bezier(.2, .7, .2, 1); }
+    .final-scene[data-particles] .name { opacity: 0; }
+  }
+</style>
+
+<script>
+  // Le nom en particules : elles s'assemblent à l'arrivée, puis s'écartent sous la souris.
+  // Le reste du temps, c'est le texte de la page qui est affiché et rien ne tourne.
+  type Dot = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; fx: number; fy: number; delay: number };
+
+  const scene = document.querySelector<HTMLElement>('[data-final]');
+  if (scene) initScene(scene);
+
+  function initScene(scene: HTMLElement) {
+    const name = scene.querySelector<HTMLElement>('[data-name]')!;
+    const canvas = scene.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!ctx || reduced.matches || !('IntersectionObserver' in window)) return;
+
+    const ASSEMBLY = 900, RADIUS = 70;
+    let dots: Dot[] = [], step = 4, frame = 0, start = 0;
+    let pointer: { x: number; y: number } | null = null;
+
+    // Relève les pixels du texte tel qu'il est posé dans la page.
+    function sample() {
+      const box = scene.getBoundingClientRect();
+      const width = Math.round(box.width), height = Math.round(box.height);
+      const buffer = Object.assign(document.createElement('canvas'), { width, height });
+      const draw = buffer.getContext('2d', { willReadFrequently: true })!;
+      const style = getComputedStyle(name);
+      draw.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      for (const word of name.querySelectorAll('span')) {
+        const rect = word.getBoundingClientRect();
+        const text = word.textContent!.toUpperCase();
+        const metrics = draw.measureText(text);
+        const ascent = metrics.fontBoundingBoxAscent, descent = metrics.fontBoundingBoxDescent;
+        draw.fillText(text, rect.left - box.left, rect.top - box.top + (rect.height - ascent - descent) / 2 + ascent);
+      }
+      step = Math.max(3, Math.round(parseFloat(style.fontSize) / 36));
+      const data = draw.getImageData(0, 0, width, height).data;
+      dots = [];
+      for (let ty = step >> 1; ty < height; ty += step) {
+        for (let tx = step >> 1; tx < width; tx += step) {
+          if (data[(ty * width + tx) * 4 + 3] < 128) continue;
+          const fx = tx + (Math.random() - 0.5) * 260, fy = ty + (Math.random() - 0.5) * 200;
+          dots.push({ x: tx, y: ty, vx: 0, vy: 0, tx, ty, fx, fy, delay: tx / width * 500 + Math.random() * 250 });
+        }
+      }
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      start = 0;
+      scene.removeAttribute('data-particles');
+      scene.removeAttribute('data-armed');
+      ctx!.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function paint(assembling: boolean, now: number) {
+      ctx!.clearRect(0, 0, canvas.width, canvas.height);
+      ctx!.fillStyle = getComputedStyle(name).color;
+      let moving = false;
+      for (const dot of dots) {
+        if (assembling) {
+          const p = Math.max(0, Math.min(1, (now - start - dot.delay) / ASSEMBLY));
+          const ease = 1 - (1 - p) ** 3;
+          dot.x = dot.fx + (dot.tx - dot.fx) * ease;
+          dot.y = dot.fy + (dot.ty - dot.fy) * ease;
+          ctx!.globalAlpha = p;
+          if (p < 1) moving = true;
+        } else {
+          if (pointer) {
+            const dx = dot.x - pointer.x, dy = dot.y - pointer.y, d = Math.hypot(dx, dy);
+            if (d < RADIUS && d > 0) {
+              const push = (1 - d / RADIUS) * 6;
+              dot.vx += dx / d * push;
+              dot.vy += dy / d * push;
+            }
+          }
+          dot.vx = (dot.vx + (dot.tx - dot.x) * 0.07) * 0.82;
+          dot.vy = (dot.vy + (dot.ty - dot.y) * 0.07) * 0.82;
+          dot.x += dot.vx;
+          dot.y += dot.vy;
+          if (Math.abs(dot.x - dot.tx) + Math.abs(dot.y - dot.ty) > 0.6) moving = true;
+        }
+        ctx!.fillRect(dot.x - step / 2, dot.y - step / 2, step, step);
+      }
+      ctx!.globalAlpha = 1;
+      return moving;
+    }
+
+    function tick(now: number) {
+      const assembling = start > 0;
+      const moving = paint(assembling, now);
+      if (assembling && !moving) start = 0;
+      // Tout est en place et la souris est partie : retour au texte net.
+      if (!moving && !pointer) return stop();
+      scene.setAttribute('data-particles', '');
+      scene.removeAttribute('data-armed');
+      frame = requestAnimationFrame(tick);
+    }
+
+    scene.setAttribute('data-armed', '');
+    const observer = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      scene.setAttribute('data-up', '');
+      await document.fonts.ready;
+      if (reduced.matches) return stop();
+      sample();
+      start = performance.now();
+      frame = requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    // Le nom, pas la scène : sur un écran bas, la scène n'est jamais visible en entier.
+    observer.observe(name);
+
+    scene.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || reduced.matches || scene.hasAttribute('data-armed')) return;
+      const box = scene.getBoundingClientRect();
+      pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+      if (frame) return;
+      // Au-dessus des lettres seulement : ailleurs, le texte reste net.
+      const top = name.getBoundingClientRect().top - box.top - RADIUS;
+      if (pointer.y < top) return;
+      if (!dots.length) sample();
+      frame = requestAnimationFrame(tick);
+    });
+    scene.addEventListener('pointerleave', () => { pointer = null; });
+
+    // La mise en page a changé : les points relevés ne valent plus.
+    let width = scene.clientWidth;
+    new ResizeObserver(() => {
+      if (scene.clientWidth === width) return;
+      width = scene.clientWidth;
+      dots = [];
+      if (frame) stop();
+    }).observe(scene);
+
+    reduced.addEventListener('change', () => { if (reduced.matches) stop(); });
+  }
+</script>
