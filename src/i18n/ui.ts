@@ -23,6 +23,8 @@ export const ui = {
       'Back-end : API et bases de données, avec Java Spring Boot et Supabase.',
       'IA : une équipe d’agents spécialisés (architecture, code, design, relecture) que je pilote, du cadrage à la mise en ligne.',
     ],
+    // Mots de l’intro qui montrent une image au survol : recopiés tels quels des lignes ci-dessus.
+    introHover: { web: 'sites et applications sur mesure', companies: 'finance, services et édition de logiciels', agents: 'équipe d’agents spécialisés' },
     available: 'Disponible',
     info: {
       place: 'Paris, France',
@@ -104,6 +106,7 @@ export const ui = {
       'Back-end: APIs and databases, with Java Spring Boot and Supabase.',
       'AI: a team of specialised agents (architecture, code, design, review) that I lead, from scoping to going live.',
     ],
+    introHover: { web: 'custom websites and apps', companies: 'finance, services and software publishing', agents: 'team of specialised agents' },
     available: 'Available',
     info: {
       place: 'Paris, France',

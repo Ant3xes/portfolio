@@ -1,0 +1,88 @@
+---
+// Accueil, à la souris seulement : images au survol de mots de l'intro et rond qui suit le curseur.
+import { jobs } from '../data/experience';
+
+const logos = jobs.flatMap(job => job.logo ? [`/media/companies/${job.logo}`] : []);
+---
+<div class="hover-preview" aria-hidden="true" data-logos={JSON.stringify(logos)} hidden></div>
+<div class="mouse-dot" aria-hidden="true" hidden></div>
+
+<script>
+  const preview = document.querySelector<HTMLElement>('.hover-preview');
+  const dot = document.querySelector<HTMLElement>('.mouse-dot');
+  if (preview && dot && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const image = (src: string, width: number, height: number) =>
+      Object.assign(document.createElement('img'), { src, alt: '', width, height });
+    // Rien n'est créé, donc rien n'est téléchargé, avant le premier survol.
+    const builders: Record<string, () => Node[]> = {
+      web: () => [image('/media/projets/la-cotriade-accueil-bureau.webp', 256, 160)],
+      companies: () => (JSON.parse(preview.dataset.logos!) as string[]).map(src => image(src, 40, 40)),
+      // Copie du dessin de Vicky : la Vicky de la page reste intacte.
+      agents: () => [document.querySelector('.vicky .sprite')!.cloneNode(true)],
+    };
+    const built: Record<string, Node[]> = {};
+
+    const place = (x: number, y: number) => {
+      const gap = 16, margin = 8;
+      const { offsetWidth: w, offsetHeight: h } = preview;
+      const { clientWidth: vw, clientHeight: vh } = document.documentElement;
+      // À droite et sous le curseur ; de l'autre côté si ça déborde, puis borné à la fenêtre.
+      const left = x + gap + w > vw - margin ? x - gap - w : x + gap;
+      const top = y + gap + h > vh - margin ? y - gap - h : y + gap;
+      preview.style.left = `${Math.max(margin, Math.min(left, vw - w - margin))}px`;
+      preview.style.top = `${Math.max(margin, Math.min(top, vh - h - margin))}px`;
+    };
+
+    for (const words of document.querySelectorAll<HTMLElement>('[data-hover]')) {
+      const key = words.dataset.hover!;
+      words.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        preview.dataset.kind = key;
+        preview.replaceChildren(...(built[key] ??= builders[key]()));
+        preview.hidden = false;
+        place(event.clientX, event.clientY);
+      });
+      words.addEventListener('pointermove', event => { if (!preview.hidden) place(event.clientX, event.clientY); });
+      words.addEventListener('pointerleave', () => { preview.hidden = true; });
+    }
+
+    const hide = () => { dot.hidden = true; preview.hidden = true; };
+    addEventListener('pointermove', event => {
+      // Dans un iframe (lecteur vidéo), la page ne reçoit plus les mouvements : pas de rond figé au bord.
+      dot.hidden = event.pointerType === 'touch' || event.target instanceof HTMLIFrameElement;
+      dot.style.translate = `${event.clientX}px ${event.clientY}px`;
+    }, { passive: true });
+    addEventListener('pointerover', event => { if (event.target instanceof HTMLIFrameElement) hide(); });
+    document.documentElement.addEventListener('pointerleave', hide);
+  }
+</script>
+
+<style>
+  /* Anneau vide : le texte reste visible à l'intérieur. */
+  .mouse-dot {
+    position: fixed; z-index: 90; left: -11px; top: -11px; width: 22px; height: 22px;
+    border: 1.5px solid #fff; border-radius: 50%; pointer-events: none;
+  }
+  :global(html[data-theme='light']) .mouse-dot { border-color: #000; }
+  .mouse-dot[hidden], .hover-preview[hidden] { display: none; }
+
+  .hover-preview {
+    position: fixed; z-index: 60; display: flex; gap: 6px; padding: 6px; pointer-events: none;
+    border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-column);
+    box-shadow: 0 10px 30px rgb(0 0 0 / .3);
+  }
+  .hover-preview :global(img) { display: block; max-width: none; border-radius: 8px; object-fit: cover; }
+  /* Logos et Vicky sur fond clair : lisibles dans les deux thèmes. */
+  .hover-preview[data-kind='companies'] :global(img) { padding: 4px; object-fit: contain; background: #fff; }
+  .hover-preview[data-kind='agents'] :global(.sprite) { width: 96px; height: 80px; border-radius: 8px; background: #fff; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-preview { animation: preview-in .16s ease-out; }
+    @keyframes preview-in { from { opacity: 0; scale: .92; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mouse-dot { display: none; }
+    .hover-preview :global(.stride) { animation: none; }
+    .hover-preview :global(.stride-alt) { display: none; }
+  }
+</style>

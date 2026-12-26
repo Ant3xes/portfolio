@@ -36,7 +36,12 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
   <div class="mt-6 border-t border-line pt-5">
     <p class="text-lg font-medium">{t.intro[0]}</p>
     <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted sm:text-base">
-      {t.intro.slice(1).map(point => <li>{point}</li>)}
+      {t.intro.slice(1).map(point => {
+        const [key, words] = Object.entries(t.introHover).find(([, words]) => point.includes(words)) ?? [];
+        if (!words) return <li>{point}</li>;
+        const [before, after] = point.split(words);
+        return <li>{before}<span class="intro-hover" data-hover={key}>{words}</span>{after}</li>;
+      })}
     </ul>
   </div>
 
@@ -216,6 +221,9 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
   .portrait .portrait-alt { object-position: 50% 30%; opacity: 0; transform: scale(1.45); }
   .portrait.is-alt :global(.portrait-main) { opacity: 0; }
   .portrait.is-alt .portrait-alt { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .intro-hover { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  }
   .portrait-fx { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
   /* Pendant le glitch, le canvas remplace les deux images. */
   .portrait.is-glitching :global(img) { opacity: 0 !important; }
