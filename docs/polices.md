@@ -1,17 +1,17 @@
 # Polices du portfolio
 
-**Titres : Instrument Serif par défaut** (SIL OFL 1.1, Fontsource 5.3.1, 400), déclarée dans `src/styles/global.css` (`--font-serif`, `.section-title`, classe Tailwind `font-serif`) et préchargée dans `Base.astro`. Elle remplace Georgia, qui ne sert plus que de repli.
+**Titres : Syne (700). Texte courant : Space Grotesk (variable 300–700).** Choix de Romain, SIL OFL 1.1, WOFF2 latins auto-hébergés, déclarés dans `src/styles/global.css` et préchargés dans `Base.astro`. La classe Tailwind `font-serif` et la variable `--font-serif` gardent leur nom mais désignent la police des titres (et des chiffres Low Record). La police mono (JetBrains Mono) n'a pas changé.
 
-## Sélecteur de test
+## Sélecteur caché
 
-Ouvrir [`/?fonts=1`](https://romain-pereira.pages.dev/?fonts=1) ou [`/en/?fonts=1`](https://romain-pereira.pages.dev/en/?fonts=1). Le choix reste actif en naviguant ; **Par défaut** efface le choix. Aucun téléchargement avant un choix ou le rétablissement d’un choix mémorisé. Tous les WOFF2 latins sont auto-hébergés avec leur `OFL.txt` (jsDelivr / Fontsource).
+Ouvrir [`/?fonts=1`](https://romain-pereira.pages.dev/?fonts=1) ou [`/en/?fonts=1`](https://romain-pereira.pages.dev/en/?fonts=1). Le choix reste actif en naviguant ; **Par défaut** l'efface (Syne et Space Grotesk). Aucune police alternative n'est téléchargée avant un choix ou le rétablissement d'un choix mémorisé ; un ancien choix qui n'est plus dans la liste est ignoré. Tous les WOFF2 latins sont auto-hébergés avec leur `OFL.txt` (jsDelivr / Fontsource).
 
 ### Police des titres (`public/fonts/preview/`)
 
 | Police | Poids | Esprit |
 | --- | --- | --- |
-| Instrument Serif | 400 | Défaut. Serif éditoriale fine et étroite. |
-| Syne | 700 | 2e choix. Géométrique, lettres larges. |
+| Syne | 700 | Défaut. Géométrique, lettres larges. |
+| Instrument Serif | 400 | Ancien défaut. Serif éditoriale fine et étroite. |
 | DM Serif Display | 400 | Serif d’affichage à fort contraste. |
 | Gloock | 400 | Serif à contraste marqué, très éditoriale. |
 | Young Serif | 400 | Serif chaleureuse, plus ronde. |
@@ -19,9 +19,9 @@ Ouvrir [`/?fonts=1`](https://romain-pereira.pages.dev/?fonts=1) ou [`/en/?fonts=
 
 Les huit autres polices d’essai (Geist Pixel, Gloria Hallelujah, Archivo Black, Caveat, Bricolage Grotesque, Unbounded, Fraunces, Bungee) ont été retirées.
 
-### Police de texte (`public/fonts/text/`, variables 100–900)
+### Police de texte (`public/fonts/text/`, variables)
 
-Inter (défaut), DM Sans, Source Serif 4, IBM Plex Sans, Public Sans, puis six ajouts : **Bricolage Grotesque**, **Plus Jakarta Sans**, **Space Grotesk**, **Figtree**, **Nunito**, **Outfit**.
+Space Grotesk (défaut), Inter (ancien défaut), DM Sans, Source Serif 4, IBM Plex Sans, Public Sans, Bricolage Grotesque, Plus Jakarta Sans, Figtree, Nunito, Outfit.
 
 ## Glitch de la photo de profil
 
