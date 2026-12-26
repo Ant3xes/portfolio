@@ -58,11 +58,8 @@ export const copy = {
     passions: {
       title: 'Passions',
       games: {
-        title: 'Jeux vidéo',
-        text: 'Fan de Pokémon, Battlefield, Halo et Final Fantasy. Des consoles portables aux consoles de salon, depuis le début des années 2000.',
         timeline: 'Frise des consoles',
-        pokemon: 'Pokémon',
-        credit: 'Sprites © leurs éditeurs, repris à titre décoratif ; sources dans docs/credits.md.',
+        list: 'Jeux',
       },
       starwars: {
         title: 'Star Wars',
@@ -173,11 +170,8 @@ export const copy = {
     passions: {
       title: 'Interests',
       games: {
-        title: 'Video games',
-        text: 'A fan of Pokémon, Battlefield, Halo and Final Fantasy. From handhelds to home consoles, since the early 2000s.',
         timeline: 'Console timeline',
-        pokemon: 'Pokémon',
-        credit: 'Sprites © their publishers, used as decoration; sources in docs/credits.md.',
+        list: 'Games',
       },
       starwars: {
         title: 'Star Wars',

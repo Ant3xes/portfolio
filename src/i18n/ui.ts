@@ -19,9 +19,9 @@ export const ui = {
     intro: [
       'Développeur depuis 2017, aujourd’hui à mon compte.',
       'Parcours : finance, services et édition de logiciels.',
-      'Web : sites et applications sur mesure avec React, Next.js et Supabase.',
-      'Serveur et automatisation : Java et Python.',
-      'IA : développement assisté par Claude Code et Codex, et Hermes HQ, mon tableau de bord pour suivre mes agents.',
+      'Web : sites et applications sur mesure avec React et Next.js.',
+      'Back-end : API et bases de données, avec Java Spring Boot et Supabase.',
+      'IA : une équipe d’agents spécialisés (architecture, code, design, relecture) que je pilote, du cadrage à la mise en ligne.',
     ],
     available: 'Disponible',
     info: {
@@ -33,7 +33,6 @@ export const ui = {
     photoSwap: 'Changer de photo',
     offers: {
       title: 'Offre',
-      gets: 'Ce que vous obtenez',
       work: [
         {
           title: 'Projet au forfait',
@@ -56,11 +55,6 @@ export const ui = {
           ],
         },
       ],
-      terms: {
-        title: 'Modalités',
-        items: ['À distance ou sur site en Île-de-France', 'Disponibilité : à discuter ensemble', 'Démarrage : après un premier échange'],
-        button: 'Me contacter',
-      },
     },
     contact: {
       title: 'Contact',
@@ -93,9 +87,9 @@ export const ui = {
     intro: [
       'Developer since 2017, now working for myself.',
       'Background: finance, services and software publishing.',
-      'Web: custom websites and apps with React, Next.js and Supabase.',
-      'Server side and automation: Java and Python.',
-      'AI: development assisted by Claude Code and Codex, and Hermes HQ, my dashboard to track my agents.',
+      'Web: custom websites and apps with React and Next.js.',
+      'Back-end: APIs and databases, with Java Spring Boot and Supabase.',
+      'AI: a team of specialised agents (architecture, code, design, review) that I lead, from scoping to going live.',
     ],
     available: 'Available',
     info: {
@@ -107,7 +101,6 @@ export const ui = {
     photoSwap: 'Switch photo',
     offers: {
       title: 'Services',
-      gets: 'What you get',
       work: [
         {
           title: 'Fixed-price project',
@@ -130,11 +123,6 @@ export const ui = {
           ],
         },
       ],
-      terms: {
-        title: 'Terms',
-        items: ['Remote or on site in Île-de-France', 'Availability: to be discussed together', 'Start: after a first conversation'],
-        button: 'Get in touch',
-      },
     },
     contact: {
       title: 'Contact',

@@ -30,23 +30,12 @@ const t = ui[lang];
           <li class="rounded-xl border border-line bg-column/70 p-4 sm:p-5">
             <h3 class="font-serif text-xl">{w.title}</h3>
             <p class="mt-1 text-sm leading-relaxed text-muted">{w.text}</p>
-            <p class="mt-4 text-xs font-medium uppercase tracking-wide text-accent">{t.offers.gets}</p>
-            <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+            <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
               {w.gets.map((g) => <li>{g}</li>)}
             </ul>
           </li>
         ))}
       </ul>
-
-      <div class="mt-4 flex flex-col gap-3 rounded-xl border border-line bg-column/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div>
-          <h3 class="font-serif text-lg">{t.offers.terms.title}</h3>
-          <ul class="mt-1 space-y-1 text-sm text-muted">
-            {t.offers.terms.items.map((i) => <li>{i}</li>)}
-          </ul>
-        </div>
-        <a href="#contact" class="inline-flex shrink-0 items-center justify-center rounded-xl border border-accent bg-accent px-4 py-2 text-sm font-medium text-paper hover:opacity-90 focus-visible:opacity-90">{t.offers.terms.button}</a>
-      </div>
     </section>
 
     <Contact lang={lang} />
