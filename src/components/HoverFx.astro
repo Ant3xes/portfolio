@@ -2,7 +2,8 @@
 // Accueil, à la souris seulement : images au survol de mots de l'intro et rond qui suit le curseur.
 import { jobs } from '../data/experience';
 
-const logos = jobs.flatMap(job => job.logo ? [`/media/companies/${job.logo}`] : []);
+// Deux postes chez BNP, au logo d'aspect identique : un seul suffit ici.
+const logos = jobs.flatMap(job => job.logo && job.logo !== 'bnp-personal.png' ? [`/media/companies/${job.logo}`] : []);
 ---
 <div class="hover-preview" aria-hidden="true" data-logos={JSON.stringify(logos)} hidden></div>
 <div class="mouse-dot" aria-hidden="true" hidden></div>
