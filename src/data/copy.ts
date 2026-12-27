@@ -20,7 +20,6 @@ export const copy = {
       links: 'Liens',
       status: 'État',
       gallery: 'Captures',
-      next: 'Contact',
       contactLead: 'Un besoin du même genre ? Écrivez-moi.',
     },
     experience: {
@@ -36,7 +35,6 @@ export const copy = {
       ],
       statsTitle: 'La chaîne en chiffres',
       subscribers: 'abonnés',
-      views: 'vues',
       videos: 'vidéos',
       measured: 'Relevé YouTube du',
       play: 'Lire la vidéo',
@@ -56,7 +54,6 @@ export const copy = {
       },
     },
     passions: {
-      title: 'Passions',
       games: {
         timeline: 'Frise des consoles',
         list: 'Jeux',
@@ -73,12 +70,9 @@ export const copy = {
       },
       music: {
         title: 'Musique',
-        text: 'Les albums que j’écoute en ce moment. Extrait de 30 s, au survol ou au toucher.',
         play: 'Écouter',
         hintClick: 'clique pour écouter',
-        hintHover: 'survole pour écouter',
         hintTouch: 'touche pour écouter',
-        stop: 'Arrêter',
         credit: 'Extraits fournis par Apple (iTunes).',
         openSpotify: 'Ouvrir dans Spotify',
         albums: ['Fred again.. — Ten Days', 'Tame Impala — Currents', 'A$AP Rocky — Testing', 'Pink Floyd — A Momentary Lapse of Reason'],
@@ -104,7 +98,6 @@ export const copy = {
       },
     },
     stack: {
-      title: 'Stack',
       all: 'Tout',
       filterLabel: 'Filtrer par famille',
     },
@@ -132,7 +125,6 @@ export const copy = {
       links: 'Links',
       status: 'Status',
       gallery: 'Screenshots',
-      next: 'Contact',
       contactLead: 'Need something similar? Write to me.',
     },
     experience: {
@@ -148,7 +140,6 @@ export const copy = {
       ],
       statsTitle: 'The channel in numbers',
       subscribers: 'subscribers',
-      views: 'views',
       videos: 'videos',
       measured: 'YouTube figures as of',
       play: 'Play video',
@@ -168,7 +159,6 @@ export const copy = {
       },
     },
     passions: {
-      title: 'Interests',
       games: {
         timeline: 'Console timeline',
         list: 'Games',
@@ -185,12 +175,9 @@ export const copy = {
       },
       music: {
         title: 'Music',
-        text: 'The albums I am listening to right now. A 30 s preview on hover or touch.',
         play: 'Listen',
         hintClick: 'click to listen',
-        hintHover: 'hover to listen',
         hintTouch: 'tap to listen',
-        stop: 'Stop',
         credit: 'Previews provided by Apple (iTunes).',
         openSpotify: 'Open in Spotify',
         albums: ['Fred again.. — Ten Days', 'Tame Impala — Currents', 'A$AP Rocky — Testing', 'Pink Floyd — A Momentary Lapse of Reason'],
@@ -216,7 +203,6 @@ export const copy = {
       },
     },
     stack: {
-      title: 'Stack',
       all: 'All',
       filterLabel: 'Filter by family',
     },
