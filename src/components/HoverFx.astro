@@ -1,11 +1,13 @@
 ---
 // Accueil, à la souris seulement : images au survol de mots de l'intro et rond qui suit le curseur.
 import { jobs } from '../data/experience';
+import { tech } from '../data/stack';
 
 // Deux postes chez BNP, au logo d'aspect identique : un seul suffit ici.
 const logos = jobs.flatMap(job => job.logo && job.logo !== 'bnp-personal.png' ? [`/media/companies/${job.logo}`] : []);
+const agents = ['Hermes Agent', 'Claude Code', 'Codex', 'Cursor'].map(name => [name, `/media/stack/${tech(name).icon}.svg`]);
 ---
-<div class="hover-preview" aria-hidden="true" data-logos={JSON.stringify(logos)} hidden></div>
+<div class="hover-preview" aria-hidden="true" data-logos={JSON.stringify(logos)} data-agents={JSON.stringify(agents)} hidden></div>
 <div class="mouse-dot" aria-hidden="true" hidden></div>
 
 <script>
@@ -18,8 +20,7 @@ const logos = jobs.flatMap(job => job.logo && job.logo !== 'bnp-personal.png' ? 
     const builders: Record<string, () => Node[]> = {
       web: () => [image('/media/projets/la-cotriade-accueil-bureau.webp', 256, 160)],
       companies: () => (JSON.parse(preview.dataset.logos!) as string[]).map(src => image(src, 40, 40)),
-      // Copie du dessin de Vicky : la Vicky de la page reste intacte.
-      agents: () => [document.querySelector('.vicky .sprite')!.cloneNode(true)],
+      agents: () => (JSON.parse(preview.dataset.agents!) as [string, string][]).map(([name, src]) => Object.assign(image(src, 40, 40), { alt: name })),
     };
     const built: Record<string, Node[]> = {};
 
@@ -73,9 +74,8 @@ const logos = jobs.flatMap(job => job.logo && job.logo !== 'bnp-personal.png' ? 
     box-shadow: 0 10px 30px rgb(0 0 0 / .3);
   }
   .hover-preview :global(img) { display: block; max-width: none; border-radius: 8px; object-fit: cover; }
-  /* Logos et Vicky sur fond clair : lisibles dans les deux thèmes. */
-  .hover-preview[data-kind='companies'] :global(img) { padding: 4px; object-fit: contain; background: #fff; }
-  .hover-preview[data-kind='agents'] :global(.sprite) { width: 96px; height: 80px; border-radius: 8px; background: #fff; }
+  /* Logos sur fond clair : lisibles dans les deux thèmes. */
+  .hover-preview:is([data-kind='companies'], [data-kind='agents']) :global(img) { padding: 4px; object-fit: contain; background: #fff; }
 
   @media (prefers-reduced-motion: no-preference) {
     .hover-preview { animation: preview-in .16s ease-out; }
@@ -83,7 +83,5 @@ const logos = jobs.flatMap(job => job.logo && job.logo !== 'bnp-personal.png' ? 
   }
   @media (prefers-reduced-motion: reduce) {
     .mouse-dot { display: none; }
-    .hover-preview :global(.stride) { animation: none; }
-    .hover-preview :global(.stride-alt) { display: none; }
   }
 </style>

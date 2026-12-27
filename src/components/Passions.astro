@@ -5,6 +5,7 @@ import spotify from '../assets/icon-spotify.svg?raw';
 import instagram from '../assets/icon-instagram.svg?raw';
 import soundcloud from '../assets/icon-soundcloud.svg?raw';
 import { previews } from '../data/previews';
+import SpaceGame from './SpaceGame.astro';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const c = copy[lang].passions;
@@ -44,37 +45,41 @@ const icon = (svg: string) => svg.replace(/<title>.*?<\/title>/, '').replace('<s
   <div class="p-5"><h3 class="font-serif text-xl">{c.starwars.title}</h3><p class="mt-2 text-sm leading-relaxed text-muted">{c.starwars.text}</p></div>
 </div>
 
-<div class="mt-4 rounded-2xl border border-line bg-column p-5">
-  <h3 class="mono text-xs uppercase tracking-wider text-muted">{c.games.timeline}</h3>
-  <div class="marquee mt-3 border-t border-dashed border-line pt-4">
-    <div class="marquee-track">
-      {[0, 1].map((copyIdx) => (
-        <ol class="marquee-list" aria-hidden={copyIdx === 1 ? 'true' : undefined}>
-          {consoles.map((k) => (
-            <li class="text-center">
-              <div class="grid h-12 place-items-center"><img src={`/media/passions/console-${k.file}.png`} alt="" width={k.w * 3} height={k.h * 3} loading="lazy" class="pix console" style={`width:${k.w * 3}px;height:${k.h * 3}px`} /></div>
-              <p class="mt-1.5 text-xs leading-tight">{k.name}</p>
-              <p class="mono text-xs text-muted">{k.year}</p>
-            </li>
-          ))}
-        </ol>
-      ))}
+<!-- Le jeu de la marge gauche suit la hauteur de cette carte. -->
+<div class="relative mt-4">
+  <div class="rounded-2xl border border-line bg-column p-5">
+    <h3 class="mono text-xs uppercase tracking-wider text-muted">{c.games.timeline}</h3>
+    <div class="marquee mt-3 border-t border-dashed border-line pt-4">
+      <div class="marquee-track">
+        {[0, 1].map((copyIdx) => (
+          <ol class="marquee-list" aria-hidden={copyIdx === 1 ? 'true' : undefined}>
+            {consoles.map((k) => (
+              <li class="text-center">
+                <div class="grid h-12 place-items-center"><img src={`/media/passions/console-${k.file}.png`} alt="" width={k.w * 3} height={k.h * 3} loading="lazy" class="pix console" style={`width:${k.w * 3}px;height:${k.h * 3}px`} /></div>
+                <p class="mt-1.5 text-xs leading-tight">{k.name}</p>
+                <p class="mono text-xs text-muted">{k.year}</p>
+              </li>
+            ))}
+          </ol>
+        ))}
+      </div>
+    </div>
+    <div tabindex="0" role="group" aria-label={c.games.list} class="marquee marquee-reverse mt-4 border-t border-dashed border-line pt-4">
+      <div class="marquee-track">
+        {[0, 1].map((copyIdx) => (
+          <ul class="marquee-list" aria-hidden={copyIdx === 1 ? 'true' : undefined}>
+            {games.map(([file, fr, en]) => (
+              <li class="text-center">
+                <img src={`/media/passions/cartridge-${file}.png`} alt="" width="64" height="64" loading="lazy" class="pix mx-auto size-16" />
+                <p class="mono mt-1.5 text-[11px] leading-tight">{lang === 'fr' ? fr : en}</p>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </div>
-  <div tabindex="0" role="group" aria-label={c.games.list} class="marquee marquee-reverse mt-4 border-t border-dashed border-line pt-4">
-    <div class="marquee-track">
-      {[0, 1].map((copyIdx) => (
-        <ul class="marquee-list" aria-hidden={copyIdx === 1 ? 'true' : undefined}>
-          {games.map(([file, fr, en]) => (
-            <li class="text-center">
-              <img src={`/media/passions/cartridge-${file}.png`} alt="" width="64" height="64" loading="lazy" class="pix mx-auto size-16" />
-              <p class="mono mt-1.5 text-[11px] leading-tight">{lang === 'fr' ? fr : en}</p>
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  </div>
+  <SpaceGame lang={lang} />
 </div>
 
 <div class="mt-4 flex items-center gap-5 rounded-2xl border border-line bg-column p-5">
@@ -134,7 +139,8 @@ const icon = (svg: string) => svg.replace(/<title>.*?<\/title>/, '').replace('<s
   .hint { display: none; }
   .hint-click { display: inline; }
   @media (hover: none) { .hint-click { display: none; } .hint-touch { display: inline; } }
-  @media (hover: hover) { :global(html[data-audio-armed]) .hint-click { display: none; } }
+  /* La place reste réservée : sinon le premier clic sur la page la décale, et ce clic peut se perdre. */
+  @media (hover: hover) { :global(html[data-audio-armed]) .hint-click { visibility: hidden; } }
   [data-album].is-playing .hint { color: var(--color-accent); }
   .album[aria-pressed='true'] { outline: none; }
   @media (prefers-reduced-motion: no-preference) {
