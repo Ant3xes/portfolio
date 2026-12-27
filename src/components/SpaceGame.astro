@@ -1,0 +1,327 @@
+---
+// Jeu de tir spatial dans la marge gauche (dès 1280 px), ancré à la carte qui le précède dans le DOM.
+import { ui, type Lang } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].game;
+---
+<div class="shooter-rail">
+  <section class="shooter" aria-label={t.label} data-shooter data-texts={JSON.stringify(t)} hidden>
+    <p class="bar mono">
+      <span>{t.score} <b data-score>0</b></span>
+      <span data-lives role="img"></span>
+    </p>
+    <p class="bar mono best"><span>{t.best} <b data-best>0</b></span></p>
+    <div class="stage">
+      <canvas tabindex="0" role="application" aria-label={t.canvas} aria-describedby="shooter-hint"></canvas>
+      <p class="banner mono" data-banner role="status"></p>
+    </div>
+    <button type="button" class="play" data-play>{t.play}</button>
+    <p class="hint" id="shooter-hint">{t.hint}</p>
+  </section>
+</div>
+
+<style>
+  /* Sous 1280 px il n’y a pas de marge : pas de jeu. */
+  .shooter-rail { display: none; }
+  @media (min-width: 1280px) {
+    /* Centré sur la hauteur de la carte, à gauche de la colonne (retrait de section, 1 px de filet). */
+    .shooter-rail {
+      display: flex; flex-direction: column; justify-content: center; position: absolute; top: 0; bottom: 0;
+      right: calc(100% + var(--gutter) + 1px + 8px);
+    }
+  }
+  /* Échelle entière : un pixel du terrain (100 × 200) vaut 2 puis 3 pixels CSS. */
+  .shooter {
+    --scale: 2; flex-shrink: 0; width: calc(100px * var(--scale) + 10px); padding: 4px;
+    border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-column);
+  }
+  .shooter[hidden] { display: none; }
+  @media (min-width: 1432px) and (min-height: 720px) { .shooter { --scale: 3; } }
+  .bar { display: flex; justify-content: space-between; gap: .5rem; font-size: .6875rem; line-height: 1.1rem; white-space: nowrap; }
+  .bar b { color: var(--color-accent); font-variant-numeric: tabular-nums; }
+  .best { color: var(--color-muted); }
+  .stage { position: relative; margin-top: 2px; }
+  canvas {
+    display: block; width: calc(100px * var(--scale)); height: calc(200px * var(--scale)); image-rendering: pixelated;
+    background: #07070f; outline-offset: 1px; user-select: none; -webkit-user-select: none;
+  }
+  canvas:focus { outline: 2px solid var(--color-accent); }
+  .shooter[data-running] canvas { touch-action: none; cursor: crosshair; }
+  .banner {
+    position: absolute; left: 50%; top: 45%; translate: -50% -50%; width: max-content; max-width: 90%; pointer-events: none;
+    padding: .25rem .6rem; border-radius: .4rem; background: #07070fe0; color: #fff; font-size: .8rem; font-weight: 700; text-align: center;
+  }
+  .banner:empty { display: none; }
+  .play {
+    display: block; width: 100%; height: 1.75rem; margin-top: 4px; cursor: pointer;
+    border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-paper);
+    font-size: .75rem; font-weight: 600;
+  }
+  .play:hover { border-color: var(--color-accent); }
+  .hint { margin-top: 4px; font-size: .625rem; line-height: .875rem; text-align: center; color: var(--color-muted); }
+  /* La mascotte de la page s’efface pendant la partie. */
+  :global(html[data-shooter-running] .vicky:not([data-scene])) { opacity: 0; pointer-events: none; }
+</style>
+
+<script>
+  import { autopilot, createGame, step, BOOM_TIME, HEIGHT, WIDTH, type Game, type Input } from '../game/shooter';
+
+  // Sprites originaux, un caractère par pixel, vus de dessus.
+  // Chasseur rebelle : fuselage effilé, ailes en X, canons en bout d’aile.
+  const FIGHTER = [
+    '......w......',
+    '......w......',
+    'r....www....r',
+    'g....wcw....g',
+    'gw...wcw...wg',
+    '.gww.www.wwg.',
+    '...gwwrwwg...',
+    '.....wrw.....',
+    '...gwwwwwg...',
+    '.gww.gwg.wwg.',
+    'gw...o.o...wg',
+    'r...........r',
+  ];
+  // Chasseur impérial : cockpit rond entre deux panneaux hexagonaux.
+  const HUNTER = [
+    '.g.......g.',
+    'gd.......dg',
+    'gd..lll..dg',
+    'gd.lkkkl.dg',
+    'gdllkGklldg',
+    'gd.lkkkl.dg',
+    'gd..lll..dg',
+    'gd.......dg',
+    '.g.......g.',
+  ];
+  const COLORS: Record<string, string> = {
+    w: '#e8e8ee', g: '#9a9aa8', d: '#3b3d52', l: '#b9bccd', k: '#161724', G: '#7dff8a', c: '#6fd3ff', r: '#ff4d4d', o: '#ffa23a',
+  };
+  // Étoiles : positions fixes, trois vitesses.
+  const STARS = Array.from({ length: 54 }, (_, i) => ({ x: (i * 37 + 11) % WIDTH, y: (i * 79 + i * i * 7) % HEIGHT, depth: i % 3 }));
+
+  const root = document.querySelector<HTMLElement>('[data-shooter]');
+  if (root) initShooter(root);
+
+  function initShooter(root: HTMLElement) {
+    const canvas = root.querySelector('canvas')!;
+    const screen = canvas.getContext('2d');
+    const buffer = Object.assign(document.createElement('canvas'), { width: WIDTH, height: HEIGHT });
+    const ctx = buffer.getContext('2d');
+    if (!screen || !ctx) return;
+    const texts = JSON.parse(root.dataset.texts!) as Record<string, string>;
+    const button = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const banner = root.querySelector<HTMLElement>('[data-banner]')!;
+    const scoreText = root.querySelector<HTMLElement>('[data-score]')!;
+    const bestText = root.querySelector<HTMLElement>('[data-best]')!;
+    const livesText = root.querySelector<HTMLElement>('[data-lives]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let best = 0;
+    try { best = Number(localStorage.getItem('shooter-best')) || 0; } catch { /* Stockage indisponible. */ }
+    /** Démonstration : quelques secondes d’avance pour que des ennemis soient déjà à l’écran. */
+    const demo = () => {
+      const g = createGame(7);
+      for (let i = 0; i < 240; i += 1) step(g, 1 / 60, autopilot(g));
+      return g;
+    };
+    let game: Game = demo();
+    /** « idle » : démonstration sans score ; les autres états sont ceux de la partie du visiteur. */
+    let mode: 'idle' | 'running' | 'paused' | 'over' = 'idle';
+    let visible = false, frame = 0, last = 0, clock = 0, overAt = 0;
+    let target: Input['target'], firing = false;
+    const keys = new Set<string>();
+
+    const rect = (color: string, x: number, y: number, w: number, h: number) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x), Math.round(y), w, h);
+    };
+    const sprite = (rows: string[], x: number, y: number) => {
+      const left = Math.round(x - rows[0].length / 2), top = Math.round(y - rows.length / 2);
+      rows.forEach((row, j) => [...row].forEach((c, i) => { if (c !== '.') rect(COLORS[c], left + i, top + j, 1, 1); }));
+    };
+
+    function draw() {
+      rect('#07070f', 0, 0, WIDTH, HEIGHT);
+      for (const s of STARS) rect(['#3d3f5c', '#7c80a8', '#e8e8ff'][s.depth], s.x, (s.y + clock * (8 + s.depth * 14)) % HEIGHT, 1, 1);
+      for (const b of game.shots) rect('#ff4d4d', b.x, b.y - 2, 1, 5);
+      for (const b of game.bullets) rect('#4dff6a', b.x, b.y - 2, 1, 5);
+      for (const e of game.enemies) sprite(HUNTER, e.x, e.y);
+      // Clignote pendant le répit qui suit une touche.
+      if (!game.over && !(game.ship.safe && Math.floor(game.ship.safe * 10) % 2)) sprite(FIGHTER, game.ship.x, game.ship.y);
+      for (const boom of game.booms) {
+        const k = boom.age / BOOM_TIME, r = 2 + k * 8;
+        for (let i = 0; i < 8; i += 1) {
+          const a = i * Math.PI / 4;
+          rect(i % 2 ? '#ffd257' : '#ff7a2f', boom.x + Math.cos(a) * r, boom.y + Math.sin(a) * r, 2, 2);
+        }
+        if (k < .5) rect('#fff6d5', boom.x - 2, boom.y - 2, 4, 4);
+      }
+      screen!.imageSmoothingEnabled = false;
+      screen!.drawImage(buffer, 0, 0, canvas.width, canvas.height);
+    }
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      draw();
+    }
+
+    // La boucle ne tourne que si quelque chose doit bouger à l’écran.
+    const animating = () => visible && !document.hidden
+      && (mode === 'running' || (mode === 'over' && game.booms.length > 0) || (mode === 'idle' && !reduced.matches));
+    function tick(now: number) {
+      frame = 0;
+      if (!animating()) return;
+      const dt = Math.min((now - (last || now)) / 1000, 1 / 30);
+      last = now;
+      clock += dt;
+      let input: Input;
+      if (mode === 'idle') input = autopilot(game);
+      else {
+        const down = (...codes: string[]) => Number(codes.some(code => keys.has(code)));
+        const dir = { x: down('ArrowRight', 'KeyD') - down('ArrowLeft', 'KeyA'), y: down('ArrowDown', 'KeyS') - down('ArrowUp', 'KeyW') };
+        input = { dir, target, fire: firing || keys.has('Space') };
+      }
+      step(game, dt, input);
+      if (mode === 'idle') {
+        game.lives = 3;
+        game.over = false;
+        if (game.wave > 4) game = demo();
+      } else if (mode === 'running') {
+        render();
+        if (game.over) finish();
+      }
+      draw();
+      if (animating()) frame = requestAnimationFrame(tick);
+    }
+    function wake() {
+      if (!frame && animating()) { last = 0; frame = requestAnimationFrame(tick); }
+    }
+
+    function render() {
+      const playing = mode !== 'idle';
+      const lives = playing ? game.lives : 3;
+      scoreText.textContent = String(playing ? game.score : 0);
+      bestText.textContent = String(best);
+      livesText.textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
+      livesText.setAttribute('aria-label', `${texts.lives} : ${lives}`);
+    }
+
+    function setMode(next: typeof mode) {
+      mode = next;
+      game.paused = mode === 'paused';
+      keys.clear();
+      target = undefined;
+      firing = false;
+      root.toggleAttribute('data-running', mode === 'running');
+      document.documentElement.toggleAttribute('data-shooter-running', mode === 'running');
+      button.textContent = mode === 'running' ? texts.pause : mode === 'paused' ? texts.resume : mode === 'over' ? texts.replay : texts.play;
+      banner.textContent = mode === 'paused' ? texts.paused : mode === 'over' ? `${texts.over} · ${game.score}` : '';
+      render();
+      draw();
+      wake();
+    }
+
+    function finish() {
+      if (game.score > best) {
+        best = game.score;
+        try { localStorage.setItem('shooter-best', String(best)); } catch { /* Stockage indisponible. */ }
+      }
+      overAt = performance.now();
+      setMode('over');
+    }
+
+    function start() {
+      if (mode === 'idle' || mode === 'over') game = createGame(1 + Math.floor(Math.random() * 1e6));
+      setMode('running');
+      canvas.focus({ preventScroll: true });
+    }
+    const pause = () => { if (mode === 'running') setMode('paused'); };
+
+    button.addEventListener('click', () => (mode === 'running' ? pause() : start()));
+    // Safari ne donne pas le focus aux boutons au clic : le terrain le perdrait, la partie passerait
+    // en pause avant le clic, qui la relancerait aussitôt. Le focus reste donc où il est.
+    button.addEventListener('mousedown', event => event.preventDefault());
+    root.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === 'Escape') {
+        if (mode === 'idle' && document.activeElement !== canvas) return;
+        event.preventDefault();
+        pause();
+        button.focus({ preventScroll: true });
+      } else if (mode === 'running' && /^(Arrow(Up|Down|Left|Right)|Key[WASD]|Space)$/.test(event.code)) {
+        // « code » désigne la touche physique : KeyW, A, S, D couvrent aussi ZQSD en AZERTY.
+        event.preventDefault();
+        keys.add(event.code);
+        if (event.code !== 'Space') target = undefined;
+      } else if (event.target === canvas && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        // Espace encore martelé à l’instant de la défaite : ne relance pas et ne fait pas défiler.
+        if (!event.repeat && !(mode === 'over' && performance.now() - overAt < 1000)) start();
+      }
+    });
+    root.addEventListener('keyup', event => keys.delete(event.code));
+    // Quitter le jeu (tabulation, clic ailleurs, autre fenêtre) met la partie en pause.
+    root.addEventListener('focusout', event => {
+      if (!root.contains(event.relatedTarget as Node | null)) pause();
+    });
+    // WebKit garde parfois le focus sur le terrain quand on clique ailleurs : focusout ne suffit pas.
+    document.addEventListener('pointerdown', event => {
+      if (!root.contains(event.target as Node)) pause();
+    });
+
+    const aim = (event: PointerEvent) => {
+      const box = canvas.getBoundingClientRect();
+      target = { x: (event.clientX - box.left) / box.width * WIDTH, y: (event.clientY - box.top) / box.height * HEIGHT };
+    };
+    canvas.addEventListener('pointerdown', event => {
+      if (mode !== 'running' || !event.isPrimary || event.button !== 0) return;
+      event.preventDefault();
+      canvas.focus({ preventScroll: true });
+      canvas.setPointerCapture(event.pointerId);
+      firing = true;
+      aim(event);
+    });
+    canvas.addEventListener('pointermove', event => { if (mode === 'running') aim(event); });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      canvas.addEventListener(type, () => { firing = false; });
+    }
+
+    // Aucun objet du décor de gauche sous le jeu : ceux qui le croisent, flottement compris, sont masqués.
+    const gutter = document.querySelector<HTMLElement>('.decor .gutter-l');
+    let queued = 0;
+    function clearDecor() {
+      queued = 0;
+      if (!gutter) return;
+      const game = root.getBoundingClientRect(), origin = gutter.getBoundingClientRect();
+      for (const piece of gutter.querySelectorAll<HTMLElement>('.piece')) {
+        // Boîte de mise en page (sans l’animation), élargie de la flottaison, de la rotation et du scotch.
+        const left = origin.left + piece.offsetLeft, top = origin.top + piece.offsetTop;
+        const air = 28 + piece.offsetWidth * .12;
+        const crosses = game.width > 0 && left + piece.offsetWidth + air > game.left && left - air < game.right
+          && top + piece.offsetHeight + air > game.top && top - air < game.bottom;
+        piece.style.visibility = crosses ? 'hidden' : '';
+      }
+    }
+    const queueDecor = () => { queued ||= requestAnimationFrame(clearDecor); };
+
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else wake(); });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) wake(); else pause();
+    }).observe(canvas);
+    new ResizeObserver(() => { resize(); queueDecor(); }).observe(canvas);
+    // La hauteur de la page (polices, calendrier, langue) déplace la carte, donc le jeu et le décor.
+    new ResizeObserver(queueDecor).observe(document.body);
+    addEventListener('resize', queueDecor);
+    reduced.addEventListener('change', wake);
+
+    root.hidden = false;
+    render();
+    resize();
+    queueDecor();
+  }
+</script>

@@ -80,6 +80,7 @@ Les marques restent la propriété de leurs titulaires ; leur utilisation identi
 
 ## Barre de menu et polices de texte (retours 3)
 
+- **Jeu de tir spatial** (marge gauche) : sprites en pixel art et code originaux dans `SpaceGame.astro` et `src/game/shooter.ts`, sans ressource externe ni son ; clin d'œil à *Star Wars*, marque de ses ayants droit.
 - **Vicky (jour/nuit)** : poses originales de descente, d’appui et de traction dessinées dans `Vicky.astro`, sans ressource externe.
 - **Polices de texte d’essai** (DM Sans, Source Serif 4, IBM Plex Sans, Public Sans) : SIL OFL 1.1, via [Fontsource](https://fontsource.org/), notices dans `public/fonts/text/<police>/OFL.txt`.
 - **Données du calendrier GitHub** : API publique [github-contributions-api.jogruber.de](https://github-contributions-api.jogruber.de/), appelée par le navigateur au chargement ; repli sur les données relevées au build.
