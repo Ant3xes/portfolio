@@ -58,6 +58,11 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Polaroïds (Faucon Millenium en Lego, DJ Necklow, Low Record) : photos de Romain, miniatures 280 px dans `public/media/collage/`.
 - Logo Low Record : fichier fourni par Romain.
 
+## Fin de page
+
+- Étoile noire : dessin original en pixel art, calculé au build par `FinalScene.astro`, sans ressource externe ; clin d'œil à *Star Wars*, marque de ses ayants droit.
+- Nom en particules : code original ; l'idée vient du bas de page de [swamiabhishek45.online](https://swamiabhishek45.online/), dont aucun code n'est repris.
+
 ## Stack
 
 - Logos des technologies : [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons) (CC0), dont Claude pour Claude Code ; Java, Karma et Playwright : [Devicon](https://github.com/devicons/devicon/tree/master/icons) (MIT).
