@@ -2,8 +2,6 @@
 
 ## Intro et contact
 
-- **Clic du portrait** (`portrait-click.mp3`) : `Audio/click_001.ogg` de Kenney, [Interface Sounds](https://opengameart.org/content/interface-sounds), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Converti en MP3 mono, niveau réduit.
-- **Statique du portrait** (`portrait-static.mp3`) : extrait de `ScatterNoise1.mp3` de xhunterko, [Static](https://opengameart.org/content/static), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Extrait de 220 ms avec fondus, courte amorce silencieuse et niveau réduit.
 - **Pictogrammes** : [Lucide](https://lucide.dev/icons/) (voir [`public/licenses/lucide.txt`](../public/licenses/lucide.txt)) et [Bootstrap Icons](https://icons.getbootstrap.com/) pour les logos GitHub et LinkedIn (voir [`public/licenses/bootstrap-icons.txt`](../public/licenses/bootstrap-icons.txt)).
 
 ## Vidéos de projet
@@ -53,8 +51,6 @@ Les vidéos et leurs posters sont des captures des interfaces des projets, sans 
 - Dessins (platine, Game Boy, Pokéball, etc.) : originaux, dessinés pour le portfolio.
 - Décor des retours 4 : six objets originaux en pixel art dans la palette de Vicky (`src/assets/decor/`). Les six cliparts des retours 3 sont retirés.
 - Retirés du décor (retours 3) : le dessin en haut à droite, le Pikachu et l'avion.
-- Sprites de consoles : [gamicons](https://github.com/scurker/gamicons) de Jason Wilson (MIT) ; sprites de Pokémon : [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
-- Halo : [Master Chief Icon](http://pixeljoint.com/pixelart/1254.htm) par sedgemonkey (Pixel Joint). Battlefield : [American M1 Helmet](https://pixeljoint.com/pixelart/106473.htm) par TheWellplayed (Pixel Joint). Final Fantasy : [Chocobo](https://pixieengine.com/sprites/9780-chocobo) par Goomba (Pixie Engine). Fonds retirés, rien d’autre modifié.
 - Polaroïds (Faucon Millenium en Lego, DJ Necklow, Low Record) : photos de Romain, miniatures 280 px dans `public/media/collage/`.
 - Logo Low Record : fichier fourni par Romain.
 

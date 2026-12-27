@@ -12,8 +12,7 @@ export const ui = {
     description:
       'Romain Pereira, développeur web freelance. Projets au forfait et missions en régie.',
     skip: 'Aller au contenu',
-    loading: 'Chargement',
-    nav: { offers: 'Offre', projects: 'Projets', experience: 'Expérience', contact: 'Contact' },
+    nav: { projects: 'Projets', experience: 'Expérience', contact: 'Contact' },
     dock: { label: 'Navigation principale', home: 'Accueil', cv: 'CV', light: 'Passer au thème clair', dark: 'Passer au thème sombre' },
     role: { prefix: 'Développeur', separator: ' ', suffixes: ['web freelance', 'React & Next.js', 'full-stack'], label: 'Développeur web freelance full-stack (React & Next.js)' },
     intro: [
@@ -79,13 +78,10 @@ export const ui = {
     slots: {
       projects: 'Projets',
       experience: 'Expérience',
-      lowrecord: 'Low Record',
       passions: 'Passions',
       travel: 'Voyages',
       stack: 'Stack',
-      github: 'GitHub',
     },
-    soon: 'Bientôt',
     footer: 'Romain Pereira',
     notFound: { title: 'Page introuvable', text: 'Cette page n’existe pas.', back: 'Retour à l’accueil' },
   },
@@ -95,8 +91,7 @@ export const ui = {
     description:
       'Romain Pereira, freelance web developer. Fixed-price projects and freelance assignments.',
     skip: 'Skip to content',
-    loading: 'Loading',
-    nav: { offers: 'Services', projects: 'Projects', experience: 'Experience', contact: 'Contact' },
+    nav: { projects: 'Projects', experience: 'Experience', contact: 'Contact' },
     dock: { label: 'Primary navigation', home: 'Home', cv: 'CV', light: 'Switch to light theme', dark: 'Switch to dark theme' },
     role: { prefix: 'Developer', separator: ' — ', suffixes: ['freelance web', 'React & Next.js', 'full-stack'], label: 'Freelance full-stack web developer (React & Next.js)' },
     intro: [
@@ -161,13 +156,10 @@ export const ui = {
     slots: {
       projects: 'Projects',
       experience: 'Experience',
-      lowrecord: 'Low Record',
       passions: 'Interests',
       travel: 'Travels',
       stack: 'Stack',
-      github: 'GitHub',
     },
-    soon: 'Coming soon',
     footer: 'Romain Pereira',
     notFound: { title: 'Page not found', text: 'This page does not exist.', back: 'Back to home' },
   },
