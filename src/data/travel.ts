@@ -99,7 +99,10 @@ const strasbourg4 = photo('strasbourg-4', label('Les quais de l’Ill sous le so
 const strasbourg5 = photo('strasbourg-5', label('Les Ponts Couverts de Strasbourg la nuit', 'The Ponts Couverts of Strasbourg at night'));
 const veniseVue4 = photo('venise-vue-4', label('À deux devant les maisons colorées de Burano', 'The two of us in front of the colourful houses of Burano'));
 const france20202 = photo('france-2020-2', label('Lune sur la mer vue depuis la plage', 'Moon over the sea seen from the beach'), true);
-const france20204 = photo('france-2020-4', label('Cime des arbres sous les nuages', 'Treetops under the clouds'), true);
+const france20205 = photo('france-2020-5', label('Grande plage bordée de dunes avec un phare au loin', 'Wide beach lined with dunes and a lighthouse in the distance'));
+const rampage20233 = photo('rampage-2023-3', label('Anneau lumineux et écrans au-dessus de la foule à Rampage', 'Ring of light and screens above the crowd at Rampage'), true);
+const rampage20234 = photo('rampage-2023-4', label('Lasers bleus et bras levés à Rampage', 'Blue lasers and raised arms at Rampage'), true);
+const belgique3 = photo('belgique-3', label('Lasers violets au-dessus de la foule en Belgique', 'Purple lasers above the crowd in Belgium'));
 
 // Repères schématiques de villes/régions (aucun itinéraire ni position personnelle).
 export const trips: readonly Trip[] = [
@@ -115,14 +118,14 @@ export const trips: readonly Trip[] = [
   { place: label('Toulon'), month: '2023-08', country: 'FRA', area: [5.9, 43.1], photos: [toulon1, toulon2, toulon4, toulon5] },
   { place: label('Hambourg', 'Hamburg'), month: '2023-06', country: 'DEU', area: [9.6, 53.6], photos: [hambourgAlster1, hambourgAlster2, hambourgAlster3, hambourgAlster4] },
   { place: label('Hambourg', 'Hamburg'), month: '2023-06', country: 'DEU', area: [10.4, 53.6], photos: [hambourgParc1, hambourgParc2, hambourgParc3, hambourgParc5] },
-  { place: label('Rampage (Belgique)', 'Rampage (Belgium)'), month: '2023-03', country: 'BEL', area: [4, 51.1], photos: [rampagePaysage, rampageScene] },
+  { place: label('Rampage (Belgique)', 'Rampage (Belgium)'), month: '2023-03', country: 'BEL', area: [4, 51.1], photos: [rampagePaysage, rampageScene, rampage20234, rampage20233] },
   { place: label('Annecy'), month: '2023-02', country: 'FRA', area: [6, 46], photos: [annecy1, annecy2, annecy4, annecy5] },
   { place: label('Rampage (Belgique)', 'Rampage (Belgium)'), month: '2022-10', country: 'BEL', area: [5.2, 51.1], photos: [rampageIndoor, rampage20223, rampage20224, rampage20225] },
   { place: label('Bretagne', 'Brittany'), month: '2022-09', country: 'FRA', area: [-3.8, 48.2], photos: [bretagneDunes1, bretagneDunes2, bretagneDunes3] },
   { place: label('Dour'), month: '2022-07', country: 'BEL', area: [3.8, 50.3], photos: [dour, dourNuit1, dourNuit3, dourNuit4] },
-  { place: label('Belgique', 'Belgium'), month: '2022-07', country: 'BEL', area: [4.8, 50.5], photos: [belgique1, belgique2] },
+  { place: label('Belgique', 'Belgium'), month: '2022-07', country: 'BEL', area: [4.8, 50.5], photos: [belgique1, belgique2, belgique3] },
   { place: label('Pays-Bas', 'Netherlands'), month: '2022-05', country: 'NLD', area: [5.5, 52.3], photos: [paysBas1, paysBas2, paysBas3, paysBas5] },
   { place: label('Strasbourg'), month: '2021-12', country: 'FRA', area: [7.7, 48.6], photos: [strasbourg1, strasbourg3, strasbourg4, strasbourg5] },
   { place: label('Venise', 'Venice'), month: '2020-08', endMonth: '2020-09', country: 'ITA', area: [12.3, 45.4], photos: [venise, veniseVue1, veniseVue2, veniseVue4] },
-  { place: label('France'), month: '2020-07', country: 'FRA', area: [2.2, 46.5], photos: [france20201, france20202, france20204] },
+  { place: label('France'), month: '2020-07', country: 'FRA', area: [2.2, 46.5], photos: [france20201, france20205, france20202] },
 ];
