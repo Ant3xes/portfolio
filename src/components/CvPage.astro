@@ -12,7 +12,7 @@ const c = copy[lang].cv;
   <div class="relative z-10 mx-auto max-w-3xl column">
     <Header lang={lang} hrefs={CV_PATHS} />
     <main id="main" class="px-5 py-8 sm:px-8 sm:py-10">
-      <a href={lang === 'fr' ? '/' : '/en/'} class="text-sm text-muted underline-offset-4 hover:text-ink" data-plan>{ui[lang].dock.home}</a>
+      <a href={lang === 'fr' ? '/' : '/en/'} class="text-sm text-muted underline-offset-4 hover:text-ink hover:underline" data-plan>{ui[lang].dock.home}</a>
       <h1 class="mt-4 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">{c.title}</h1>
       <p class="mt-2 text-sm text-muted" data-plan="intro">{c.hint}</p>
       <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
