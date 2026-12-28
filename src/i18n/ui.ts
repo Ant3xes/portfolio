@@ -35,8 +35,9 @@ export const ui = {
     photoSwap: 'Changer de photo',
     game: {
       label: 'Mini-jeu de tir spatial',
-      canvas: 'Espace aérien. Flèches, ZQSD ou souris pour piloter, Espace ou clic pour tirer, Échap pour sortir.',
-      hint: 'Flèches, ZQSD ou souris. Espace ou clic : tirer. Échap : pause.',
+      canvas: 'Terrain du jeu de tir spatial',
+      hint: 'Flèches, ZQSD, WASD ou souris : piloter. Espace ou clic : tirer. Échap : pause.',
+      touch: 'Glissez sur le terrain pour piloter. Le vaisseau tire tant que vous touchez l’écran.',
       play: 'Jouer',
       pause: 'Pause',
       resume: 'Reprendre',
@@ -118,8 +119,9 @@ export const ui = {
     photoSwap: 'Switch photo',
     game: {
       label: 'Space shooter mini game',
-      canvas: 'Airspace. Arrow keys, WASD or mouse to fly, Space or click to fire, Escape to leave.',
-      hint: 'Arrows, WASD or mouse. Space or click: fire. Esc: pause.',
+      canvas: 'Space shooter playfield',
+      hint: 'Arrows, WASD, ZQSD or mouse: steer. Space or click: fire. Esc: pause.',
+      touch: 'Drag across the playfield to steer. Your ship fires as long as you touch the screen.',
       play: 'Play',
       pause: 'Pause',
       resume: 'Resume',
