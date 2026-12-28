@@ -1,5 +1,8 @@
 ---
-// Fin de l'accueil : le nom en très grand, l'Étoile noire en pixel art qui se lève derrière.
+// Fin de l’accueil : le jeu, puis le nom, devant l’Étoile noire en pixel art.
+import SpaceGame from './SpaceGame.astro';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
 // Dessin original, calculé au build : une grille de SIZE × SIZE pixels en cinq gris.
 const SIZE = 72;
 const LIGHT = [-0.5, -0.56, 0.66];
@@ -44,25 +47,29 @@ for (let y = 0; y < SIZE; y++) {
   }
 }
 ---
-<!-- Décorative : le nom est déjà dans le titre et le pied de page. -->
-<div class="final-scene" aria-hidden="true" data-final>
-  <svg class="star" viewBox={`0 0 ${SIZE} ${SIZE}`} shape-rendering="crispEdges" focusable="false">
+<div class="final-scene" data-final>
+  <svg class="star" viewBox={`0 0 ${SIZE} ${SIZE}`} shape-rendering="crispEdges" focusable="false" aria-hidden="true">
     {paths.map((d, i) => <path d={d} style={`fill:var(--star-${i})`} />)}
   </svg>
-  <p class="name" data-name><span>Romain</span> <span>Pereira</span></p>
-  <canvas></canvas>
+  <SpaceGame lang={lang} />
+  <!-- Le nom est déjà dans le titre et le pied de page. -->
+  <div class="signature" data-signature aria-hidden="true">
+    <p class="name" data-name><span>Romain</span> <span>Pereira</span></p>
+    <canvas></canvas>
+  </div>
 </div>
 
 <style>
   .final-scene {
-    --star: min(80cqw, 32rem);
-    --star-0: #15151b; --star-1: #24242c; --star-2: #32323c; --star-3: #42424d; --star-4: #575762;
-    position: relative;
+    --star: min(94cqw, 42rem);
+    --star-0: #22222b; --star-1: #373741; --star-2: #4a4a56; --star-3: #62626f; --star-4: #7a7a86;
+    position: relative; isolation: isolate;
     /* Sort de la colonne : toute la largeur de la page, jusqu'à 90rem. */
     width: min(100cqw, 90rem);
     margin-inline: calc(50% - min(50cqw, 45rem));
-    height: calc(var(--star) * .96);
-    overflow: hidden;
+    display: grid; align-content: end;
+    min-height: min(80cqw, 32rem); padding-top: 1.5rem;
+    overflow: clip;
     background: var(--color-paper);
   }
   :global(html[data-theme='light']) .final-scene {
@@ -76,11 +83,13 @@ for (let y = 0; y < SIZE; y++) {
     left: calc(50% - var(--star) / 2);
     bottom: calc(var(--star) * -.08);
   }
+  @media (max-width: 639px) {
+    /* Sur la signature empilée, remonter la cuvette jusque dans le terrain. */
+    .star { bottom: min(11cqw, 3rem); }
+  }
 
+  .signature { position: relative; padding: 1.75rem 0 .75rem; }
   .name {
-    position: absolute;
-    inset-inline: 0;
-    bottom: .75rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -96,11 +105,11 @@ for (let y = 0; y < SIZE; y++) {
     .name { flex-direction: row; justify-content: center; gap: .28em; font-size: min(8.4cqw, 7.56rem); }
   }
 
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .signature canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
   @media screen and (prefers-reduced-motion: no-preference) {
-    /* « armed » est posé par le script : sans lui, la scène finale est affichée. */
-    .final-scene[data-armed] .star { translate: 0 100%; }
+    /* Les attributs sont posés par le script : sans lui, le décor reste visible. */
+    .final-scene[data-star-ready]:not([data-up]) .star { translate: 0 100%; }
     .final-scene[data-armed] .name { opacity: 0; }
     .final-scene[data-up] .star { translate: 0; transition: translate 2.6s cubic-bezier(.2, .7, .2, 1); }
     .final-scene[data-particles] .name { opacity: 0; }
@@ -116,8 +125,9 @@ for (let y = 0; y < SIZE; y++) {
   if (scene) initScene(scene);
 
   function initScene(scene: HTMLElement) {
+    const signature = scene.querySelector<HTMLElement>('[data-signature]')!;
     const name = scene.querySelector<HTMLElement>('[data-name]')!;
-    const canvas = scene.querySelector('canvas')!;
+    const canvas = signature.querySelector('canvas')!;
     const ctx = canvas.getContext('2d');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     if (!ctx || reduced.matches || !('IntersectionObserver' in window)) return;
@@ -128,7 +138,7 @@ for (let y = 0; y < SIZE; y++) {
 
     // Relève les pixels du texte tel qu'il est posé dans la page.
     function sample() {
-      const box = scene.getBoundingClientRect();
+      const box = signature.getBoundingClientRect();
       const width = Math.round(box.width), height = Math.round(box.height);
       const buffer = Object.assign(document.createElement('canvas'), { width, height });
       const draw = buffer.getContext('2d', { willReadFrequently: true })!;
@@ -210,11 +220,18 @@ for (let y = 0; y < SIZE; y++) {
       frame = requestAnimationFrame(tick);
     }
 
+    scene.setAttribute('data-star-ready', '');
+    const rise = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      rise.disconnect();
+      scene.setAttribute('data-up', '');
+    }, { rootMargin: '0px 0px 180px' });
+    rise.observe(scene);
+
     scene.setAttribute('data-armed', '');
     const observer = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      scene.setAttribute('data-up', '');
       await document.fonts.ready;
       if (reduced.matches) return stop();
       sample();
@@ -224,9 +241,9 @@ for (let y = 0; y < SIZE; y++) {
     // Le nom, pas la scène : sur un écran bas, la scène n'est jamais visible en entier.
     observer.observe(name);
 
-    scene.addEventListener('pointermove', event => {
+    signature.addEventListener('pointermove', event => {
       if (event.pointerType === 'touch' || reduced.matches || scene.hasAttribute('data-armed')) return;
-      const box = scene.getBoundingClientRect();
+      const box = signature.getBoundingClientRect();
       pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
       if (frame) return;
       // Au-dessus des lettres seulement : ailleurs, le texte reste net.
@@ -235,7 +252,7 @@ for (let y = 0; y < SIZE; y++) {
       if (!dots.length) sample();
       frame = requestAnimationFrame(tick);
     });
-    scene.addEventListener('pointerleave', () => { pointer = null; });
+    signature.addEventListener('pointerleave', () => { pointer = null; });
 
     // La mise en page a changé : les points relevés ne valent plus.
     let width = scene.clientWidth;

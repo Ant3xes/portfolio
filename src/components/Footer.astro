@@ -5,7 +5,7 @@ const { lang } = Astro.props as { lang: Lang };
 // La scène de fin de page est réservée à l'accueil.
 const home = ['/', '/en', '/en/'].includes(Astro.url.pathname);
 ---
-{home && <FinalScene />}
+{home && <FinalScene lang={lang} />}
 <footer class="border-t border-line px-5 py-6 text-center text-xs text-muted sm:px-8">
   © {new Date().getFullYear()} {ui[lang].footer}
 </footer>
