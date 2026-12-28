@@ -11,25 +11,37 @@ const c = copy[lang].passions;
 // Pokémon et autres jeux mélangés dans la même ligne.
 const games = [
   ['yellow', 'Jaune', 'Yellow'],
+  ['monster-hunter-freedom-unite', 'Monster Hunter Freedom Unite', 'Monster Hunter Freedom Unite'],
   ['halo-reach', 'Halo Reach', 'Halo Reach'],
+  ['battlefield-1', 'Battlefield 1', 'Battlefield 1'],
   ['emerald', 'Émeraude', 'Emerald'],
+  ['monster-hunter-world', 'Monster Hunter: World', 'Monster Hunter: World'],
   ['final-fantasy-4', 'Final Fantasy IV', 'Final Fantasy IV'],
   ['leafgreen', 'Vert Feuille', 'LeafGreen'],
+  ['halo-5-guardians', 'Halo 5: Guardians', 'Halo 5: Guardians'],
   ['mario-64-ds', 'Super Mario 64 DS', 'Super Mario 64 DS'],
+  ['black-ops', 'Call of Duty: Black Ops', 'Call of Duty: Black Ops'],
   ['diamond', 'Diamant', 'Diamond'],
   ['mario-kart-ds', 'Mario Kart DS', 'Mario Kart DS'],
   ['platinum', 'Platine', 'Platinum'],
+  ['monster-hunter-wilds', 'Monster Hunter Wilds', 'Monster Hunter Wilds'],
   ['explorers-of-sky', 'Pokémon Donjon Mystère : Explorateurs du Ciel', 'Pokémon Mystery Dungeon: Explorers of Sky'],
+  ['halo-the-master-chief-collection', 'Halo: The Master Chief Collection', 'Halo: The Master Chief Collection'],
   ['battlefield-3', 'Battlefield 3', 'Battlefield 3'],
   ['black', 'Noire', 'Black'],
+  ['battlefield-4', 'Battlefield 4', 'Battlefield 4'],
   ['black-ops-2', 'Call of Duty: Black Ops II', 'Call of Duty: Black Ops II'],
   ['omega-ruby', 'Rubis Oméga', 'Omega Ruby'],
+  ['monster-hunter-rise', 'Monster Hunter Rise', 'Monster Hunter Rise'],
   ['borderlands-2', 'Borderlands 2', 'Borderlands 2'],
   ['lets-go-pikachu', "Let's Go Pikachu", "Let's Go Pikachu"],
+  ['halo-infinite', 'Halo Infinite', 'Halo Infinite'],
   ['smash-ultimate', 'Super Smash Bros. Ultimate', 'Super Smash Bros. Ultimate'],
   ['sword', 'Épée', 'Sword'],
+  ['battlefield-6', 'Battlefield 6', 'Battlefield 6'],
   ['final-fantasy-7-remake', 'Final Fantasy VII Remake', 'Final Fantasy VII Remake'],
   ['violet', 'Violet', 'Violet'],
+  ['grand-theft-auto-vi', 'Grand Theft Auto VI', 'Grand Theft Auto VI'],
 ] as const;
 const albums = [
   { id: '3DQueEd1Ft9PHWgovDzPKh', cover: 'ten-days' },
@@ -158,8 +170,8 @@ const icon = (svg: string) => svg.replace(/<title>.*?<\/title>/, '').replace('<s
   @media (prefers-reduced-motion: no-preference) {
     .marquee-track { animation: marquee 40s linear infinite; }
     .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-    /* Ligne des jeux plus longue (20 éléments) : durée allongée pour garder la vitesse (~32 px/s). */
-    .marquee-reverse .marquee-track { animation-direction: reverse; animation-duration: 73s; }
+    /* 32 jeux × 116 px par jeu (espacement compris) : 117 s pour garder ~32 px/s. */
+    .marquee-reverse .marquee-track { animation-direction: reverse; animation-duration: 117s; }
   }
   @media (prefers-reduced-motion: reduce) {
     .marquee { overflow-x: auto; }
