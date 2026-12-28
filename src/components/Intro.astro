@@ -11,7 +11,7 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
 ---
 <section class="px-5 py-8 sm:px-8 sm:pt-10" aria-labelledby="intro-title">
   <div class="flex items-center gap-4 sm:gap-6">
-    <button type="button" class="portrait size-20 shrink-0 rounded-2xl border border-line bg-column sm:size-28" aria-label={t.photoSwap} title={t.photoSwap}>
+    <button type="button" class="portrait size-20 shrink-0 rounded-2xl border border-line bg-column sm:size-28" aria-label={t.photoSwap} title={t.photoSwap} data-plan="avatar">
       <Image src={photo} alt={t.photoAlt} width={192} height={192} densities={[1, 2]} format="webp" loading="eager" class="portrait-main" />
       <img class="portrait-alt" src="/media/photos/necklow-portrait-thumb.webp" alt="" width="192" height="192" />
       <canvas class="portrait-fx" aria-hidden="true"></canvas>
@@ -19,21 +19,21 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
     <div class="min-w-0">
       <h1 id="intro-title" class="font-serif text-3xl leading-tight tracking-tight sm:text-5xl">Romain Pereira</h1>
       <p class="sr-only">{t.role.label}</p>
-      <p class="text-sm font-medium text-accent sm:text-base" aria-hidden="true">
+      <p class="text-sm font-medium text-accent sm:text-base" aria-hidden="true" data-plan>
         {t.role.prefix}{t.role.separator}<span data-role-suffixes={JSON.stringify(t.role.suffixes)}>{t.role.suffixes[0]}</span>
       </p>
-      <p class="mt-1 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs text-muted sm:gap-x-2 sm:text-sm" data-overview>
+      <p class="mt-1 flex flex-wrap items-baseline gap-x-1 gap-y-0.5 text-xs text-muted sm:gap-x-2 sm:text-sm" data-overview data-plan="overview">
         <span>{t.info.place}</span>
-        <span class="whitespace-nowrap"><span aria-hidden="true">· </span>{t.info.clock} <ParisClock client:only="react"><span slot="fallback">–:–</span></ParisClock></span>
+        <span class="whitespace-nowrap"><span aria-hidden="true">· </span>{t.info.clock} <span class="mono inline-block w-[5ch] tabular-nums"><ParisClock client:only="react"><span slot="fallback">–:–</span></ParisClock></span></span>
         {age !== undefined && <span class="whitespace-nowrap" data-age><span aria-hidden="true">· </span>{t.info.age(age)}</span>}
       </p>
-      <a href="#contact" class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line bg-column px-2.5 py-0.5 text-xs font-medium text-ink hover:border-accent hover:underline underline-offset-4">
+      <a href="#contact" class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line bg-column px-2.5 py-0.5 text-xs font-medium text-ink hover:border-accent hover:underline underline-offset-4" data-plan>
         <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{t.available}
       </a>
     </div>
   </div>
 
-  <div class="mt-6 border-t border-line pt-5">
+  <div class="mt-6 border-t border-line pt-5" data-plan="intro">
     <p class="text-lg font-medium">{t.intro[0]}</p>
     <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted sm:text-base">
       {t.intro.slice(1).map(point => {
@@ -189,7 +189,7 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
     const start = () => {
       clearTimeout(timer);
       suffix.textContent = words[0];
-      if (reducedMotion.matches) return;
+      if (reducedMotion.matches || document.querySelector('#loader:not([hidden])')) return;
 
       let word = 0;
       let length = words[word].length;
@@ -211,6 +211,7 @@ const age = ageAtBuild(process.env.PORTFOLIO_BIRTHDATE);
       timer = setTimeout(step, 1700);
     };
     reducedMotion.addEventListener('change', start);
+    if (document.querySelector('#loader:not([hidden])')) document.addEventListener('portfolio:loader-end', start, { once: true });
     start();
   }
 </script>

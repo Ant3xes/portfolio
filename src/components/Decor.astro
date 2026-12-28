@@ -23,10 +23,10 @@ import { decorSide } from '../data/decor';
           style={`--top:${i.top}%;--p:${i.p};--s:${i.size}px;--r:${i.ratio};--rot:${i.rot}deg;--dur:${i.dur}s;--fx:${i.fx}px;--fy:${i.fy}px;--fr:${i.fr}deg;--delay:${i.delay}s;--tx:${i.tx}%;--ty:${i.ty}%;--ta:${i.ta}deg;--tw:${i.tw}px`}
         >
           <div class="bob">
-            <i class={`tape tape-${i.tape}`}></i>
+            <i class={`tape tape-${i.tape}`} data-plan></i>
             {i.photo ? (
-              <div class="art"><img class="photo" src={i.photo[0]} width={i.photo[1]} height={i.photo[2]} alt="" loading="lazy" decoding="async" /></div>
-            ) : <div class="art" set:html={i.art} />}
+              <div class="art"><img class="photo" src={i.photo[0]} width={i.photo[1]} height={i.photo[2]} alt="" loading="lazy" decoding="async" data-plan /></div>
+            ) : <div class="art" data-plan set:html={i.art} />}
           </div>
         </div>
       ))}
@@ -48,6 +48,7 @@ import { decorSide } from '../data/decor';
     }
     /* Le scotch vit dans le même conteneur que l'objet : il suit sa flottaison et sa rotation. */
     .decor .bob { position: relative; width: 100%; height: 100%; animation: decor-float var(--dur) ease-in-out infinite var(--delay); }
+    body:has(> #loader:not([hidden])) .decor .bob { animation-play-state: paused; }
     .decor .art {
       width: 100%; height: 100%;
       filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)

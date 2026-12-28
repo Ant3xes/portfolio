@@ -6,6 +6,6 @@ const { lang } = Astro.props as { lang: Lang };
 const home = ['/', '/en', '/en/'].includes(Astro.url.pathname);
 ---
 {home && <FinalScene lang={lang} />}
-<footer class="border-t border-line px-5 py-6 text-center text-xs text-muted sm:px-8">
+<footer class="border-t border-line px-5 py-6 text-center text-xs text-muted sm:px-8" data-plan>
   © {new Date().getFullYear()} {ui[lang].footer}
 </footer>

@@ -183,7 +183,7 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
       place(left, top);
     };
     const walk = () => {
-      if (!roaming || changing || drag || motion.matches) return;
+      if (!roaming || changing || drag || motion.matches || document.querySelector('#loader:not([hidden])')) return;
       const tx = rand(4, Math.max(4, maxX())), ty = rand(minY(), Math.max(minY(), maxY()));
       const ms = Math.max(1200, Math.hypot(tx - x, ty - y) / 55 * 1000);
       face(tx - x);
@@ -327,6 +327,7 @@ const { roaming = false } = Astro.props as { roaming?: boolean };
     if (roaming) {
       place(x, y);
       el.dataset.ready = '';
+      if (document.querySelector('#loader:not([hidden])')) document.addEventListener('portfolio:loader-end', walk, { once: true });
       walk();
     }
   }
