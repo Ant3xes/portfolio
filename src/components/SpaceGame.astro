@@ -123,7 +123,7 @@ const t = ui[lang].game;
     let game: Game = demo();
     /** « idle » : démonstration sans score ; les autres états sont ceux de la partie du visiteur. */
     let mode: 'idle' | 'running' | 'paused' | 'over' = 'idle';
-    let visible = false, frame = 0, last = 0, clock = 0;
+    let visible = false, frame = 0, last = 0, clock = 0, overAt = 0;
     let target: Input['target'], heldPointer: number | undefined;
     let pendingShot = false;
     const keys = new Set<string>();
@@ -222,6 +222,7 @@ const t = ui[lang].game;
         best = game.score;
         try { localStorage.setItem(BEST_KEY, String(best)); } catch { /* Stockage indisponible. */ }
       }
+      overAt = performance.now();
       setMode('over');
     }
 
@@ -237,9 +238,12 @@ const t = ui[lang].game;
     button.addEventListener('click', () => (mode === 'running' ? pause() : start()));
     // Safari ne donne pas le focus aux boutons au clic : le terrain le perdrait, la partie passerait
     // en pause avant le clic, qui la relancerait aussitôt. Le focus reste donc où il est.
-    button.addEventListener('pointerdown', event => { if (mode === 'running') event.preventDefault(); });
+    button.addEventListener('mousedown', event => event.preventDefault());
     root.addEventListener('keydown', event => {
-      if (mode !== 'running' || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      // Touches encore martelées à l’instant de la défaite : ne pas faire défiler la page.
+      if (mode === 'over' && event.target === canvas && performance.now() - overAt < 1000 && GAME_KEYS.test(event.key.toLowerCase())) event.preventDefault();
+      if (mode !== 'running') return;
       if (event.key === 'Escape') {
         event.preventDefault();
         pause();
