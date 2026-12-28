@@ -17,7 +17,7 @@ const links = [
   <ul class="contact-grid grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4">
     {links.map(({ title, href, icon, external }) => (
       <li class="min-w-0">
-        <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
+        <a data-plan href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}
           class="contact-cell flex h-full items-center gap-2 bg-paper px-3 py-3 text-sm font-medium hover:bg-column hover:text-accent focus-visible:bg-column focus-visible:text-accent sm:gap-3 sm:px-4">
           <span class="grid size-9 shrink-0 place-items-center rounded-xl border border-line bg-column"><ProfileIcon name={icon} /></span>
           <span>{title}</span>

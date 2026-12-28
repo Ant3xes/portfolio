@@ -20,14 +20,14 @@ const phones = p.images.filter((i) => i.mobile);
   <div class="relative z-10 mx-auto max-w-3xl column">
     <Header lang={lang} hrefs={hrefs} />
     <main id="main" class="px-5 py-8 sm:px-8">
-      <a href={`${home}#projets`} class="mono text-xs text-muted hover:text-ink">{c.back}</a>
+      <a href={`${home}#projets`} class="mono text-xs text-muted hover:text-ink" data-plan>{c.back}</a>
       <div class="mt-5 flex items-baseline gap-3">
-        <span class="mono text-sm text-accent">№ {p.number}</span>
-        <span class="mono rounded-full border border-ink/20 px-2 py-0.5 text-[11px] text-muted">{kindLabel[p.kind][lang]}</span>
+        <span class="mono text-sm text-accent" data-plan>№ {p.number}</span>
+        <span class="mono rounded-full border border-ink/20 px-2 py-0.5 text-[11px] text-muted" data-plan>{kindLabel[p.kind][lang]}</span>
       </div>
       <h1 class="mt-2 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">{p.title.split('_').map((part, i) => <>{i > 0 && <>_<wbr /></>}{part}</>)}</h1>
-      <p class="mt-3 text-lg leading-relaxed">{p.tagline[lang]}</p>
-      <p class="mono mt-3 text-xs text-muted">{c.status}{lang === 'fr' ? ' : ' : ': '}{p.status[lang]}</p>
+      <p class="mt-3 text-lg leading-relaxed" data-plan="intro">{p.tagline[lang]}</p>
+      <p class="mono mt-3 text-xs text-muted" data-plan>{c.status}{lang === 'fr' ? ' : ' : ': '}{p.status[lang]}</p>
 
       <section class="mt-8" aria-label={c.gallery}>
         <BrowserFrame label={p.frameUrl[lang]}>
@@ -36,18 +36,18 @@ const phones = p.images.filter((i) => i.mobile);
         {p.images.length > 0 && (
           <div class="mt-4 grid grid-cols-2 items-start gap-3">
             {shots.map((img) => (
-              <img src={img.src} alt={img.alt[lang]} width="1440" height="900" loading="lazy" class="w-full rounded-xl border border-line" />
+              <img src={img.src} alt={img.alt[lang]} width="1440" height="900" loading="lazy" class="w-full rounded-xl border border-line" data-plan />
             ))}
             {phones.map((img) => (
-              <img src={img.src} alt={img.alt[lang]} width="390" height="844" loading="lazy" class="mx-auto w-3/4 rounded-xl border border-line" />
+              <img src={img.src} alt={img.alt[lang]} width="390" height="844" loading="lazy" class="mx-auto w-3/4 rounded-xl border border-line" data-plan />
             ))}
           </div>
         )}
       </section>
 
-      <section class="mt-10"><h2 class="section-title">{c.problem}</h2><p class="mt-3 leading-relaxed text-muted">{p.problem[lang]}</p></section>
+      <section class="mt-10"><h2 class="section-title">{c.problem}</h2><p class="mt-3 leading-relaxed text-muted" data-plan>{p.problem[lang]}</p></section>
       <section class="mt-10"><h2 class="section-title">{c.delivered}</h2>
-        <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">{p.delivered[lang].map((d) => <li>{d}</li>)}</ul>
+        <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted" data-plan>{p.delivered[lang].map((d) => <li>{d}</li>)}</ul>
       </section>
       <section class="mt-10"><h2 class="section-title">{c.stack}</h2>
         <ul class="mt-3 flex flex-wrap gap-2">{p.stack.map((s) => <li class="mono rounded-full border border-line bg-column px-3 py-1 text-xs">{s}</li>)}</ul>

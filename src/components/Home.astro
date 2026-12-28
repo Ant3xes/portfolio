@@ -28,7 +28,7 @@ const t = ui[lang];
       <h2 id="offres-title" class="section-title section-band">{t.offers.title}</h2>
       <ul class="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
         {t.offers.work.map((w) => (
-          <li class="rounded-xl border border-line bg-column/70 p-4 sm:p-5">
+          <li class="rounded-xl border border-line bg-column/70 p-4 sm:p-5" data-plan>
             <h3 class="font-serif text-xl">{w.title}</h3>
             <p class="mt-1 text-sm leading-relaxed text-muted">{w.text}</p>
             <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">

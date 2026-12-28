@@ -1,69 +1,174 @@
 ---
 import type { Lang } from '../i18n/ui';
 
-const { lang, home } = Astro.props as { lang: Lang; home: boolean };
+const { lang } = Astro.props as { lang: Lang };
 const en = lang === 'en';
+const labels = {
+  title: en ? 'Title' : 'Titre', intro: 'Intro', overview: en ? 'Overview' : 'Aperçu',
+  section: 'Section', dock: 'Navigation', avatar: 'Avatar', vicky: 'Vicky',
+};
 ---
 <!-- Motif inspiré de https://www.harshitr.me/ ; plan dessiné en CSS pour ce portfolio. -->
 <div id="loader" aria-hidden="true" hidden inert>
   <div class="sheet">
-    <div class="blueprint">
-      <div class="identity">
-        {home && <div class="wire avatar"><span>Avatar</span></div>}
-        <div class="heading">
-          <div class="wire title"><span>{en ? 'Title' : 'Titre'}</span></div>
-          <div class="wire subtitle"></div>
-        </div>
-      </div>
-      <div class="wire intro"><span>Intro</span></div>
-      <div class="wire overview"><span>{en ? 'Overview' : 'Aperçu'}</span></div>
-      <div class="band"><div class="wire"><span>Section</span></div></div>
-      <div class="cards">
-        {[0, 1, 2].map((index) => <div class="wire" style={`--delay:${1.4 + index * .18}s`}></div>)}
-      </div>
-    </div>
-    <div class="plan-dock">
-      {Array.from({ length: 8 }, () => <i></i>)}
-      <span>Navigation</span>
-    </div>
+    <div class="blueprint" data-labels={JSON.stringify(labels)}></div>
     <div class="legend"><span>{en ? 'Sheet 01 / Portfolio' : 'Plan 01 / Portfolio'}</span><span>FR / EN</span></div>
   </div>
   <div class="scan"></div>
 </div>
 <script is:inline>
   (() => {
+    const loader = document.getElementById('loader');
+    const listeners = new AbortController();
+    let deadline;
+    const dismiss = () => {
+      clearTimeout(deadline);
+      listeners.abort();
+      loader.remove();
+      document.dispatchEvent(new Event('portfolio:loader-end'));
+    };
     try {
-      // Un rechargement repart toujours du haut de la page.
+      // Ce script s'exécute avant le contenu du body : le fond couvre la page dès la première peinture.
       const nav = performance.getEntriesByType('navigation')[0];
       const reload = nav?.type === 'reload';
       if (reload) {
+        const toTop = () => scrollTo({ top: 0, left: 0, behavior: 'instant' });
         history.scrollRestoration = 'manual';
-        scrollTo(0, 0);
-        addEventListener('load', () => scrollTo(0, 0), { once: true });
+        toTop();
+        document.addEventListener('DOMContentLoaded', toTop, { once: true });
+        addEventListener('load', toTop, { once: true });
       }
-      // Le plan se rejoue à chaque rechargement, au premier passage et à chaque changement de langue.
+      // Premier passage, rechargement et changement de langue ; pas entre pages de même langue.
       const lang = document.documentElement.lang;
       let previous = null;
       try { previous = sessionStorage.getItem('portfolio-lang'); sessionStorage.setItem('portfolio-lang', lang); } catch { /* Stockage indisponible. */ }
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (!(reload || previous !== lang)) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (motion.matches || !(reload || previous !== lang)) return;
 
-      const loader = document.getElementById('loader');
-      const listeners = new AbortController();
-      const dismiss = () => {
-        listeners.abort();
-        loader.remove();
-      };
       const options = { signal: listeners.signal };
       loader.addEventListener('animationend', (event) => {
         if (event.target === loader) dismiss();
       }, options);
+      motion.addEventListener('change', dismiss, options);
       window.addEventListener('pointerdown', dismiss, options);
       window.addEventListener('keydown', dismiss, options);
       window.addEventListener('pagehide', dismiss, options);
+      // Même si le script de mesure ou une animation échoue, le plan ne bloque jamais la page.
+      deadline = setTimeout(dismiss, 5500);
       loader.hidden = false;
-    } catch { /* En cas d'échec, ne pas bloquer la page. */ }
+    } catch { dismiss(); }
   })();
+</script>
+
+<script>
+  // DOMContentLoaded attend notamment le module qui initialise le dock et Vicky.
+  document.addEventListener('DOMContentLoaded', async () => {
+    const loader = document.querySelector<HTMLElement>('#loader:not([hidden])');
+    const layer = loader?.querySelector<HTMLElement>('.blueprint');
+    if (!loader || !layer) return;
+
+    const labels: Record<string, string> = JSON.parse(layer.dataset.labels!);
+    // Les éléments structurels sont détectés automatiquement ; data-plan marque les autres unités visuelles.
+    const sources = [...document.querySelectorAll<HTMLElement>(
+      '.column, .dock, .dock-action, .vicky, #main :is(h1, h2, h3, article, summary, iframe), [data-plan]',
+    )];
+    const frames = new Map<HTMLElement, HTMLElement>();
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+    let queued = 0;
+
+    const draw = () => {
+      queued = 0;
+      const view = layer.getBoundingClientRect();
+      const elapsed = Number(loader.getAnimations()[0]?.currentTime ?? 0);
+      const visible = sources.flatMap(source => {
+        const r = source.getBoundingClientRect();
+        if (!r.width || !r.height || r.right <= view.left || r.left >= view.right || r.bottom <= view.top || r.top >= view.bottom) return [];
+        const css = getComputedStyle(source);
+        if (css.visibility !== 'visible') return [];
+        let { left, top, width, height } = r;
+        let angle = 0;
+        const piece = source.closest('.decor .piece');
+        if (piece) {
+          // La boîte DOM englobe la rotation. En reprenant la taille avant rotation et
+          // son centre à l'écran, le cadre suit également l'angle de l'objet et du scotch.
+          const rotation = (transform: string) => {
+            const matrix = new DOMMatrixReadOnly(transform === 'none' ? undefined : transform);
+            return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+          };
+          const bob = source.closest('.bob')!;
+          angle = rotation(getComputedStyle(piece).transform) + (parseFloat(getComputedStyle(bob).rotate) || 0) + rotation(css.transform);
+          width = parseFloat(css.width);
+          height = parseFloat(css.height);
+          left += (r.width - width) / 2;
+          top += (r.height - height) / 2;
+        }
+        return [{ source, css, left, top, width, height, angle }];
+      });
+      const showing = new Set(visible.map(({ source }) => source));
+      for (const [source, frame] of frames) {
+        if (showing.has(source)) continue;
+        frame.remove();
+        frames.delete(source);
+      }
+      visible.forEach(({ source, css, left, top, width, height, angle }, index) => {
+        let frame = frames.get(source);
+        if (!frame) {
+          const kind = source.dataset.plan || (
+            source.matches('h1') ? 'title' : source.matches('h2, h3') ? 'section' :
+            source.matches('.dock') ? 'dock' : source.matches('.vicky') ? 'vicky' : ''
+          );
+          frame = document.createElement('div');
+          frame.className = 'wire';
+          if (kind) frame.classList.add(`plan-${kind}`);
+          if (source.matches('.column')) frame.classList.add('rails');
+          if (source.matches('.section-band')) frame.classList.add('band', 'section-band');
+          if (source.matches('.dock-action')) frame.classList.add('dock-button');
+          const label = labels[kind];
+          if (label) {
+            const tag = document.createElement('span');
+            tag.textContent = label;
+            frame.append(tag);
+          }
+          // Même chronologie après un redimensionnement : les nouveaux cadres ne repartent pas de zéro.
+          const delay = source.matches('.dock, .dock-action') ? 1850 : Math.min(index * 125, 1800);
+          frame.style.setProperty('--delay', `${delay - elapsed}ms`);
+          layer.append(frame);
+          frames.set(source, frame);
+        }
+        Object.assign(frame.style, {
+          left: `${left - view.left}px`, top: `${top - view.top}px`, width: `${width}px`, height: `${height}px`, rotate: `${angle}deg`,
+          borderTopLeftRadius: css.borderTopLeftRadius, borderTopRightRadius: css.borderTopRightRadius,
+          borderBottomLeftRadius: css.borderBottomLeftRadius, borderBottomRightRadius: css.borderBottomRightRadius,
+        });
+        if (frame.matches('.rails')) {
+          frame.style.borderLeftWidth = css.borderLeftWidth;
+          frame.style.borderRightWidth = css.borderRightWidth;
+        }
+        if (frame.matches('.band')) {
+          frame.style.borderTopWidth = css.borderTopWidth;
+          frame.style.borderBottomWidth = css.borderBottomWidth;
+        }
+      });
+    };
+
+    const queue = () => { queued ||= requestAnimationFrame(draw); };
+    // Force le calcul de la mise en page pour que fonts.ready inclue les polices réellement utilisées.
+    void document.body.offsetWidth;
+    await document.fonts.ready;
+    if (!loader.isConnected) return;
+    const resize = new ResizeObserver(queue);
+    document.addEventListener('portfolio:loader-end', () => {
+      listeners.abort();
+      resize.disconnect();
+      cancelAnimationFrame(queued);
+    }, { once: true });
+    for (const source of [document.body, ...sources]) resize.observe(source);
+    window.addEventListener('resize', queue, options);
+    window.addEventListener('scroll', queue, { ...options, passive: true });
+    document.fonts.addEventListener('loadingdone', queue, options);
+    draw();
+  }, { once: true });
 </script>
 
 <style>
@@ -84,9 +189,9 @@ const en = lang === 'en';
     }
   }
 
+  .sheet, .blueprint { position: absolute; inset: 0; }
+  .blueprint { isolation: isolate; }
   .sheet {
-    position: absolute;
-    inset: 0;
     color: var(--color-ink);
     background-color: var(--color-paper);
     background-image:
@@ -99,72 +204,50 @@ const en = lang === 'en';
     animation: plan-wipe var(--wipe-duration) var(--wipe-ease) var(--wipe-delay) both;
   }
 
-  .blueprint {
-    width: min(calc(100% - 1rem), var(--container-3xl));
-    height: 100%;
-    margin-inline: auto;
-    padding: 2rem clamp(1.25rem, 3vw, 2rem);
-    border-inline: 1px dashed var(--guide-node);
-  }
-
-  .identity { display: flex; align-items: flex-start; gap: 1.25rem; }
-  .heading { flex: 1; min-width: 0; }
-  .wire {
-    position: relative;
+  /* Les cadres sont ajoutés par le navigateur, sans attribut de scope Astro. */
+  .blueprint :global(.wire) {
+    position: absolute;
+    box-sizing: border-box;
     border: 1px solid var(--guide-node);
     background: repeating-linear-gradient(135deg, transparent 0 5px, var(--guide-line) 5px 6px);
     animation: draw 1.05s cubic-bezier(.16,1,.3,1) var(--delay, 0s) both;
   }
-
-  .avatar {
-    width: 6rem;
-    aspect-ratio: 1;
-    flex: none;
+  .blueprint :global(.rails) {
+    border-style: none dashed;
+    background: none;
+    animation: none;
+  }
+  .blueprint :global(.plan-avatar) {
     background:
       linear-gradient(to bottom right, transparent calc(50% - .5px), var(--guide-node), transparent calc(50% + .5px)),
       linear-gradient(to top right, transparent calc(50% - .5px), var(--guide-node), transparent calc(50% + .5px));
   }
-
-  .title { width: min(100%, 340px); height: 2.8rem; --delay: .2s; }
-  .subtitle { width: min(80%, 200px); height: 1rem; margin-top: .6rem; --delay: .4s; }
-  .intro { height: 3.5rem; margin-top: 1.5rem; --delay: .62s; }
-  .overview { height: 7rem; margin-top: 1.5rem; --delay: .86s; }
-  .band {
-    margin: 2rem calc(-1 * clamp(1.25rem, 3vw, 2rem)) 1.5rem;
-    padding: .65rem clamp(1.25rem, 3vw, 2rem);
-    border-block: 1px solid var(--guide-node);
-    animation: draw 1.05s ease-out 1.1s both;
+  .blueprint :global(.band) {
+    margin: 0;
+    padding: 0;
+    border-inline: 0;
+    --draw-reach: -100vw; /* Laisse dépasser les raccords de section réutilisés tels quels. */
   }
-  .band .wire { height: 1.8rem; width: min(42%, 9rem); }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-  .cards .wire { height: 5rem; }
+  .blueprint :global(.plan-dock) { z-index: 2; border-style: dashed; background: var(--color-paper); --draw-top: -24px; }
+  .blueprint :global(.dock-button) { z-index: 3; border-style: dashed; background: none; }
+  .blueprint :global(.plan-vicky) { z-index: 1; }
 
-  .wire span, .plan-dock span, .legend {
+  .blueprint :global(.wire span), .legend {
     font: 10px/1.2 ui-monospace, monospace;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .wire span, .plan-dock span {
+  .blueprint :global(.wire span) {
     position: absolute;
     inset: 3px auto auto 3px;
+    max-width: calc(100% - 6px);
+    overflow: hidden;
+    white-space: nowrap;
     padding: 2px 4px;
     color: var(--color-paper);
     background: var(--color-ink);
   }
-
-  .plan-dock {
-    position: absolute;
-    bottom: calc(2rem + env(safe-area-inset-bottom));
-    left: 50%;
-    translate: -50% 0;
-    display: flex;
-    gap: clamp(4px, 1vw, 8px);
-    padding: 1.4rem 6px 6px;
-    background: var(--color-paper);
-    border: 1px dashed var(--guide-node);
-    animation: draw 1.05s ease-out 1.85s both;
-  }
-  .plan-dock i { width: clamp(24px, 6vw, 32px); aspect-ratio: 1; border: 1px dashed var(--guide-node); border-radius: 50%; }
+  .blueprint :global(.plan-dock span) { inset: auto auto calc(100% + 3px) 3px; }
   .legend { position: absolute; inset: auto 1rem .65rem; display: flex; justify-content: space-between; color: var(--color-muted); }
 
   .scan {
@@ -174,8 +257,10 @@ const en = lang === 'en';
     animation: plan-scan var(--wipe-duration) var(--wipe-ease) var(--wipe-delay) both;
   }
 
-  @media (min-width: 640px) { .avatar { width: 7rem; } .title { height: 3.5rem; } }
-  @keyframes draw { from { clip-path: inset(0 100% 0 0); opacity: .4; } to { clip-path: inset(0); } }
+  @keyframes draw {
+    from { clip-path: inset(var(--draw-top, 0px) 100% 0 var(--draw-reach, 0px)); opacity: .4; }
+    to { clip-path: inset(var(--draw-top, 0px) var(--draw-reach, 0px) 0); }
+  }
   @keyframes plan-wipe { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0); } }
   @keyframes plan-scan { from { transform: translateY(-100%); } to { transform: translateY(0); } }
   @keyframes plan-end { to { visibility: hidden; } }

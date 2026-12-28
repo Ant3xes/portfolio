@@ -21,6 +21,7 @@ const labels = lang === 'fr' ? { pause: 'Mettre la vidéo en pause', play: 'Lire
     <source src={`${base}/demo.mp4`} type="video/mp4" />
   </video>
   <button
+    data-plan
     type="button"
     class="project-video-toggle absolute right-2 bottom-2 flex size-8 items-center justify-center rounded-full border border-line bg-paper/90 text-ink backdrop-blur transition hover:border-ink/40"
     aria-label={labels.pause}
